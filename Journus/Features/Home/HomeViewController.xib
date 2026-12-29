@@ -4,14 +4,21 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
-        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="HomeViewController" customModule="Journus" customModuleProvider="target">
             <connections>
-                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+                <outlet property="titleLabel" destination="Hom-Id-001" id="Hom-Id-037"/>
+                <outlet property="firstTripView" destination="Hom-Id-002" id="Hom-Id-038"/>
+                <outlet property="pasteButton" destination="Hom-Id-003" id="Hom-Id-039"/>
+                <outlet property="statusLabel" destination="Hom-Id-004" id="Hom-Id-040"/>
+                <outlet property="tripsButton" destination="Hom-Id-005" id="Hom-Id-041"/>
+                <outlet property="cameraButton" destination="Hom-Id-006" id="Hom-Id-042"/>
+                <outlet property="recapButton" destination="Hom-Id-007" id="Hom-Id-043"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="Hom-Id-044"/>
             </connections>
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
@@ -19,27 +26,103 @@
             <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Journus" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tTl-Lb-001">
-                    <rect key="frame" x="137" y="405.66666666666669" width="119" height="41"/>
-                    <fontDescription key="fontDescription" style="UICTFontTextStyleTitle0"/>
-                    <color key="textColor" systemColor="labelColor"/>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Chuyến đi" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Hom-Id-001">
+                    <rect key="frame" x="20" y="71" width="200" height="44"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="44" id="Hom-Id-009"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" type="system" pointSize="30"/>
+                    <color key="textColor" name="Ink"/>
                     <nil key="highlightedColor"/>
                 </label>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Hom-Id-002" customClass="FirstTripView" customModule="Journus" customModuleProvider="target">
+                    <rect key="frame" x="0" y="139" width="393" height="365"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Hom-Id-003">
+                    <rect key="frame" x="24" y="548" width="345" height="52"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="52" id="Hom-Id-011"/>
+                    </constraints>
+                    <state key="normal" title="Dán link mời"/>
+                    <connections>
+                        <action selector="pasteButtonTapped" destination="-1" eventType="touchUpInside" id="Hom-Id-010"/>
+                    </connections>
+                </button>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Bạn bè gửi link thì dán ở đây." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Hom-Id-004">
+                    <rect key="frame" x="24" y="610" width="345" height="17"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                    <color key="textColor" name="TextSecondary"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="0" translatesAutoresizingMaskIntoConstraints="NO" id="Hom-Id-008">
+                    <rect key="frame" x="20" y="756" width="353" height="68"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Hom-Id-005">
+                            <rect key="frame" x="0" y="8" width="142" height="52"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="52" id="Hom-Id-012"/>
+                            </constraints>
+                            <state key="normal" title="Chuyến đi"/>
+                        </button>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Hom-Id-006">
+                            <rect key="frame" x="142" y="0" width="68" height="68"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="68" id="Hom-Id-014"/>
+                                <constraint firstAttribute="height" constant="68" id="Hom-Id-015"/>
+                            </constraints>
+                            <state key="normal" title=""/>
+                            <connections>
+                                <action selector="cameraButtonTapped" destination="-1" eventType="touchUpInside" id="Hom-Id-013"/>
+                            </connections>
+                        </button>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Hom-Id-007">
+                            <rect key="frame" x="210" y="8" width="143" height="52"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="52" id="Hom-Id-017"/>
+                            </constraints>
+                            <state key="normal" title="Hồi ức"/>
+                            <connections>
+                                <action selector="recapButtonTapped" destination="-1" eventType="touchUpInside" id="Hom-Id-016"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                </stackView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
-            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <color key="backgroundColor" name="Background"/>
             <constraints>
-                <constraint firstItem="tTl-Lb-001" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="cCx-Lb-001"/>
-                <constraint firstItem="tTl-Lb-001" firstAttribute="centerY" secondItem="i5M-Pr-FkT" secondAttribute="centerY" id="cCy-Lb-001"/>
+                <constraint firstItem="Hom-Id-001" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="12" id="Hom-Id-018"/>
+                <constraint firstItem="Hom-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Hom-Id-019"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Hom-Id-001" secondAttribute="trailing" relation="greaterThanOrEqual" constant="20" id="Hom-Id-020"/>
+                <constraint firstItem="Hom-Id-002" firstAttribute="top" secondItem="Hom-Id-001" secondAttribute="bottom" constant="24" id="Hom-Id-021"/>
+                <constraint firstItem="Hom-Id-002" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="Hom-Id-022"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Hom-Id-002" secondAttribute="trailing" id="Hom-Id-023"/>
+                <constraint firstItem="Hom-Id-002" firstAttribute="height" relation="greaterThanOrEqual" constant="300" priority="745" id="Hom-Id-024"/>
+                <constraint firstItem="Hom-Id-003" firstAttribute="top" secondItem="Hom-Id-002" secondAttribute="bottom" constant="44" id="Hom-Id-025"/>
+                <constraint firstItem="Hom-Id-003" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="24" id="Hom-Id-026"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Hom-Id-003" secondAttribute="trailing" constant="24" id="Hom-Id-027"/>
+                <constraint firstItem="Hom-Id-004" firstAttribute="top" secondItem="Hom-Id-003" secondAttribute="bottom" constant="10" id="Hom-Id-028"/>
+                <constraint firstItem="Hom-Id-004" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="24" id="Hom-Id-029"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Hom-Id-004" secondAttribute="trailing" constant="24" id="Hom-Id-030"/>
+                <constraint firstItem="Hom-Id-008" firstAttribute="top" secondItem="Hom-Id-004" secondAttribute="bottom" constant="126" priority="740" id="Hom-Id-031"/>
+                <constraint firstItem="Hom-Id-008" firstAttribute="top" secondItem="Hom-Id-004" secondAttribute="bottom" relation="greaterThanOrEqual" constant="16" id="Hom-Id-032"/>
+                <constraint firstItem="Hom-Id-008" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Hom-Id-033"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Hom-Id-008" secondAttribute="trailing" constant="20" id="Hom-Id-034"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="Hom-Id-008" secondAttribute="bottom" constant="28" id="Hom-Id-035"/>
+                <constraint firstItem="Hom-Id-005" firstAttribute="width" secondItem="Hom-Id-007" secondAttribute="width" id="Hom-Id-036"/>
             </constraints>
         </view>
     </objects>
     <resources>
-        <systemColor name="labelColor">
-            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
-        <systemColor name="systemBackgroundColor">
-            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
+        <namedColor name="Background">
+            <color red="0.9490196078431372" green="0.9803921568627451" blue="0.9882352941176471" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Ink">
+            <color red="0.03137254901960784" green="0.1568627450980392" blue="0.23137254901960785" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="TextSecondary">
+            <color red="0.2823529411764706" green="0.3843137254901961" blue="0.43529411764705883" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
     </resources>
 </document>

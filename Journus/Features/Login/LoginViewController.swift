@@ -32,16 +32,6 @@ final class LoginViewController: UIViewController {
         bindViewModel()
     }
 
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        navigationController?.setNavigationBarHidden(true, animated: animated)
-    }
-
-    override func viewWillDisappear(_ animated: Bool) {
-        super.viewWillDisappear(animated)
-        navigationController?.setNavigationBarHidden(false, animated: animated)
-    }
-
     // MARK: - Actions
 
     @IBAction private func appleButtonTapped() {
@@ -76,33 +66,22 @@ final class LoginViewController: UIViewController {
     }
 
     private func setUpButtons() {
-        var apple = Self.buttonConfiguration(title: "Tiếp tục với Apple", background: .ink, foreground: .white)
-        apple.image = UIImage(systemName: "applelogo")
-        apple.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(pointSize: 18, weight: .medium)
-        appleButton.configuration = apple
+        appleButton.configuration = .capsule(
+            title: "Tiếp tục với Apple",
+            background: .ink,
+            foreground: .white,
+            image: UIImage(systemName: "applelogo")
+        )
 
-        var google = Self.buttonConfiguration(title: "Tiếp tục với Google", background: .white, foreground: .ink)
-        google.image = .googleLogo
+        var google = UIButton.Configuration.capsule(
+            title: "Tiếp tục với Google",
+            background: .white,
+            foreground: .ink,
+            image: .googleLogo
+        )
         google.background.strokeColor = .border
         google.background.strokeWidth = 1.5
         googleButton.configuration = google
-    }
-
-    private static func buttonConfiguration(
-        title: String,
-        background: UIColor,
-        foreground: UIColor
-    ) -> UIButton.Configuration {
-        var configuration = UIButton.Configuration.filled()
-        configuration.attributedTitle = AttributedString(
-            title,
-            attributes: AttributeContainer([.font: AppFont.semibold(17)])
-        )
-        configuration.baseBackgroundColor = background
-        configuration.baseForegroundColor = foreground
-        configuration.cornerStyle = .capsule
-        configuration.imagePadding = 10
-        return configuration
     }
 
     // MARK: - Binding
@@ -120,9 +99,7 @@ final class LoginViewController: UIViewController {
         viewModel.$errorMessage
             .compactMap { $0 }
             .sink { [weak self] message in
-                let alert = UIAlertController(title: nil, message: message, preferredStyle: .alert)
-                alert.addAction(UIAlertAction(title: "OK", style: .default))
-                self?.present(alert, animated: true)
+                self?.showMessage(message)
             }
             .store(in: &cancellables)
     }

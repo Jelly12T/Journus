@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="InviteViewController" customModule="Journus" customModuleProvider="target">
+            <connections>
+                <outlet property="closeButton" destination="Inv-Id-001" id="Inv-Id-055"/>
+                <outlet property="loadingView" destination="Inv-Id-002" id="Inv-Id-056"/>
+                <outlet property="contentView" destination="Inv-Id-003" id="Inv-Id-057"/>
+                <outlet property="inviterAvatarView" destination="Inv-Id-004" id="Inv-Id-058"/>
+                <outlet property="titleLabel" destination="Inv-Id-005" id="Inv-Id-059"/>
+                <outlet property="coverView" destination="Inv-Id-007" id="Inv-Id-060"/>
+                <outlet property="dateStripView" destination="Inv-Id-008" id="Inv-Id-061"/>
+                <outlet property="statusLabel" destination="Inv-Id-009" id="Inv-Id-062"/>
+                <outlet property="dateLabel" destination="Inv-Id-010" id="Inv-Id-063"/>
+                <outlet property="avatarStackView" destination="Inv-Id-011" id="Inv-Id-064"/>
+                <outlet property="memberCountLabel" destination="Inv-Id-012" id="Inv-Id-065"/>
+                <outlet property="joinButton" destination="Inv-Id-014" id="Inv-Id-066"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="Inv-Id-067"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Inv-Id-003">
+                    <rect key="frame" x="0" y="124" width="393" height="694"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Inv-Id-006">
+                            <rect key="frame" x="56" y="124" width="281" height="36"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="M" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Inv-Id-004" customClass="AvatarView" customModule="Journus" customModuleProvider="target">
+                                    <rect key="frame" x="0" y="0" width="36" height="36"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="36" id="Inv-Id-021"/>
+                                        <constraint firstAttribute="height" constant="36" id="Inv-Id-022"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Minh rủ bạn đi cùng" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Inv-Id-005">
+                                    <rect key="frame" x="46" y="3" width="235" height="30"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="24"/>
+                                    <color key="textColor" name="Ink"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Inv-Id-007" customClass="InviteCoverView" customModule="Journus" customModuleProvider="target">
+                            <rect key="frame" x="0" y="54" width="393" height="376"/>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        </view>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Inv-Id-008">
+                            <rect key="frame" x="24" y="574" width="345" height="56"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Đang đi, ngày 2/4" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Inv-Id-009">
+                                    <rect key="frame" x="18" y="18" width="180" height="20"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="26/12 - 29/12" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Inv-Id-010">
+                                    <rect key="frame" x="210" y="12" width="117" height="32"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="27"/>
+                                    <color key="textColor" name="FilmLed"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                            <color key="backgroundColor" name="Ink"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="56" id="Inv-Id-015"/>
+                                <constraint firstItem="Inv-Id-009" firstAttribute="leading" secondItem="Inv-Id-008" secondAttribute="leading" constant="18" id="Inv-Id-016"/>
+                                <constraint firstItem="Inv-Id-009" firstAttribute="centerY" secondItem="Inv-Id-008" secondAttribute="centerY" id="Inv-Id-017"/>
+                                <constraint firstItem="Inv-Id-010" firstAttribute="centerY" secondItem="Inv-Id-008" secondAttribute="centerY" id="Inv-Id-018"/>
+                                <constraint firstItem="Inv-Id-008" firstAttribute="trailing" secondItem="Inv-Id-010" secondAttribute="trailing" constant="18" id="Inv-Id-019"/>
+                                <constraint firstItem="Inv-Id-010" firstAttribute="leading" secondItem="Inv-Id-009" secondAttribute="trailing" relation="greaterThanOrEqual" constant="8" id="Inv-Id-020"/>
+                            </constraints>
+                        </view>
+                        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Inv-Id-013">
+                            <rect key="frame" x="55" y="650" width="282" height="34"/>
+                            <subviews>
+                                <stackView opaque="NO" contentMode="scaleToFill" spacing="-10" translatesAutoresizingMaskIntoConstraints="NO" id="Inv-Id-011">
+                                    <rect key="frame" x="0" y="0" width="82" height="34"/>
+                                </stackView>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="3 người đang ở trong nhóm" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Inv-Id-012">
+                                    <rect key="frame" x="92" y="8" width="190" height="18"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <color key="textColor" name="TextSecondary"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Inv-Id-014">
+                            <rect key="frame" x="24" y="640" width="345" height="54"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="54" id="Inv-Id-042"/>
+                            </constraints>
+                            <state key="normal" title="Tham gia"/>
+                            <connections>
+                                <action selector="joinButtonTapped" destination="-1" eventType="touchUpInside" id="Inv-Id-041"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstItem="Inv-Id-006" firstAttribute="top" secondItem="Inv-Id-003" secondAttribute="top" id="Inv-Id-023"/>
+                        <constraint firstItem="Inv-Id-006" firstAttribute="centerX" secondItem="Inv-Id-003" secondAttribute="centerX" id="Inv-Id-024"/>
+                        <constraint firstItem="Inv-Id-006" firstAttribute="leading" secondItem="Inv-Id-003" secondAttribute="leading" relation="greaterThanOrEqual" constant="24" id="Inv-Id-025"/>
+                        <constraint firstItem="Inv-Id-007" firstAttribute="top" secondItem="Inv-Id-006" secondAttribute="bottom" constant="18" id="Inv-Id-026"/>
+                        <constraint firstItem="Inv-Id-007" firstAttribute="leading" secondItem="Inv-Id-003" secondAttribute="leading" id="Inv-Id-027"/>
+                        <constraint firstItem="Inv-Id-003" firstAttribute="trailing" secondItem="Inv-Id-007" secondAttribute="trailing" id="Inv-Id-028"/>
+                        <constraint firstItem="Inv-Id-007" firstAttribute="height" relation="greaterThanOrEqual" constant="300" priority="745" id="Inv-Id-029"/>
+                        <constraint firstItem="Inv-Id-008" firstAttribute="top" secondItem="Inv-Id-007" secondAttribute="bottom" constant="20" id="Inv-Id-030"/>
+                        <constraint firstItem="Inv-Id-008" firstAttribute="leading" secondItem="Inv-Id-003" secondAttribute="leading" constant="24" id="Inv-Id-031"/>
+                        <constraint firstItem="Inv-Id-003" firstAttribute="trailing" secondItem="Inv-Id-008" secondAttribute="trailing" constant="24" id="Inv-Id-032"/>
+                        <constraint firstItem="Inv-Id-013" firstAttribute="top" secondItem="Inv-Id-008" secondAttribute="bottom" constant="20" id="Inv-Id-033"/>
+                        <constraint firstItem="Inv-Id-013" firstAttribute="centerX" secondItem="Inv-Id-003" secondAttribute="centerX" id="Inv-Id-034"/>
+                        <constraint firstItem="Inv-Id-013" firstAttribute="height" constant="34" id="Inv-Id-035"/>
+                        <constraint firstItem="Inv-Id-014" firstAttribute="top" secondItem="Inv-Id-013" secondAttribute="bottom" constant="80" priority="740" id="Inv-Id-036"/>
+                        <constraint firstItem="Inv-Id-014" firstAttribute="top" secondItem="Inv-Id-013" secondAttribute="bottom" relation="greaterThanOrEqual" constant="16" id="Inv-Id-037"/>
+                        <constraint firstItem="Inv-Id-014" firstAttribute="leading" secondItem="Inv-Id-003" secondAttribute="leading" constant="24" id="Inv-Id-038"/>
+                        <constraint firstItem="Inv-Id-003" firstAttribute="trailing" secondItem="Inv-Id-014" secondAttribute="trailing" constant="24" id="Inv-Id-039"/>
+                        <constraint firstItem="Inv-Id-003" firstAttribute="bottom" secondItem="Inv-Id-014" secondAttribute="bottom" id="Inv-Id-040"/>
+                    </constraints>
+                </view>
+                <activityIndicatorView opaque="NO" contentMode="scaleToFill" hidesWhenStopped="YES" animating="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="Inv-Id-002">
+                    <rect key="frame" x="186" y="416" width="20" height="20"/>
+                </activityIndicatorView>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Inv-Id-001">
+                    <rect key="frame" x="20" y="71" width="44" height="44"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="44" id="Inv-Id-044"/>
+                        <constraint firstAttribute="height" constant="44" id="Inv-Id-045"/>
+                    </constraints>
+                    <state key="normal" title=""/>
+                    <connections>
+                        <action selector="closeButtonTapped" destination="-1" eventType="touchUpInside" id="Inv-Id-043"/>
+                    </connections>
+                </button>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" name="Background"/>
+            <constraints>
+                <constraint firstItem="Inv-Id-001" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="12" id="Inv-Id-046"/>
+                <constraint firstItem="Inv-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Inv-Id-047"/>
+                <constraint firstItem="Inv-Id-002" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="Inv-Id-048"/>
+                <constraint firstItem="Inv-Id-002" firstAttribute="centerY" secondItem="i5M-Pr-FkT" secondAttribute="centerY" id="Inv-Id-049"/>
+                <constraint firstItem="Inv-Id-003" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="65" id="Inv-Id-050"/>
+                <constraint firstItem="Inv-Id-003" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="Inv-Id-051"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Inv-Id-003" secondAttribute="trailing" id="Inv-Id-052"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Inv-Id-003" secondAttribute="bottom" priority="750" id="Inv-Id-053"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="Inv-Id-003" secondAttribute="bottom" relation="greaterThanOrEqual" constant="16" id="Inv-Id-054"/>
+            </constraints>
+        </view>
+    </objects>
+    <resources>
+        <namedColor name="Background">
+            <color red="0.9490196078431372" green="0.9803921568627451" blue="0.9882352941176471" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="FilmLed">
+            <color red="1.0" green="0.5568627450980392" blue="0.4392156862745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Ink">
+            <color red="0.03137254901960784" green="0.1568627450980392" blue="0.23137254901960785" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="TextSecondary">
+            <color red="0.2823529411764706" green="0.3843137254901961" blue="0.43529411764705883" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>

@@ -25,7 +25,7 @@ final class LoginViewModel {
             do {
                 let user = try await dependency.services.auth.signIn(with: provider)
                 dependency.services.session.user = user
-                router.openHome(with: dependency.with(HomeData(user: user)))
+                router.openHome(with: dependency.with(HomeData(user: user)), invite: dependency.data.pendingInvite)
             } catch AuthError.cancelled {
             } catch AuthError.notConfigured {
                 errorMessage = "Đăng nhập bằng Google chưa dùng được. Bạn dùng Apple nhé."

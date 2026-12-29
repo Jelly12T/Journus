@@ -3,15 +3,16 @@ import UIKit
 final class PolaroidView: UIView {
 
     struct Content {
-        let image: UIImage
+        let image: UIImage?
         let imageHeight: CGFloat
         var caption: String?
         var captionSize: CGFloat = 26
+        var captionTop: CGFloat = 4
         var filmDate: String?
         var filmDateSize: CGFloat = 20
+        var padding: CGFloat = 9
     }
 
-    private let padding: CGFloat = 9
     private let content: Content
     private let imageView = UIImageView()
     private let captionLabel = UILabel()
@@ -40,6 +41,7 @@ final class PolaroidView: UIView {
         layer.allowsEdgeAntialiasing = true
 
         imageView.image = content.image
+        imageView.backgroundColor = .sky
         imageView.contentMode = .scaleAspectFill
         imageView.clipsToBounds = true
         imageView.layer.allowsEdgeAntialiasing = true
@@ -49,6 +51,9 @@ final class PolaroidView: UIView {
         captionLabel.font = AppFont.handwriting(content.captionSize)
         captionLabel.textColor = .brand
         captionLabel.textAlignment = .center
+        captionLabel.adjustsFontSizeToFitWidth = true
+        captionLabel.minimumScaleFactor = 0.5
+        captionLabel.baselineAdjustment = .alignCenters
         addSubview(captionLabel)
 
         dateLabel.text = content.filmDate
@@ -68,14 +73,14 @@ final class PolaroidView: UIView {
         layer.shadowPath = UIBezierPath(rect: bounds).cgPath
 
         imageView.frame = CGRect(
-            x: padding,
-            y: padding,
-            width: bounds.width - padding * 2,
+            x: content.padding,
+            y: content.padding,
+            width: bounds.width - content.padding * 2,
             height: content.imageHeight
         )
         captionLabel.frame = CGRect(
-            x: padding,
-            y: imageView.frame.maxY + 4,
+            x: content.padding,
+            y: imageView.frame.maxY + content.captionTop,
             width: imageView.frame.width,
             height: captionLabel.intrinsicContentSize.height
         )

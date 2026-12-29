@@ -14,4 +14,6 @@ struct Dependency<Data> {
 struct AppServices {
     let auth: AuthServicing
     let session: SessionStoring
+    let invite: InviteServicing
+    let onboarding: OnboardingServicing
 }

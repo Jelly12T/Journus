@@ -1,7 +1,7 @@
 import UIKit
 
 protocol LoginRouting: AnyObject {
-    func openHome(with dependency: Dependency<HomeData>)
+    func openHome(with dependency: Dependency<HomeData>, invite: InviteLink?)
 }
 
 final class LoginRouter: LoginRouting {
@@ -20,8 +20,8 @@ final class LoginRouter: LoginRouting {
 
     // MARK: - Navigation
 
-    func openHome(with dependency: Dependency<HomeData>) {
-        let home = HomeRouter.build(with: dependency)
-        viewController?.navigationController?.setViewControllers([home], animated: true)
+    func openHome(with dependency: Dependency<HomeData>, invite: InviteLink?) {
+        let screens = HomeRouter.stack(with: dependency, invite: invite)
+        viewController?.navigationController?.setViewControllers(screens, animated: true)
     }
 }

@@ -4,6 +4,14 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
 
+    private let services = AppServices(
+        auth: AuthService(),
+        session: SessionStore(),
+        invite: MockInviteService(),
+        onboarding: OnboardingService()
+    )
+    private let navigationController = UINavigationController()
+
     func scene(
         _ scene: UIScene,
         willConnectTo session: UISceneSession,
@@ -11,19 +19,34 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     ) {
         guard let windowScene = scene as? UIWindowScene else { return }
 
-        let services = AppServices(auth: AuthService(), session: SessionStore())
+        navigationController.setNavigationBarHidden(true, animated: false)
+        showRoot(invite: inviteLink(in: connectionOptions.urlContexts))
+
         let window = UIWindow(windowScene: windowScene)
-        window.rootViewController = UINavigationController(rootViewController: firstScreen(services: services))
+        window.rootViewController = navigationController
         window.makeKeyAndVisible()
         self.window = window
     }
 
-    // MARK: - First screen
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        guard let invite = inviteLink(in: URLContexts) else { return }
+        navigationController.dismiss(animated: false)
+        showRoot(invite: invite)
+    }
 
-    private func firstScreen(services: AppServices) -> UIViewController {
+    // MARK: - Root
+
+    private func showRoot(invite: InviteLink?) {
+        let screens: [UIViewController]
         if let user = services.session.user {
-            return HomeRouter.build(with: Dependency(services: services, data: HomeData(user: user)))
+            screens = HomeRouter.stack(with: Dependency(services: services, data: HomeData(user: user)), invite: invite)
+        } else {
+            screens = [LoginRouter.build(with: Dependency(services: services, data: LoginData(pendingInvite: invite)))]
         }
-        return LoginRouter.build(with: Dependency(services: services, data: LoginData()))
+        navigationController.setViewControllers(screens, animated: false)
+    }
+
+    private func inviteLink(in contexts: Set<UIOpenURLContext>) -> InviteLink? {
+        contexts.lazy.compactMap { InviteLink(url: $0.url) }.first
     }
 }
