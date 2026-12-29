@@ -51,8 +51,7 @@ struct PlaceMatcher {
                 && $0.point.distance(to: nearest.point) < AppDefaults.nearbyPlaceDistance
                 && $0.point.distance(to: point) <= AppDefaults.placeRadius
         }
-        let parts = Calendar.gregorian(in: timeZone).dateComponents([.hour, .minute], from: date)
-        let now = (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
+        let now = date.minuteOfDay(in: timeZone)
         return rivals.min { gap($0, now: now) < gap($1, now: now) } ?? nearest
     }
 

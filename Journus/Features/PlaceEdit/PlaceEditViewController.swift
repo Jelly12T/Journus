@@ -75,10 +75,7 @@ final class PlaceEditViewController: UIViewController {
         tipField.text = viewModel.tip
         tipField.backgroundColor = .background
         tipField.layer.cornerRadius = 20
-        tipField.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 18, height: 1))
-        tipField.leftViewMode = .always
-        tipField.rightView = UIView(frame: CGRect(x: 0, y: 0, width: 18, height: 1))
-        tipField.rightViewMode = .always
+        tipField.setPadding(18)
         tipField.accessibilityLabel = "Lời dặn cho cả nhóm"
         tipField.delegate = self
         timeView.layer.cornerRadius = 20

@@ -1,11 +1,6 @@
 import Combine
 import UIKit
 
-struct TripPhoto {
-    let image: UIImage
-    let takenOn: CalendarDay?
-}
-
 enum CapturedMedia {
     case photo(Data)
     case video(URL)
@@ -26,7 +21,7 @@ protocol PhotoServicing: AnyObject {
     func remove(where shouldRemove: (Photo) -> Bool)
     func loadImage(for photo: Photo) async -> UIImage?
     func videoURL(of photo: Photo) -> URL?
-    func cover(of trip: Trip) -> TripPhoto?
+    func cover(of trip: Trip) -> UIImage?
     func exportOriginals() async
     func finishImport(of photo: Photo) async
     func shareURL(of photo: Photo) async -> URL?
@@ -129,9 +124,9 @@ final class PhotoService: PhotoServicing {
         photo.kind == .video ? originalURL(of: photo) : nil
     }
 
-    func cover(of trip: Trip) -> TripPhoto? {
+    func cover(of trip: Trip) -> UIImage? {
         if let id = trip.coverPhotoID, let sample = UIImage(named: id) {
-            return TripPhoto(image: sample, takenOn: trip.dates?.start)
+            return sample
         }
         let first = all
             .filter { $0.tripID == trip.id && !$0.isDraft && $0.visibility == .group }
@@ -141,7 +136,7 @@ final class PhotoService: PhotoServicing {
         guard let image = cache.object(forKey: key)
             ?? ImageFile.downsample(lightURL(of: first), maxPixel: displaySize).map({ UIImage(cgImage: $0) }) else { return nil }
         cache.setObject(image, forKey: key)
-        return TripPhoto(image: image, takenOn: CalendarDay(date: first.takenAt, timeZone: first.timeZone))
+        return image
     }
 
     // MARK: - Export

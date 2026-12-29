@@ -76,3 +76,12 @@ extension Calendar {
         return calendar
     }
 }
+
+// MARK: - Date
+
+extension Date {
+    func minuteOfDay(in timeZone: TimeZone) -> Int {
+        let parts = Calendar.gregorian(in: timeZone).dateComponents([.hour, .minute], from: self)
+        return (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
+    }
+}

@@ -109,23 +109,10 @@ final class PlaceAddViewController: UIViewController {
         tableView.tableFooterView = pinButton
     }
 
-    // MARK: - Keyboard
-
-    private func avoidKeyboard(_ notification: Notification) {
-        guard let info = notification.userInfo,
-              let screenFrame = info[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
-        let overlap = view.bounds.maxY - view.safeAreaInsets.bottom - view.convert(screenFrame, from: nil).minY
-        statusBottomConstraint.constant = max(10, overlap + 10)
-        let duration = info[UIResponder.keyboardAnimationDurationUserInfoKey] as? TimeInterval ?? 0
-        UIView.animate(withDuration: duration) { self.view.layoutIfNeeded() }
-    }
-
     // MARK: - Binding
 
     private func bindViewModel() {
-        NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)
-            .sink { [weak self] in self?.avoidKeyboard($0) }
-            .store(in: &cancellables)
+        avoidKeyboard(with: statusBottomConstraint, minimum: 10, spacing: 10).store(in: &cancellables)
 
         viewModel.$items
             .sink { [weak self] in

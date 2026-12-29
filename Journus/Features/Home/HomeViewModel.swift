@@ -1,5 +1,5 @@
 import Combine
-import Foundation
+import UIKit
 
 final class HomeViewModel {
 
@@ -7,7 +7,7 @@ final class HomeViewModel {
         let trip: Trip
         let phase: TripPhase
         let exitTitle: String
-        let cover: TripPhoto?
+        let cover: UIImage?
         let subtitle: String
     }
 

@@ -69,7 +69,7 @@ final class FeaturedTripView: UIControl {
 
     func configure(with item: HomeViewModel.Item) {
         let hasCover = item.cover != nil
-        imageView.image = item.cover?.image
+        imageView.image = item.cover
         gradientView.isHidden = !hasCover
         nameLabel.textColor = hasCover ? .white : .ink
         subtitleLabel.textColor = hasCover ? .white : .textSecondary

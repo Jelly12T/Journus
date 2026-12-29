@@ -74,10 +74,7 @@ final class TripNewViewController: UIViewController {
         nameField.backgroundColor = .white
         nameField.layer.cornerRadius = 22
         nameField.attributedPlaceholder = NSAttributedString(string: "Tên chuyến", attributes: [.foregroundColor: UIColor.textSecondary])
-        nameField.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 20, height: 1))
-        nameField.leftViewMode = .always
-        nameField.rightView = UIView(frame: CGRect(x: 0, y: 0, width: 20, height: 1))
-        nameField.rightViewMode = .always
+        nameField.setPadding(20)
         nameField.delegate = self
 
         dateControl.layer.cornerRadius = 22
@@ -93,23 +90,10 @@ final class TripNewViewController: UIViewController {
         view.addGestureRecognizer(tap)
     }
 
-    // MARK: - Keyboard
-
-    private func avoidKeyboard(_ notification: Notification) {
-        guard let info = notification.userInfo,
-              let screenFrame = info[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
-        let overlap = view.bounds.maxY - view.safeAreaInsets.bottom - view.convert(screenFrame, from: nil).minY
-        createBottomConstraint.constant = max(10, overlap + 12)
-        let duration = info[UIResponder.keyboardAnimationDurationUserInfoKey] as? TimeInterval ?? 0
-        UIView.animate(withDuration: duration) { self.view.layoutIfNeeded() }
-    }
-
     // MARK: - Binding
 
     private func bindViewModel() {
-        NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)
-            .sink { [weak self] in self?.avoidKeyboard($0) }
-            .store(in: &cancellables)
+        avoidKeyboard(with: createBottomConstraint, minimum: 10, spacing: 12).store(in: &cancellables)
 
         viewModel.$dates
             .sink { [weak self] dates in

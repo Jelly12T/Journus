@@ -70,8 +70,7 @@ final class TripPhotosViewModel {
     func timeText(of photo: Photo) -> String {
         let day = CalendarDay(date: photo.takenAt, timeZone: photo.timeZone)
         guard day == CalendarDay(date: Date(), timeZone: photo.timeZone) else { return day.shortText }
-        let parts = Calendar.gregorian(in: photo.timeZone).dateComponents([.hour, .minute], from: photo.takenAt)
-        return String(format: "%02d:%02d", parts.hour ?? 0, parts.minute ?? 0)
+        return Place.timeText(photo.takenAt.minuteOfDay(in: photo.timeZone))
     }
 
     func image(for photo: Photo) async -> UIImage? {

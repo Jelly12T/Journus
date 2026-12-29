@@ -43,9 +43,6 @@ struct PlanBuilder {
     }
 
     private func minute(of place: Place, photos: [Photo]) -> Int? {
-        if let minute = place.minuteOfDay { return minute }
-        guard let first = photos.map(\.takenAt).min() else { return nil }
-        let parts = Calendar.gregorian(in: trip.timeZone).dateComponents([.hour, .minute], from: first)
-        return (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
+        place.minuteOfDay ?? photos.map(\.takenAt).min()?.minuteOfDay(in: trip.timeZone)
     }
 }

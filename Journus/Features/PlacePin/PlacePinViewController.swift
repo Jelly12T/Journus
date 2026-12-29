@@ -73,8 +73,7 @@ final class PlacePinViewController: UIViewController {
         nameField.font = AppFont.semibold(19)
         nameField.backgroundColor = .background
         nameField.layer.cornerRadius = 20
-        nameField.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 18, height: 1))
-        nameField.leftViewMode = .always
+        nameField.setPadding(18)
         nameField.delegate = self
         nameField.accessibilityLabel = "Tên nơi"
         errorLabel.font = AppFont.semibold(16)
@@ -89,23 +88,10 @@ final class PlacePinViewController: UIViewController {
         return GeoPoint(latitude: coordinate.latitude, longitude: coordinate.longitude)
     }
 
-    // MARK: - Keyboard
-
-    private func avoidKeyboard(_ notification: Notification) {
-        guard let info = notification.userInfo,
-              let screenFrame = info[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
-        let overlap = view.bounds.maxY - view.safeAreaInsets.bottom - view.convert(screenFrame, from: nil).minY
-        addBottomConstraint.constant = max(10, overlap + 12)
-        let duration = info[UIResponder.keyboardAnimationDurationUserInfoKey] as? TimeInterval ?? 0
-        UIView.animate(withDuration: duration) { self.view.layoutIfNeeded() }
-    }
-
     // MARK: - Binding
 
     private func bindViewModel() {
-        NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)
-            .sink { [weak self] in self?.avoidKeyboard($0) }
-            .store(in: &cancellables)
+        avoidKeyboard(with: addBottomConstraint, minimum: 10, spacing: 12).store(in: &cancellables)
 
         viewModel.$suggestedName
             .sink { [weak self] in self?.nameField.placeholder = $0 ?? "Tên nơi" }

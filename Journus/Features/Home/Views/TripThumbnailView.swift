@@ -59,7 +59,7 @@ final class TripThumbnailView: UIControl {
 
     private func card(for item: HomeViewModel.Item) -> UIView {
         if let cover = item.cover {
-            let imageView = UIImageView(image: cover.image)
+            let imageView = UIImageView(image: cover)
             imageView.contentMode = .scaleAspectFill
             return imageView
         }

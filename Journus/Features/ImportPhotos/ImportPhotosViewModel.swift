@@ -1,5 +1,4 @@
 import Combine
-import PhotosUI
 import UIKit
 
 final class ImportPhotosViewModel {
@@ -124,8 +123,7 @@ final class ImportPhotosViewModel {
     }
 
     private func timeText(_ date: Date, in trip: Trip) -> String {
-        let parts = Calendar.gregorian(in: trip.timeZone).dateComponents([.hour, .minute], from: date)
-        return Place.timeText((parts.hour ?? 0) * 60 + (parts.minute ?? 0))
+        Place.timeText(date.minuteOfDay(in: trip.timeZone))
     }
 
     func thumbnail(of id: String) async -> UIImage? {

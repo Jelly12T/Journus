@@ -1,5 +1,4 @@
 import AVFoundation
-import CoreLocation
 import ImageIO
 import UniformTypeIdentifiers
 

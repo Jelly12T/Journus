@@ -57,33 +57,17 @@ final class PhotoCommentsViewController: UIViewController {
         commentField.font = AppFont.regular(17)
         commentField.backgroundColor = .background
         commentField.layer.cornerRadius = 26
-        commentField.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 20, height: 1))
-        commentField.leftViewMode = .always
-        commentField.rightView = UIView(frame: CGRect(x: 0, y: 0, width: 20, height: 1))
-        commentField.rightViewMode = .always
+        commentField.setPadding(20)
         commentField.accessibilityLabel = "Viết bình luận"
         commentField.delegate = self
         sendButton.configuration = .circle(symbol: "arrow.up", background: .ink, foreground: .white)
         sendButton.accessibilityLabel = "Gửi bình luận"
     }
 
-    // MARK: - Keyboard
-
-    private func avoidKeyboard(_ notification: Notification) {
-        guard let info = notification.userInfo,
-              let screenFrame = info[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
-        let overlap = view.bounds.maxY - view.safeAreaInsets.bottom - view.convert(screenFrame, from: nil).minY
-        fieldBottomConstraint.constant = max(8, overlap + 8)
-        let duration = info[UIResponder.keyboardAnimationDurationUserInfoKey] as? TimeInterval ?? 0
-        UIView.animate(withDuration: duration) { self.view.layoutIfNeeded() }
-    }
-
     // MARK: - Binding
 
     private func bindViewModel() {
-        NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)
-            .sink { [weak self] in self?.avoidKeyboard($0) }
-            .store(in: &cancellables)
+        avoidKeyboard(with: fieldBottomConstraint, minimum: 8, spacing: 8).store(in: &cancellables)
 
         viewModel.$items
             .sink { [weak self] in self?.show($0) }
