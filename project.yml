@@ -27,6 +27,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.journus.app
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: DLXR7ZA23L
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: Config/Info.plist
         CODE_SIGN_ENTITLEMENTS: Config/Journus.entitlements
@@ -41,6 +42,7 @@ targets:
         Dev:
           PRODUCT_BUNDLE_IDENTIFIER: com.journus.app.dev
           INFOPLIST_KEY_CFBundleDisplayName: Journus Dev
+          CODE_SIGN_ENTITLEMENTS: ""
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG DEV
 schemes:
   Journus Dev:
