@@ -3,15 +3,22 @@ import UIKit
 
 final class LoginViewController: UIViewController {
 
+    @IBOutlet private weak var gradientView: GradientView!
+    @IBOutlet private weak var logoImageView: UIImageView!
     @IBOutlet private weak var titleLabel: UILabel!
     @IBOutlet private weak var taglineLabel: UILabel!
     @IBOutlet private weak var buttonStackView: UIStackView!
     @IBOutlet private weak var appleButton: UIButton!
     @IBOutlet private weak var googleButton: UIButton!
     @IBOutlet private weak var termsLabel: UILabel!
+    @IBOutlet private weak var termsButton: UIButton!
+    @IBOutlet private weak var andLabel: UILabel!
+    @IBOutlet private weak var privacyButton: UIButton!
 
     private let viewModel: LoginViewModel
     private var cancellables = Set<AnyCancellable>()
+
+    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
 
     init(viewModel: LoginViewModel) {
         self.viewModel = viewModel
@@ -42,45 +49,46 @@ final class LoginViewController: UIViewController {
         viewModel.signIn(with: .google)
     }
 
+    @IBAction private func termsButtonTapped() {
+        viewModel.openLegal(.terms)
+    }
+
+    @IBAction private func privacyButtonTapped() {
+        viewModel.openLegal(.privacy)
+    }
+
     // MARK: - Setup
 
     private func setUpTexts() {
-        let title = NSMutableAttributedString(string: "Journ", attributes: [.foregroundColor: UIColor.ink])
-        title.append(NSAttributedString(string: "us", attributes: [.foregroundColor: UIColor.brand]))
-        title.addAttributes(
-            // kern = -2% cỡ chữ 44
-            [.font: AppFont.heavy(44), .kern: -0.88],
-            range: NSRange(location: 0, length: title.length)
-        )
-        titleLabel.attributedText = title
-        taglineLabel.font = AppFont.regular(17)
+        gradientView.configure(from: .ink.withAlphaComponent(0), to: .ink.withAlphaComponent(0.78), end: 0.62)
+        logoImageView.layer.cornerRadius = 22
+        titleLabel.setTitle("Journus", size: 60, tracking: -0.055)
+        taglineLabel.font = AppFont.medium(20)
 
-        let terms = NSMutableAttributedString(string: "Tiếp tục là đồng ý với Điều khoản và Quyền riêng tư")
-        for link in ["Điều khoản", "Quyền riêng tư"] {
-            let range = (terms.string as NSString).range(of: link)
-            terms.addAttribute(.underlineStyle, value: NSUnderlineStyle.single.rawValue, range: range)
-        }
-        termsLabel.font = AppFont.regular(13)
-        termsLabel.attributedText = terms
-        buttonStackView.setCustomSpacing(18, after: googleButton)
+        termsLabel.font = AppFont.regular(15)
+        andLabel.font = AppFont.regular(15)
+        termsButton.configuration = link(LegalData.Document.terms.title)
+        privacyButton.configuration = link(LegalData.Document.privacy.title)
+    }
+
+    private func link(_ title: String) -> UIButton.Configuration {
+        var configuration = UIButton.Configuration.plain()
+        configuration.attributedTitle = AttributedString(title, attributes: AttributeContainer([
+            .font: AppFont.regular(15),
+            .underlineStyle: NSUnderlineStyle.single.rawValue
+        ]))
+        configuration.baseForegroundColor = .white
+        configuration.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4)
+        return configuration
     }
 
     private func setUpButtons() {
-        appleButton.configuration = .capsule(
-            title: "Tiếp tục với Apple",
-            background: .ink,
-            foreground: .white,
-            image: UIImage(systemName: "applelogo")
-        )
-
+        appleButton.configuration = .capsule(title: "Tiếp tục với Apple", background: .white, foreground: .ink, symbol: "applelogo")
         var google = UIButton.Configuration.capsule(
             title: "Tiếp tục với Google",
-            background: .white,
-            foreground: .ink,
-            image: .googleLogo
+            background: .white.withAlphaComponent(0.2)
         )
-        google.background.strokeColor = .border
-        google.background.strokeWidth = 1.5
+        google.image = .googleLogo
         googleButton.configuration = google
     }
 
@@ -98,9 +106,7 @@ final class LoginViewController: UIViewController {
 
         viewModel.$errorMessage
             .compactMap { $0 }
-            .sink { [weak self] message in
-                self?.showMessage(message)
-            }
+            .sink { [weak self] in self?.showMessage($0) }
             .store(in: &cancellables)
     }
 }

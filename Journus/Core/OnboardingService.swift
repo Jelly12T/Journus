@@ -6,6 +6,7 @@ protocol OnboardingServicing: AnyObject {
     func requestNotifications() async
     func shouldShowWidgetHint() async -> Bool
     func markWidgetHintShown()
+    var hasRecordedVideo: Bool { get set }
 }
 
 // MARK: - OnboardingService
@@ -14,9 +15,15 @@ final class OnboardingService: OnboardingServicing {
 
     private let defaults: UserDefaults
     private let widgetHintKey = "onboarding.widgetHintShown"
+    private let recordedVideoKey = "onboarding.hasRecordedVideo"
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+    }
+
+    var hasRecordedVideo: Bool {
+        get { defaults.bool(forKey: recordedVideoKey) }
+        set { defaults.set(newValue, forKey: recordedVideoKey) }
     }
 
     func requestNotifications() async {

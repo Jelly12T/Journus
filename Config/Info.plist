@@ -15,8 +15,7 @@
 	</array>
 	<key>UIAppFonts</key>
 	<array>
-		<string>PatrickHand-Regular.ttf</string>
-		<string>VT323-Regular.ttf</string>
+		<string>GeistMono.ttf</string>
 	</array>
 </dict>
 </plist>

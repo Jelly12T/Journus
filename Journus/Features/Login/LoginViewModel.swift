@@ -13,6 +13,12 @@ final class LoginViewModel {
         self.router = router
     }
 
+    // MARK: - Legal
+
+    func openLegal(_ document: LegalData.Document) {
+        router.openLegal(with: dependency.with(LegalData(document: document)))
+    }
+
     // MARK: - Sign in
 
     func signIn(with provider: AuthProvider) {

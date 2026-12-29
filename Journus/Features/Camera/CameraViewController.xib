@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="CameraViewController" customModule="Journus" customModuleProvider="target">
+            <connections>
+                <outlet property="frameView" destination="Cam-Id-001" id="Cam-Id-071"/>
+                <outlet property="previewView" destination="Cam-Id-002" id="Cam-Id-072"/>
+                <outlet property="accessView" destination="Cam-Id-003" id="Cam-Id-073"/>
+                <outlet property="accessLabel" destination="Cam-Id-004" id="Cam-Id-074"/>
+                <outlet property="settingsButton" destination="Cam-Id-005" id="Cam-Id-075"/>
+                <outlet property="closeButton" destination="Cam-Id-006" id="Cam-Id-076"/>
+                <outlet property="placeButton" destination="Cam-Id-007" id="Cam-Id-077"/>
+                <outlet property="flashButton" destination="Cam-Id-008" id="Cam-Id-078"/>
+                <outlet property="noticeLabel" destination="Cam-Id-009" id="Cam-Id-079"/>
+                <outlet property="libraryButton" destination="Cam-Id-010" id="Cam-Id-080"/>
+                <outlet property="shutterButton" destination="Cam-Id-011" id="Cam-Id-081"/>
+                <outlet property="flipButton" destination="Cam-Id-012" id="Cam-Id-082"/>
+                <outlet property="hintLabel" destination="Cam-Id-013" id="Cam-Id-083"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="Cam-Id-084"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cam-Id-001">
+                    <rect key="frame" x="12" y="68" width="369" height="560"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cam-Id-002" customClass="CameraPreviewView" customModule="Journus" customModuleProvider="target">
+                            <rect key="frame" x="0" y="0" width="369" height="560"/>
+                            <color key="backgroundColor" name="Ink"/>
+                        </view>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cam-Id-003">
+                            <rect key="frame" x="0" y="0" width="369" height="560"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Journus chưa được dùng máy ảnh." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cam-Id-004">
+                                    <rect key="frame" x="24" y="230" width="321" height="40"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <color key="textColor" name="NightText"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Cam-Id-005">
+                                    <rect key="frame" x="100" y="290" width="170" height="50"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="50" id="Cam-Id-015"/>
+                                    </constraints>
+                                    <state key="normal" title="Mở Cài đặt"/>
+                                    <connections>
+                                        <action selector="settingsButtonTapped" destination="-1" eventType="touchUpInside" id="Cam-Id-014"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                            <color key="backgroundColor" name="Ink"/>
+                            <constraints>
+                                <constraint firstItem="Cam-Id-004" firstAttribute="centerY" secondItem="Cam-Id-003" secondAttribute="centerY" constant="-30" id="Cam-Id-016"/>
+                                <constraint firstItem="Cam-Id-004" firstAttribute="leading" secondItem="Cam-Id-003" secondAttribute="leading" constant="24" id="Cam-Id-017"/>
+                                <constraint firstItem="Cam-Id-003" firstAttribute="trailing" secondItem="Cam-Id-004" secondAttribute="trailing" constant="24" id="Cam-Id-018"/>
+                                <constraint firstItem="Cam-Id-005" firstAttribute="top" secondItem="Cam-Id-004" secondAttribute="bottom" constant="20" id="Cam-Id-019"/>
+                                <constraint firstItem="Cam-Id-005" firstAttribute="centerX" secondItem="Cam-Id-003" secondAttribute="centerX" id="Cam-Id-020"/>
+                            </constraints>
+                        </view>
+                    </subviews>
+                    <color key="backgroundColor" name="Ink"/>
+                    <constraints>
+                        <constraint firstItem="Cam-Id-002" firstAttribute="top" secondItem="Cam-Id-001" secondAttribute="top" id="Cam-Id-022"/>
+                        <constraint firstItem="Cam-Id-002" firstAttribute="leading" secondItem="Cam-Id-001" secondAttribute="leading" id="Cam-Id-023"/>
+                        <constraint firstItem="Cam-Id-001" firstAttribute="trailing" secondItem="Cam-Id-002" secondAttribute="trailing" id="Cam-Id-024"/>
+                        <constraint firstItem="Cam-Id-001" firstAttribute="bottom" secondItem="Cam-Id-002" secondAttribute="bottom" id="Cam-Id-025"/>
+                        <constraint firstItem="Cam-Id-003" firstAttribute="top" secondItem="Cam-Id-001" secondAttribute="top" id="Cam-Id-026"/>
+                        <constraint firstItem="Cam-Id-003" firstAttribute="leading" secondItem="Cam-Id-001" secondAttribute="leading" id="Cam-Id-027"/>
+                        <constraint firstItem="Cam-Id-001" firstAttribute="trailing" secondItem="Cam-Id-003" secondAttribute="trailing" id="Cam-Id-028"/>
+                        <constraint firstItem="Cam-Id-001" firstAttribute="bottom" secondItem="Cam-Id-003" secondAttribute="bottom" id="Cam-Id-029"/>
+                    </constraints>
+                </view>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Cam-Id-006">
+                    <rect key="frame" x="26" y="82" width="46" height="46"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="46" id="Cam-Id-031"/>
+                        <constraint firstAttribute="height" constant="46" id="Cam-Id-032"/>
+                    </constraints>
+                    <state key="normal" title=""/>
+                    <connections>
+                        <action selector="closeButtonTapped" destination="-1" eventType="touchUpInside" id="Cam-Id-030"/>
+                    </connections>
+                </button>
+                <button userInteractionEnabled="NO" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Cam-Id-007">
+                    <rect key="frame" x="130" y="14" width="110" height="46"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="46" id="Cam-Id-021"/>
+                    </constraints>
+                    <state key="normal" title="Ga Đà Lạt"/>
+                </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Cam-Id-008">
+                    <rect key="frame" x="321" y="82" width="46" height="46"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="46" id="Cam-Id-034"/>
+                        <constraint firstAttribute="height" constant="46" id="Cam-Id-035"/>
+                    </constraints>
+                    <state key="normal" title=""/>
+                    <connections>
+                        <action selector="flashButtonTapped" destination="-1" eventType="touchUpInside" id="Cam-Id-033"/>
+                    </connections>
+                </button>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cam-Id-009">
+                    <rect key="frame" x="20" y="638" width="353" height="18"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Cam-Id-010">
+                    <rect key="frame" x="36" y="688" width="52" height="52"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="52" id="Cam-Id-037"/>
+                        <constraint firstAttribute="height" constant="52" id="Cam-Id-038"/>
+                    </constraints>
+                    <state key="normal" title=""/>
+                    <connections>
+                        <action selector="libraryButtonTapped" destination="-1" eventType="touchUpInside" id="Cam-Id-036"/>
+                    </connections>
+                </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Cam-Id-011" customClass="ShutterButton" customModule="Journus" customModuleProvider="target">
+                    <rect key="frame" x="150" y="668" width="92" height="92"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="92" id="Cam-Id-040"/>
+                        <constraint firstAttribute="height" constant="92" id="Cam-Id-041"/>
+                    </constraints>
+                    <state key="normal" title=""/>
+                    <connections>
+                        <action selector="shutterButtonTapped" destination="-1" eventType="touchUpInside" id="Cam-Id-039"/>
+                    </connections>
+                </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Cam-Id-012">
+                    <rect key="frame" x="305" y="688" width="52" height="52"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="52" id="Cam-Id-043"/>
+                        <constraint firstAttribute="height" constant="52" id="Cam-Id-044"/>
+                    </constraints>
+                    <state key="normal" title=""/>
+                    <connections>
+                        <action selector="flipButtonTapped" destination="-1" eventType="touchUpInside" id="Cam-Id-042"/>
+                    </connections>
+                </button>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Giữ để quay" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cam-Id-013">
+                    <rect key="frame" x="20" y="780" width="353" height="18"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                    <color key="textColor" name="NightText"/>
+                    <nil key="highlightedColor"/>
+                </label>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" name="Ink"/>
+            <constraints>
+                <constraint firstItem="Cam-Id-001" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="9" id="Cam-Id-045"/>
+                <constraint firstItem="Cam-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="12" id="Cam-Id-046"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Cam-Id-001" secondAttribute="trailing" constant="12" id="Cam-Id-047"/>
+                <constraint firstItem="Cam-Id-001" firstAttribute="height" constant="560" priority="740" id="Cam-Id-048"/>
+                <constraint firstItem="Cam-Id-006" firstAttribute="top" secondItem="Cam-Id-001" secondAttribute="top" constant="14" id="Cam-Id-049"/>
+                <constraint firstItem="Cam-Id-006" firstAttribute="leading" secondItem="Cam-Id-001" secondAttribute="leading" constant="14" id="Cam-Id-050"/>
+                <constraint firstItem="Cam-Id-008" firstAttribute="top" secondItem="Cam-Id-001" secondAttribute="top" constant="14" id="Cam-Id-051"/>
+                <constraint firstItem="Cam-Id-001" firstAttribute="trailing" secondItem="Cam-Id-008" secondAttribute="trailing" constant="14" id="Cam-Id-052"/>
+                <constraint firstItem="Cam-Id-007" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="Cam-Id-053"/>
+                <constraint firstItem="Cam-Id-007" firstAttribute="centerY" secondItem="Cam-Id-006" secondAttribute="centerY" id="Cam-Id-054"/>
+                <constraint firstItem="Cam-Id-007" firstAttribute="leading" secondItem="Cam-Id-006" secondAttribute="trailing" relation="greaterThanOrEqual" constant="8" id="Cam-Id-055"/>
+                <constraint firstItem="Cam-Id-008" firstAttribute="leading" secondItem="Cam-Id-007" secondAttribute="trailing" relation="greaterThanOrEqual" constant="8" id="Cam-Id-056"/>
+                <constraint firstItem="Cam-Id-009" firstAttribute="top" secondItem="Cam-Id-001" secondAttribute="bottom" constant="9" id="Cam-Id-057"/>
+                <constraint firstItem="Cam-Id-009" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Cam-Id-058"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Cam-Id-009" secondAttribute="trailing" constant="20" id="Cam-Id-059"/>
+                <constraint firstItem="Cam-Id-011" firstAttribute="top" secondItem="Cam-Id-001" secondAttribute="bottom" constant="40" id="Cam-Id-060"/>
+                <constraint firstItem="Cam-Id-011" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="Cam-Id-061"/>
+                <constraint firstItem="Cam-Id-010" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="36" id="Cam-Id-062"/>
+                <constraint firstItem="Cam-Id-010" firstAttribute="centerY" secondItem="Cam-Id-011" secondAttribute="centerY" id="Cam-Id-063"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Cam-Id-012" secondAttribute="trailing" constant="36" id="Cam-Id-064"/>
+                <constraint firstItem="Cam-Id-012" firstAttribute="centerY" secondItem="Cam-Id-011" secondAttribute="centerY" id="Cam-Id-065"/>
+                <constraint firstItem="Cam-Id-013" firstAttribute="top" secondItem="Cam-Id-011" secondAttribute="bottom" constant="20" id="Cam-Id-066"/>
+                <constraint firstItem="Cam-Id-013" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Cam-Id-067"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Cam-Id-013" secondAttribute="trailing" constant="20" id="Cam-Id-068"/>
+                <constraint firstItem="Cam-Id-013" firstAttribute="height" constant="20" id="Cam-Id-069"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Cam-Id-013" secondAttribute="bottom" relation="greaterThanOrEqual" constant="8" id="Cam-Id-070"/>
+            </constraints>
+        </view>
+    </objects>
+    <resources>
+        <namedColor name="Ink">
+            <color red="0.07058823529411765" green="0.07058823529411765" blue="0.0784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="NightText">
+            <color red="0.788235294117647" green="0.788235294117647" blue="0.807843137254902" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>

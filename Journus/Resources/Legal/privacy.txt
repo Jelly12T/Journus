@@ -1,0 +1,41 @@
+Áp dụng từ [ngày]. Trang này nói Journus lấy dữ liệu gì, để làm gì, ai thấy được và cách xoá. Bên chịu trách nhiệm là [tên người hoặc công ty], [địa chỉ].
+# Journus lưu những gì
+- Tài khoản: tên, email và mã tài khoản do Apple hoặc Google gửi sang. Journus không biết mật khẩu của bạn.
+- Ảnh và video (có tiếng nếu bạn cho dùng micro) bạn chụp trong app hoặc tự chọn để thêm: bản nhẹ, kèm giờ chụp.
+- Vị trí lúc chụp, để xếp ảnh vào đúng nơi.
+- Chuyến đi, nơi, lời dặn, chữ dưới ảnh, bình luận và lượt tim.
+- Khoản chi và ai đã trả ai.
+- Mã nhận thông báo của máy.
+# Journus không lấy
+- Vị trí khi bạn không mở app.
+- Ảnh khác trong Thư viện. App tìm ảnh của chuyến ngay trên máy, chỉ gửi ảnh bạn bấm Thêm.
+- Ảnh gốc, danh bạ và số tài khoản ngân hàng.
+# Dùng để làm gì
+Để app chạy: hiện ảnh cho nhóm, xếp theo nơi, tính tiền, gửi thông báo, dựng hồi ức và sửa lỗi. Không dùng để quảng cáo và không bán cho ai.
+# Ai thấy được
+- Người trong chuyến thấy ảnh gửi cả nhóm, lịch trình, bình luận và chi tiêu.
+- Ảnh Chỉ mình tôi thì chỉ bạn thấy trong app.
+- Người có link mời thấy trước tên chuyến, ngày, ảnh bìa và số người.
+- Người có link chỉ xem thấy lịch trình và ảnh cả nhóm. Họ không thấy chi tiêu, ảnh riêng, bình luận hay chỗ ở. Vị trí chính xác và chỗ ở luôn được ẩn.
+- Ảnh bạn gửi ra ngoài đã được bỏ vị trí trong tệp.
+# Ai giúp Journus chạy
+Các bên này chỉ nhận phần cần cho việc của họ:
+- Apple và Google: đăng nhập, gửi thông báo, tìm nơi và bản đồ.
+- [Nhà cung cấp máy chủ, nước đặt máy chủ]: lưu dữ liệu.
+Journus cũng có thể phải cung cấp dữ liệu khi cơ quan có thẩm quyền yêu cầu đúng luật.
+# Giữ bao lâu
+Ảnh và chuyến giữ tới khi bạn gỡ ảnh hoặc chủ chuyến xoá chuyến. Sau đó dữ liệu bị xoá hẳn khỏi máy chủ trong 30 ngày.
+Ảnh bạn bè đã lưu về máy họ thì Journus không xoá được.
+# Xoá tài khoản
+Vào [nút xoá tài khoản trong app, chưa vẽ]. Tài khoản, ảnh riêng và thông tin đăng nhập bị xoá. Khoản chi chung vẫn giữ cho nhóm nhưng không còn gắn với tài khoản của bạn.
+Khi xoá, bạn chọn gỡ hết ảnh của mình khỏi các chuyến hay để lại cho nhóm.
+# Quyền của bạn
+Bạn được xem, sửa, xin bản sao, xoá dữ liệu của mình và rút lại đồng ý. Quyền máy ảnh, micro, vị trí, ảnh và thông báo tắt được trong Cài đặt iPhone.
+Viết tới [email liên hệ], Journus trả lời trong [số ngày] ngày.
+# An toàn
+Dữ liệu được mã hoá khi gửi đi. Không có cách nào an toàn tuyệt đối. Nếu lộ dữ liệu ảnh hưởng tới bạn, Journus sẽ báo cho bạn.
+# Trẻ em
+Journus không dành cho người dưới [tuổi] tuổi khi chưa có cha mẹ hoặc người giám hộ đồng ý.
+# Khi trang này thay đổi
+Có thay đổi quan trọng thì app báo trước khi áp dụng.
+Liên hệ: [email liên hệ].

@@ -11,13 +11,18 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="LoginViewController" customModule="Journus" customModuleProvider="target">
             <connections>
-                <outlet property="appleButton" destination="aPp-Bt-001" id="oUt-Ap-001"/>
-                <outlet property="buttonStackView" destination="bTn-St-001" id="oUt-Bs-001"/>
-                <outlet property="googleButton" destination="gOo-Bt-001" id="oUt-Go-001"/>
-                <outlet property="taglineLabel" destination="tAg-Lb-001" id="oUt-Tg-001"/>
-                <outlet property="termsLabel" destination="tRm-Lb-001" id="oUt-Tm-001"/>
-                <outlet property="titleLabel" destination="tTl-Lb-001" id="oUt-Tl-001"/>
-                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+                <outlet property="gradientView" destination="Log-Id-001" id="Log-Id-047"/>
+                <outlet property="logoImageView" destination="Log-Id-002" id="Log-Id-048"/>
+                <outlet property="titleLabel" destination="Log-Id-003" id="Log-Id-049"/>
+                <outlet property="taglineLabel" destination="Log-Id-004" id="Log-Id-050"/>
+                <outlet property="buttonStackView" destination="Log-Id-005" id="Log-Id-051"/>
+                <outlet property="appleButton" destination="Log-Id-006" id="Log-Id-052"/>
+                <outlet property="googleButton" destination="Log-Id-007" id="Log-Id-053"/>
+                <outlet property="termsLabel" destination="Log-Id-008" id="Log-Id-054"/>
+                <outlet property="termsButton" destination="Log-Id-009" id="Log-Id-055"/>
+                <outlet property="andLabel" destination="Log-Id-010" id="Log-Id-056"/>
+                <outlet property="privacyButton" destination="Log-Id-011" id="Log-Id-057"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="Log-Id-058"/>
             </connections>
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
@@ -25,95 +30,127 @@
             <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cOl-Vw-001" customClass="LoginCollageView" customModule="Journus" customModuleProvider="target">
-                    <rect key="frame" x="0.0" y="59" width="393" height="420"/>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" image="SampleCover" translatesAutoresizingMaskIntoConstraints="NO" id="Log-Id-012">
+                    <rect key="frame" x="0" y="0" width="393" height="852"/>
+                </imageView>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Log-Id-001" customClass="GradientView" customModule="Journus" customModuleProvider="target">
+                    <rect key="frame" x="0" y="382" width="393" height="470"/>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                 </view>
-                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="tTl-St-001">
-                    <rect key="frame" x="90" y="503" width="213" height="53"/>
-                    <subviews>
-                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="Logo" translatesAutoresizingMaskIntoConstraints="NO" id="lOg-Im-001">
-                            <rect key="frame" x="0.0" y="3.5" width="46" height="46"/>
-                            <constraints>
-                                <constraint firstAttribute="width" constant="46" id="lOg-Wd-001"/>
-                                <constraint firstAttribute="height" constant="46" id="lOg-Ht-001"/>
-                            </constraints>
-                        </imageView>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Journus" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tTl-Lb-001">
-                            <rect key="frame" x="56" y="0.0" width="157" height="53"/>
-                            <fontDescription key="fontDescription" type="system" pointSize="44"/>
-                            <color key="textColor" name="Ink"/>
-                            <nil key="highlightedColor"/>
-                        </label>
-                    </subviews>
-                </stackView>
-                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Chụp một tấm, cả nhóm cùng thấy." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tAg-Lb-001">
-                    <rect key="frame" x="24" y="566" width="345" height="20.5"/>
-                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                    <color key="textColor" name="TextSecondary"/>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" image="Logo" translatesAutoresizingMaskIntoConstraints="NO" id="Log-Id-002">
+                    <rect key="frame" x="24" y="356" width="84" height="84"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="84" id="Log-Id-018"/>
+                        <constraint firstAttribute="height" constant="84" id="Log-Id-019"/>
+                    </constraints>
+                </imageView>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Journus" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Log-Id-003">
+                    <rect key="frame" x="24" y="460" width="300" height="60"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="60"/>
+                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <nil key="highlightedColor"/>
                 </label>
-                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="bTn-St-001">
-                    <rect key="frame" x="24" y="670" width="345" height="148"/>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Chụp một tấm, cả nhóm cùng thấy." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Log-Id-004">
+                    <rect key="frame" x="24" y="528" width="345" height="24"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="20"/>
+                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Log-Id-005">
+                    <rect key="frame" x="20" y="584" width="353" height="130"/>
                     <subviews>
-                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="aPp-Bt-001">
-                            <rect key="frame" x="0.0" y="0.0" width="345" height="54"/>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Log-Id-006">
+                            <rect key="frame" x="0" y="0" width="100" height="54"/>
                             <constraints>
-                                <constraint firstAttribute="height" constant="54" id="aPp-Ht-001"/>
+                                <constraint firstAttribute="height" constant="60" id="Log-Id-015"/>
                             </constraints>
                             <state key="normal" title="Tiếp tục với Apple"/>
                             <connections>
-                                <action selector="appleButtonTapped" destination="-1" eventType="touchUpInside" id="aPp-Ht-001-a"/>
+                                <action selector="appleButtonTapped" destination="-1" eventType="touchUpInside" id="Log-Id-014"/>
                             </connections>
                         </button>
-                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gOo-Bt-001">
-                            <rect key="frame" x="0.0" y="66" width="345" height="54"/>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Log-Id-007">
+                            <rect key="frame" x="0" y="0" width="100" height="54"/>
                             <constraints>
-                                <constraint firstAttribute="height" constant="54" id="gOo-Ht-001"/>
+                                <constraint firstAttribute="height" constant="60" id="Log-Id-017"/>
                             </constraints>
                             <state key="normal" title="Tiếp tục với Google"/>
                             <connections>
-                                <action selector="googleButtonTapped" destination="-1" eventType="touchUpInside" id="gOo-Ht-001-a"/>
+                                <action selector="googleButtonTapped" destination="-1" eventType="touchUpInside" id="Log-Id-016"/>
                             </connections>
                         </button>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Tiếp tục là đồng ý với Điều khoản và Quyền riêng tư" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tRm-Lb-001">
-                            <rect key="frame" x="0.0" y="132" width="345" height="16"/>
-                            <fontDescription key="fontDescription" type="system" pointSize="13"/>
-                            <color key="textColor" name="TextSecondary"/>
+                    </subviews>
+                </stackView>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Tiếp tục là đồng ý với" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Log-Id-008">
+                    <rect key="frame" x="20" y="746" width="353" height="18"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="0" translatesAutoresizingMaskIntoConstraints="NO" id="Log-Id-013">
+                    <rect key="frame" x="90" y="764" width="213" height="44"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Log-Id-009">
+                            <rect key="frame" x="0" y="0" width="100" height="54"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="44" id="Log-Id-021"/>
+                            </constraints>
+                            <state key="normal" title="Điều khoản"/>
+                            <connections>
+                                <action selector="termsButtonTapped" destination="-1" eventType="touchUpInside" id="Log-Id-020"/>
+                            </connections>
+                        </button>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="và" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Log-Id-010">
+                            <rect key="frame" x="0" y="0" width="200" height="24"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <nil key="highlightedColor"/>
                         </label>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Log-Id-011">
+                            <rect key="frame" x="0" y="0" width="100" height="54"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="44" id="Log-Id-023"/>
+                            </constraints>
+                            <state key="normal" title="Quyền riêng tư"/>
+                            <connections>
+                                <action selector="privacyButtonTapped" destination="-1" eventType="touchUpInside" id="Log-Id-022"/>
+                            </connections>
+                        </button>
                     </subviews>
                 </stackView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
-            <color key="backgroundColor" name="Background"/>
+            <color key="backgroundColor" name="Ink"/>
             <constraints>
-                <constraint firstItem="cOl-Vw-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="cSt-Lg-001"/>
-                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="cOl-Vw-001" secondAttribute="trailing" id="cSt-Lg-002"/>
-                <constraint firstItem="cOl-Vw-001" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="cSt-Lg-003"/>
-                <constraint firstItem="tTl-St-001" firstAttribute="top" secondItem="cOl-Vw-001" secondAttribute="bottom" constant="24" id="cSt-Lg-004"/>
-                <constraint firstItem="tTl-St-001" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="cSt-Lg-005"/>
-                <constraint firstItem="tAg-Lb-001" firstAttribute="top" secondItem="tTl-St-001" secondAttribute="bottom" constant="10" id="cSt-Lg-006"/>
-                <constraint firstItem="tAg-Lb-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="24" id="cSt-Lg-007"/>
-                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="tAg-Lb-001" secondAttribute="trailing" constant="24" id="cSt-Lg-008"/>
-                <constraint firstItem="bTn-St-001" firstAttribute="top" secondItem="tAg-Lb-001" secondAttribute="bottom" constant="61" id="cSt-Lg-009"/>
-                <constraint firstItem="bTn-St-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="24" id="cSt-Lg-010"/>
-                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="bTn-St-001" secondAttribute="trailing" constant="24" id="cSt-Lg-011"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="bTn-St-001" secondAttribute="bottom" priority="750" id="cSt-Lg-012"/>
-                <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="bTn-St-001" secondAttribute="bottom" relation="greaterThanOrEqual" constant="16" id="cSt-Lg-013"/>
+                <constraint firstItem="Log-Id-012" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="Log-Id-024"/>
+                <constraint firstItem="Log-Id-012" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="Log-Id-025"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Log-Id-012" secondAttribute="trailing" id="Log-Id-026"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="Log-Id-012" secondAttribute="bottom" id="Log-Id-027"/>
+                <constraint firstItem="Log-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="Log-Id-028"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Log-Id-001" secondAttribute="trailing" id="Log-Id-029"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="Log-Id-001" secondAttribute="bottom" id="Log-Id-030"/>
+                <constraint firstItem="Log-Id-001" firstAttribute="height" constant="470" id="Log-Id-031"/>
+                <constraint firstItem="Log-Id-002" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="24" id="Log-Id-032"/>
+                <constraint firstItem="Log-Id-003" firstAttribute="top" secondItem="Log-Id-002" secondAttribute="bottom" constant="14" id="Log-Id-033"/>
+                <constraint firstItem="Log-Id-003" firstAttribute="leading" secondItem="Log-Id-002" secondAttribute="leading" id="Log-Id-034"/>
+                <constraint firstItem="Log-Id-004" firstAttribute="top" secondItem="Log-Id-003" secondAttribute="bottom" constant="6" id="Log-Id-035"/>
+                <constraint firstItem="Log-Id-004" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="24" id="Log-Id-036"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Log-Id-004" secondAttribute="trailing" constant="24" id="Log-Id-037"/>
+                <constraint firstItem="Log-Id-005" firstAttribute="top" secondItem="Log-Id-004" secondAttribute="bottom" constant="32" id="Log-Id-038"/>
+                <constraint firstItem="Log-Id-005" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Log-Id-039"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Log-Id-005" secondAttribute="trailing" constant="20" id="Log-Id-040"/>
+                <constraint firstItem="Log-Id-008" firstAttribute="top" secondItem="Log-Id-005" secondAttribute="bottom" constant="32" id="Log-Id-041"/>
+                <constraint firstItem="Log-Id-008" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Log-Id-042"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Log-Id-008" secondAttribute="trailing" constant="20" id="Log-Id-043"/>
+                <constraint firstItem="Log-Id-013" firstAttribute="top" secondItem="Log-Id-008" secondAttribute="bottom" id="Log-Id-044"/>
+                <constraint firstItem="Log-Id-013" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="Log-Id-045"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Log-Id-013" secondAttribute="bottom" constant="10" id="Log-Id-046"/>
             </constraints>
         </view>
     </objects>
     <resources>
-        <image name="Logo" width="46" height="46"/>
         <namedColor name="Ink">
-            <color red="0.031372549019607843" green="0.15686274509803921" blue="0.23137254901960785" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
-        <namedColor name="TextSecondary">
-            <color red="0.28235294117647058" green="0.3843137254901961" blue="0.43529411764705883" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
-        <namedColor name="Background">
-            <color red="0.94901960784313721" green="0.98039215686274506" blue="0.9882352941176471" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.07058823529411765" green="0.07058823529411765" blue="0.0784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>
 </document>

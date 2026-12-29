@@ -2,6 +2,7 @@ import UIKit
 
 protocol LoginRouting: AnyObject {
     func openHome(with dependency: Dependency<HomeData>, invite: InviteLink?)
+    func openLegal(with dependency: Dependency<LegalData>)
 }
 
 final class LoginRouter: LoginRouting {
@@ -23,5 +24,9 @@ final class LoginRouter: LoginRouting {
     func openHome(with dependency: Dependency<HomeData>, invite: InviteLink?) {
         let screens = HomeRouter.stack(with: dependency, invite: invite)
         viewController?.navigationController?.setViewControllers(screens, animated: true)
+    }
+
+    func openLegal(with dependency: Dependency<LegalData>) {
+        viewController?.navigationController?.pushViewController(LegalRouter.build(with: dependency), animated: true)
     }
 }

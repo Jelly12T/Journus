@@ -1,0 +1,30 @@
+Áp dụng từ [ngày]. Journus do [tên người hoặc công ty] làm ra. Bấm Tiếp tục ở màn Đăng nhập là bạn đồng ý với các điều dưới đây.
+# Journus làm gì
+Journus giúp nhóm bạn lưu lại chuyến đi: lên lịch trình, chụp ảnh, ghi chi tiêu và xem lại hồi ức. Bản này miễn phí.
+# Ai được dùng
+Bạn cần đủ [tuổi] tuổi. Nhỏ hơn thì cần cha mẹ hoặc người giám hộ đồng ý.
+Bạn đăng nhập bằng Apple hoặc Google và tự giữ an toàn cho tài khoản đó.
+# Ảnh và chữ của bạn vẫn là của bạn
+Bạn cho phép Journus lưu, thu nhỏ và hiện ảnh, video, chữ bạn đăng cho những người trong chuyến, và cho người có link chỉ xem nếu chủ chuyến bật link đó. Journus chỉ dùng vào việc này.
+Chỉ đăng thứ bạn có quyền đăng. Chụp người khác thì nên hỏi họ trước.
+# Dùng chung với nhóm
+Ảnh chụp trong app được gửi cho cả nhóm khi bạn bấm Gửi, hoặc khi bạn rời app mà chưa bấm. Chọn Chỉ mình tôi thì không gửi. Ảnh chụp lúc máy khoá được gửi khi bạn mở app. Thu lại sau đó vẫn được, nhưng có thể đã có người kịp xem hoặc lưu.
+Chủ chuyến gỡ được ảnh của mọi người, đổi cài đặt và xoá cả chuyến. Chuyến đã xoá thì không lấy lại được.
+# Không được làm
+- Đăng nội dung khiêu dâm, bạo lực, thù ghét, lừa đảo hoặc trái pháp luật.
+- Quấy rối, theo dõi hoặc làm lộ chuyện riêng của người khác.
+- Phá, dò lỗi hoặc lấy dữ liệu tự động từ Journus.
+Vi phạm thì nội dung có thể bị gỡ và tài khoản có thể bị khoá. Muốn báo nội dung xấu, viết tới [email liên hệ].
+# Chi tiêu chỉ là sổ ghi
+Journus chỉ cộng trừ và nhắc ai trả ai bao nhiêu. App không giữ tiền, không chuyển tiền và không phân xử khi nhóm không thống nhất. Các con số do nhóm tự nhập.
+# Có thể sai hoặc gián đoạn
+Vị trí, tên nơi, đường đi và số km trong hồi ức có thể không chính xác. Đừng dùng thay cho bản đồ chỉ đường.
+Journus lưu bản nhẹ của ảnh, không phải bản gốc. Hãy tự giữ ảnh gốc trong máy.
+Trong phạm vi pháp luật cho phép, [tên người hoặc công ty] không chịu trách nhiệm cho thiệt hại gián tiếp hoặc dữ liệu bị mất. Quyền của bạn theo luật bảo vệ người tiêu dùng vẫn giữ nguyên.
+# Ngừng dùng
+Bạn rời chuyến hoặc xoá tài khoản lúc nào cũng được. Cách xoá tài khoản ghi ở trang Quyền riêng tư.
+# Khi điều khoản thay đổi
+Có thay đổi quan trọng thì app báo trước [số ngày] ngày. Không đồng ý thì bạn có thể ngừng dùng và xoá tài khoản.
+# Luật áp dụng và liên hệ
+Các điều này theo pháp luật Việt Nam.
+Có câu hỏi, viết tới [email liên hệ].

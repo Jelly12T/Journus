@@ -14,34 +14,14 @@ final class InviteViewModel {
         self.router = router
     }
 
-    // MARK: - Texts
-
-    func statusText(for preview: InvitePreview) -> String {
-        switch TripPhase(schedule: preview.schedule) {
-        case .idea: "Chưa chốt ngày"
-        case .upcoming(let daysLeft): "Còn \(daysLeft) ngày"
-        case .ongoing(let day, let total): "Đang đi, ngày \(day)/\(total)"
-        case .finished: "Đã về"
-        }
-    }
-
-    func dateText(for preview: InvitePreview) -> String? {
-        guard let schedule = preview.schedule else { return nil }
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.timeZone = schedule.timeZone
-        formatter.dateFormat = "dd/MM"
-        return "\(formatter.string(from: schedule.startDate)) - \(formatter.string(from: schedule.endDate))"
-    }
-
     // MARK: - Load
 
     func load() {
         Task {
             do {
                 let preview = try await dependency.services.invite.preview(of: dependency.data.link)
-                if preview.isMember {
-                    router.openTrip()
+                if let tripID = preview.joinedTripID {
+                    openTrip(tripID)
                 } else {
                     self.preview = preview
                 }
@@ -58,7 +38,7 @@ final class InviteViewModel {
     // MARK: - Join
 
     func join() {
-        guard let preview, !isJoining else { return }
+        guard preview != nil, !isJoining else { return }
         isJoining = true
         Task {
             defer { isJoining = false }
@@ -67,7 +47,7 @@ final class InviteViewModel {
                 if names.isEmpty {
                     try await join(claiming: nil)
                 } else {
-                    let data = ClaimNameData(names: names, firstColorIndex: preview.memberInitials.count) { [weak self] name in
+                    let data = ClaimNameData(names: names) { [weak self] name in
                         self?.didPick(name)
                     }
                     router.openClaimName(with: dependency.with(data))
@@ -99,14 +79,18 @@ final class InviteViewModel {
     private func join(claiming name: UnclaimedName?) async throws {
         guard let displayName = await displayName(claiming: name) else { return }
         let services = dependency.services
-        try await services.invite.join(dependency.data.link, claiming: name?.id, displayName: displayName)
+        let tripID = try await services.invite.join(dependency.data.link, claiming: name?.id, displayName: displayName)
 
         await services.onboarding.requestNotifications()
         if await services.onboarding.shouldShowWidgetHint() {
-            router.openWidgetHint(with: dependency.with(WidgetHintData()))
+            router.openWidgetHint(with: dependency.with(WidgetHintData(tripID: tripID)))
         } else {
-            router.openTrip()
+            openTrip(tripID)
         }
+    }
+
+    private func openTrip(_ tripID: UUID) {
+        router.openTrip(with: dependency.with(TripData(tripID: tripID)))
     }
 
     private func displayName(claiming name: UnclaimedName?) async -> String? {

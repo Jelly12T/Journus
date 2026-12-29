@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ExitTripViewController" customModule="Journus" customModuleProvider="target">
+            <connections>
+                <outlet property="titleLabel" destination="Exi-Id-001" id="Exi-Id-015"/>
+                <outlet property="messageLabel" destination="Exi-Id-002" id="Exi-Id-016"/>
+                <outlet property="buttonStackView" destination="Exi-Id-003" id="Exi-Id-017"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="Exi-Id-018"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Xoá chuyến?" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Exi-Id-001">
+                    <rect key="frame" x="20" y="26" width="353" height="32"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="26"/>
+                    <color key="textColor" name="Ink"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Lịch trình, ảnh và chi tiêu mất với cả nhóm." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Exi-Id-002">
+                    <rect key="frame" x="20" y="66" width="353" height="40"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                    <color key="textColor" name="TextSecondary"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Exi-Id-003">
+                    <rect key="frame" x="20" y="128" width="353" height="112"/>
+                </stackView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="Exi-Id-001" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="26" id="Exi-Id-004"/>
+                <constraint firstItem="Exi-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Exi-Id-005"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Exi-Id-001" secondAttribute="trailing" constant="20" id="Exi-Id-006"/>
+                <constraint firstItem="Exi-Id-002" firstAttribute="top" secondItem="Exi-Id-001" secondAttribute="bottom" constant="8" id="Exi-Id-007"/>
+                <constraint firstItem="Exi-Id-002" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Exi-Id-008"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Exi-Id-002" secondAttribute="trailing" constant="20" id="Exi-Id-009"/>
+                <constraint firstItem="Exi-Id-003" firstAttribute="top" secondItem="Exi-Id-002" secondAttribute="bottom" constant="22" id="Exi-Id-010"/>
+                <constraint firstItem="Exi-Id-003" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Exi-Id-011"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Exi-Id-003" secondAttribute="trailing" constant="20" id="Exi-Id-012"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Exi-Id-003" secondAttribute="bottom" priority="750" id="Exi-Id-013"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="Exi-Id-003" secondAttribute="bottom" relation="greaterThanOrEqual" constant="16" id="Exi-Id-014"/>
+            </constraints>
+        </view>
+    </objects>
+    <resources>
+        <namedColor name="Ink">
+            <color red="0.07058823529411765" green="0.07058823529411765" blue="0.0784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="TextSecondary">
+            <color red="0.3607843137254902" green="0.3607843137254902" blue="0.38823529411764707" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>

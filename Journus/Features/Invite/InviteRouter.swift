@@ -7,7 +7,7 @@ protocol InviteRouting: AnyObject {
     func askDisplayName() async -> String?
     func openClaimName(with dependency: Dependency<ClaimNameData>)
     func openWidgetHint(with dependency: Dependency<WidgetHintData>)
-    func openTrip()
+    func openTrip(with dependency: Dependency<TripData>)
 }
 
 final class InviteRouter: InviteRouting {
@@ -41,8 +41,9 @@ final class InviteRouter: InviteRouting {
         viewController?.navigationController?.pushViewController(hint, animated: true)
     }
 
-    func openTrip() {
-        viewController?.navigationController?.popToRootViewController(animated: true)
+    func openTrip(with dependency: Dependency<TripData>) {
+        guard let navigationController = viewController?.navigationController else { return }
+        TripRouter.show(with: dependency, in: navigationController, animated: true)
     }
 
     // MARK: - Alerts
@@ -56,28 +57,6 @@ final class InviteRouter: InviteRouting {
     }
 
     func askDisplayName() async -> String? {
-        guard let viewController else { return nil }
-        return await withCheckedContinuation { continuation in
-            let alert = UIAlertController(title: "Mọi người gọi bạn là gì?", message: nil, preferredStyle: .alert)
-            let done = UIAlertAction(title: "Xong", style: .default) { [weak alert] _ in
-                let name = alert?.textFields?.first?.text?.trimmingCharacters(in: .whitespacesAndNewlines)
-                continuation.resume(returning: name)
-            }
-            done.isEnabled = false
-            alert.addTextField { field in
-                field.placeholder = "Tên của bạn"
-                field.textContentType = .givenName
-                field.autocapitalizationType = .words
-                field.addAction(UIAction { [weak field, weak done] _ in
-                    let text = field?.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-                    done?.isEnabled = !text.isEmpty
-                }, for: .editingChanged)
-            }
-            alert.addAction(UIAlertAction(title: "Huỷ", style: .cancel) { _ in
-                continuation.resume(returning: nil)
-            })
-            alert.addAction(done)
-            viewController.present(alert, animated: true)
-        }
+        await viewController?.askDisplayName()
     }
 }

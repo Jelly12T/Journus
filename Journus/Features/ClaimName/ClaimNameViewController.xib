@@ -11,11 +11,10 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ClaimNameViewController" customModule="Journus" customModuleProvider="target">
             <connections>
-                <outlet property="avatarView" destination="Cla-Id-001" id="Cla-Id-016"/>
-                <outlet property="titleLabel" destination="Cla-Id-002" id="Cla-Id-017"/>
-                <outlet property="subtitleLabel" destination="Cla-Id-003" id="Cla-Id-018"/>
-                <outlet property="buttonStackView" destination="Cla-Id-004" id="Cla-Id-019"/>
-                <outlet property="view" destination="i5M-Pr-FkT" id="Cla-Id-020"/>
+                <outlet property="titleLabel" destination="Cla-Id-001" id="Cla-Id-015"/>
+                <outlet property="subtitleLabel" destination="Cla-Id-002" id="Cla-Id-016"/>
+                <outlet property="buttonStackView" destination="Cla-Id-003" id="Cla-Id-017"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="Cla-Id-018"/>
             </connections>
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
@@ -23,57 +22,45 @@
             <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Cla-Id-005">
-                    <rect key="frame" x="24" y="26" width="345" height="125"/>
-                    <subviews>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="T" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cla-Id-001" customClass="AvatarView" customModule="Journus" customModuleProvider="target">
-                            <rect key="frame" x="140" y="0" width="64" height="64"/>
-                            <constraints>
-                                <constraint firstAttribute="width" constant="64" id="Cla-Id-006"/>
-                                <constraint firstAttribute="height" constant="64" id="Cla-Id-007"/>
-                            </constraints>
-                            <fontDescription key="fontDescription" type="system" pointSize="26"/>
-                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                            <nil key="highlightedColor"/>
-                        </label>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Bạn là Tuấn phải không?" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cla-Id-002">
-                            <rect key="frame" x="40" y="72" width="265" height="27"/>
-                            <fontDescription key="fontDescription" type="system" pointSize="22"/>
-                            <color key="textColor" name="Ink"/>
-                            <nil key="highlightedColor"/>
-                        </label>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Nhóm đã ghi sẵn tên này, đang chờ bạn." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cla-Id-003">
-                            <rect key="frame" x="34" y="107" width="277" height="18"/>
-                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                            <color key="textColor" name="TextSecondary"/>
-                            <nil key="highlightedColor"/>
-                        </label>
-                    </subviews>
-                </stackView>
-                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Cla-Id-004">
-                    <rect key="frame" x="24" y="171" width="345" height="110"/>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Bạn là Tuấn phải không?" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cla-Id-001">
+                    <rect key="frame" x="20" y="26" width="353" height="32"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="26"/>
+                    <color key="textColor" name="Ink"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Nhóm đã ghi sẵn tên này, đang chờ bạn." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cla-Id-002">
+                    <rect key="frame" x="20" y="66" width="353" height="40"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                    <color key="textColor" name="TextSecondary"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Cla-Id-003">
+                    <rect key="frame" x="20" y="128" width="353" height="112"/>
                 </stackView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
-                <constraint firstItem="Cla-Id-005" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="26" id="Cla-Id-008"/>
-                <constraint firstItem="Cla-Id-005" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="24" id="Cla-Id-009"/>
-                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Cla-Id-005" secondAttribute="trailing" constant="24" id="Cla-Id-010"/>
-                <constraint firstItem="Cla-Id-004" firstAttribute="top" secondItem="Cla-Id-005" secondAttribute="bottom" constant="20" id="Cla-Id-011"/>
-                <constraint firstItem="Cla-Id-004" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="24" id="Cla-Id-012"/>
-                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Cla-Id-004" secondAttribute="trailing" constant="24" id="Cla-Id-013"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Cla-Id-004" secondAttribute="bottom" priority="750" id="Cla-Id-014"/>
-                <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="Cla-Id-004" secondAttribute="bottom" relation="greaterThanOrEqual" constant="16" id="Cla-Id-015"/>
+                <constraint firstItem="Cla-Id-001" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="26" id="Cla-Id-004"/>
+                <constraint firstItem="Cla-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Cla-Id-005"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Cla-Id-001" secondAttribute="trailing" constant="20" id="Cla-Id-006"/>
+                <constraint firstItem="Cla-Id-002" firstAttribute="top" secondItem="Cla-Id-001" secondAttribute="bottom" constant="8" id="Cla-Id-007"/>
+                <constraint firstItem="Cla-Id-002" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Cla-Id-008"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Cla-Id-002" secondAttribute="trailing" constant="20" id="Cla-Id-009"/>
+                <constraint firstItem="Cla-Id-003" firstAttribute="top" secondItem="Cla-Id-002" secondAttribute="bottom" constant="22" id="Cla-Id-010"/>
+                <constraint firstItem="Cla-Id-003" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Cla-Id-011"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Cla-Id-003" secondAttribute="trailing" constant="20" id="Cla-Id-012"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Cla-Id-003" secondAttribute="bottom" priority="750" id="Cla-Id-013"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="Cla-Id-003" secondAttribute="bottom" relation="greaterThanOrEqual" constant="16" id="Cla-Id-014"/>
             </constraints>
         </view>
     </objects>
     <resources>
         <namedColor name="Ink">
-            <color red="0.03137254901960784" green="0.1568627450980392" blue="0.23137254901960785" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.07058823529411765" green="0.07058823529411765" blue="0.0784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="TextSecondary">
-            <color red="0.2823529411764706" green="0.3843137254901961" blue="0.43529411764705883" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.3607843137254902" green="0.3607843137254902" blue="0.38823529411764707" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>
 </document>

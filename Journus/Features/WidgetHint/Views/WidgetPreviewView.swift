@@ -2,10 +2,10 @@ import UIKit
 
 final class WidgetPreviewView: ScaledCanvasView {
 
-    private let screen = UIView(frame: CGRect(x: 7, y: 7, width: 284, height: 337))
+    private let screen = UIView(frame: CGRect(x: 7, y: 7, width: 286, height: 343))
 
-    // Khung điện thoại trong thiết kế, chiều rộng iPhone 390pt
-    override var designSize: CGSize { CGSize(width: 390, height: 346) }
+    // Khung điện thoại trong thiết kế
+    override var designSize: CGSize { CGSize(width: 300, height: 350) }
 
     // MARK: - Setup
 
@@ -15,20 +15,19 @@ final class WidgetPreviewView: ScaledCanvasView {
         setUpPhone()
         setUpWidget()
         setUpAppIcons()
-        setUpFade()
     }
 
     // MARK: - Phone
 
     private func setUpPhone() {
-        let phone = UIView(frame: CGRect(x: 46, y: 0, width: 298, height: 344))
+        let phone = UIView(frame: CGRect(x: 0, y: 0, width: 300, height: 350))
         phone.backgroundColor = .ink
-        phone.layer.cornerRadius = 44
+        phone.layer.cornerRadius = 52
         phone.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
         canvas.addSubview(phone)
 
         screen.clipsToBounds = true
-        screen.layer.cornerRadius = 37
+        screen.layer.cornerRadius = 45
         screen.layer.maskedCorners = phone.layer.maskedCorners
         phone.addSubview(screen)
 
@@ -37,87 +36,67 @@ final class WidgetPreviewView: ScaledCanvasView {
         wallpaper.frame = screen.bounds
         screen.addSubview(wallpaper)
 
-        let shade = UIView(frame: screen.bounds)
-        shade.backgroundColor = .ink.withAlphaComponent(0.14)
-        screen.addSubview(shade)
-
-        let island = UIView(frame: CGRect(x: 100, y: 11, width: 84, height: 24))
+        let island = UIView(frame: CGRect(x: 103, y: 12, width: 80, height: 23))
         island.backgroundColor = .ink
-        island.layer.cornerRadius = 12
+        island.layer.cornerRadius = 11.5
         screen.addSubview(island)
     }
 
     // MARK: - Widget
 
     private func setUpWidget() {
-        let widget = UIView(frame: CGRect(x: 17, y: 56, width: 250, height: 122))
-        widget.backgroundColor = .background
-        widget.layer.cornerRadius = 22
-        widget.layer.shadowColor = UIColor.ink.cgColor
-        widget.layer.shadowOpacity = 0.3
-        widget.layer.shadowOffset = CGSize(width: 0, height: 10)
-        widget.layer.shadowRadius = 13
+        let widget = UIView(frame: CGRect(x: 16, y: 58, width: 254, height: 124))
+        widget.layer.cornerRadius = 21
+        widget.clipsToBounds = true
         screen.addSubview(widget)
 
-        let photo = PolaroidView(
-            frame: CGRect(x: 14, y: 14.5, width: 86, height: 93),
-            content: .init(
-                image: .widgetPhoto,
-                imageHeight: 66,
-                caption: "đẹp xỉu!",
-                captionSize: 15,
-                captionTop: 1,
-                padding: 5
-            )
-        )
-        photo.transform = CGAffineTransform(degrees: -3)
+        let photo = UIImageView(image: .widgetPhoto)
+        photo.contentMode = .scaleAspectFill
+        photo.frame = widget.bounds
         widget.addSubview(photo)
 
-        let name = UILabel(frame: CGRect(x: 112, y: 43, width: 70, height: 20))
-        name.text = "Hà"
-        name.font = AppFont.heavy(16)
-        name.textColor = .ink
-        widget.addSubview(name)
+        let shade = GradientView(frame: CGRect(x: 0, y: 37, width: 254, height: 87))
+        shade.configure(from: .black.withAlphaComponent(0), to: .black.withAlphaComponent(0.68))
+        widget.addSubview(shade)
 
-        let time = UILabel(frame: CGRect(x: 112, y: 63, width: 72, height: 17))
-        time.text = "5 phút trước"
-        time.font = AppFont.regular(12)
-        time.textColor = .textSecondary
-        time.adjustsFontSizeToFitWidth = true
-        widget.addSubview(time)
+        let avatar = AvatarView(frame: CGRect(x: 12, y: 12, width: 24, height: 24))
+        avatar.configure(initial: "H")
+        avatar.backgroundColor = .white
+        widget.addSubview(avatar)
 
-        let camera = UIImageView(frame: CGRect(x: 186, y: 37, width: 48, height: 48))
+        let note = UILabel(frame: CGRect(x: 13, y: 78, width: 160, height: 20))
+        note.textColor = .white
+        note.setTitle("đẹp xỉu!", size: 16, tracking: -0.025)
+        widget.addSubview(note)
+
+        let author = UILabel(frame: CGRect(x: 13, y: 98, width: 160, height: 15))
+        author.text = "Hà, 5 phút trước"
+        author.font = AppFont.regular(11)
+        author.textColor = .white
+        widget.addSubview(author)
+
+        let camera = UIImageView(frame: CGRect(x: 195, y: 65, width: 47, height: 47))
         camera.image = UIImage(
             systemName: "camera",
-            withConfiguration: UIImage.SymbolConfiguration(pointSize: 18, weight: .medium)
+            withConfiguration: UIImage.SymbolConfiguration(pointSize: 18, weight: .semibold)
         )
         camera.contentMode = .center
-        camera.tintColor = .white
+        camera.tintColor = .ink
         camera.backgroundColor = .brand
-        camera.layer.cornerRadius = 24
+        camera.layer.cornerRadius = 23.5
         widget.addSubview(camera)
     }
 
     // MARK: - App icons
 
     private func setUpAppIcons() {
-        for y in [198, 266] {
-            for x in [17, 83, 149, 215] {
-                let icon = UIView(frame: CGRect(x: x, y: y, width: 52, height: 52))
-                icon.backgroundColor = .white.withAlphaComponent(0.4)
+        for y in [204, 272] {
+            for x in [16, 84, 152, 220] {
+                let icon = UIView(frame: CGRect(x: x, y: y, width: 50, height: 50))
+                icon.backgroundColor = .white.withAlphaComponent(0.26)
                 icon.layer.cornerRadius = 13
                 screen.addSubview(icon)
             }
         }
-    }
-
-    // MARK: - Fade
-
-    private func setUpFade() {
-        let fade = CAGradientLayer()
-        fade.frame = CGRect(x: 0, y: 260, width: 390, height: 86)
-        fade.colors = [UIColor.background.withAlphaComponent(0).cgColor, UIColor.background.cgColor]
-        fade.locations = [0, 0.88]
-        canvas.layer.addSublayer(fade)
     }
 }

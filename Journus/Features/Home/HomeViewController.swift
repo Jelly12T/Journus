@@ -4,12 +4,19 @@ import UIKit
 final class HomeViewController: UIViewController {
 
     @IBOutlet private weak var titleLabel: UILabel!
-    @IBOutlet private weak var firstTripView: FirstTripView!
+    @IBOutlet private weak var addButton: UIButton!
+    @IBOutlet private weak var emptyView: UIView!
+    @IBOutlet private weak var emptyCardView: UIView!
+    @IBOutlet private weak var emptyGradientView: GradientView!
+    @IBOutlet private weak var emptyTitleLabel: UILabel!
+    @IBOutlet private weak var emptySubtitleLabel: UILabel!
+    @IBOutlet private weak var createButton: UIButton!
     @IBOutlet private weak var pasteButton: UIButton!
     @IBOutlet private weak var statusLabel: UILabel!
-    @IBOutlet private weak var tripsButton: UIButton!
-    @IBOutlet private weak var cameraButton: UIButton!
-    @IBOutlet private weak var recapButton: UIButton!
+    @IBOutlet private weak var tripsView: UIView!
+    @IBOutlet private weak var featuredView: FeaturedTripView!
+    @IBOutlet private weak var thumbnailStackView: UIStackView!
+    @IBOutlet private weak var cameraButton: CameraButton!
 
     private let viewModel: HomeViewModel
     private var cancellables = Set<AnyCancellable>()
@@ -32,7 +39,16 @@ final class HomeViewController: UIViewController {
         bindViewModel()
     }
 
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        viewModel.refresh()
+    }
+
     // MARK: - Actions
+
+    @IBAction private func createButtonTapped() {
+        viewModel.createTrip()
+    }
 
     @IBAction private func pasteButtonTapped() {
         viewModel.pasteInvite(UIPasteboard.general.string)
@@ -42,42 +58,55 @@ final class HomeViewController: UIViewController {
         viewModel.openCamera()
     }
 
-    @IBAction private func recapButtonTapped() {
-        viewModel.openRecap()
-    }
-
     // MARK: - Setup
 
     private func setUpViews() {
-        titleLabel.font = AppFont.heavy(30)
-        statusLabel.font = AppFont.regular(14)
-        firstTripView.onTap = { [weak self] in self?.viewModel.createTrip() }
+        titleLabel.setTitle("Journus", size: 27, tracking: -0.05)
+        addButton.configuration = .circle(symbol: "plus", pointSize: 21)
+        addButton.accessibilityLabel = "Tạo chuyến mới"
 
-        pasteButton.configuration = .capsule(
-            title: "Dán link mời",
-            font: AppFont.semibold(16),
-            background: .sky,
-            foreground: .ink,
-            image: UIImage(systemName: "link")
-        )
-        cameraButton.configuration = .circle(symbol: "camera", pointSize: 24, background: .brand, foreground: .white)
-        cameraButton.accessibilityLabel = "Chụp ảnh"
-        setTab(tripsButton, title: "Chuyến đi", isSelected: true)
-        setTab(recapButton, title: "Hồi ức", isSelected: false)
+        emptyCardView.layer.cornerRadius = 32
+        emptyGradientView.configure(from: .black.withAlphaComponent(0.5), to: .black.withAlphaComponent(0))
+        emptyTitleLabel.setTitle("Chuyến đầu tiên\nđi đâu?", size: 36)
+        emptySubtitleLabel.font = AppFont.regular(17)
+        createButton.configuration = .capsule(title: "Tạo chuyến")
+        pasteButton.configuration = .capsule(title: "Dán link mời", background: .white, foreground: .ink)
+        statusLabel.font = AppFont.regular(15)
     }
 
-    private func setTab(_ button: UIButton, title: String, isSelected: Bool) {
-        var configuration = UIButton.Configuration.plain()
-        let font = isSelected ? AppFont.semibold(15) : AppFont.medium(15)
-        configuration.attributedTitle = AttributedString(title, attributes: AttributeContainer([.font: font]))
-        configuration.baseForegroundColor = isSelected ? .ink : .textSecondary
-        button.configuration = configuration
-        if isSelected { button.accessibilityTraits.insert(.selected) }
+    // MARK: - Trips
+
+    private func show(_ items: [HomeViewModel.Item]) {
+        emptyView.isHidden = !items.isEmpty
+        tripsView.isHidden = items.isEmpty
+        addButton.isHidden = items.isEmpty
+        guard let featured = items.first else { return }
+
+        featuredView.configure(with: featured)
+        featuredView.onTap = { [weak self] in self?.viewModel.openTrip(featured.trip) }
+        featuredView.onHold = { [weak self] in self?.viewModel.exitTrip(featured.trip) }
+
+        thumbnailStackView.arrangedSubviews.forEach { $0.removeFromSuperview() }
+        for item in items.dropFirst() {
+            let thumbnail = TripThumbnailView(item: item)
+            thumbnail.onTap = { [weak self] in self?.viewModel.openTrip(item.trip) }
+            thumbnail.onHold = { [weak self] in self?.viewModel.exitTrip(item.trip) }
+            thumbnailStackView.addArrangedSubview(thumbnail)
+        }
     }
 
     // MARK: - Binding
 
     private func bindViewModel() {
+        viewModel.$items
+            .sink { [weak self] in self?.show($0) }
+            .store(in: &cancellables)
+
+        NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)
+            .merge(with: NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification))
+            .sink { [weak self] _ in self?.viewModel.refresh() }
+            .store(in: &cancellables)
+
         viewModel.$inviteStatus
             .sink { [weak self] in self?.statusLabel.text = $0 }
             .store(in: &cancellables)

@@ -3,20 +3,19 @@ import UIKit
 
 final class InviteViewController: UIViewController {
 
-    @IBOutlet private weak var closeButton: UIButton!
     @IBOutlet private weak var loadingView: UIActivityIndicatorView!
     @IBOutlet private weak var contentView: UIView!
-    @IBOutlet private weak var inviterAvatarView: AvatarView!
+    @IBOutlet private weak var coverView: UIView!
+    @IBOutlet private weak var coverImageView: UIImageView!
+    @IBOutlet private weak var gradientView: GradientView!
+    @IBOutlet private weak var inviterLabel: UILabel!
     @IBOutlet private weak var titleLabel: UILabel!
-    @IBOutlet private weak var coverView: InviteCoverView!
-    @IBOutlet private weak var dateStripView: UIView!
-    @IBOutlet private weak var statusLabel: UILabel!
     @IBOutlet private weak var dateLabel: UILabel!
-    @IBOutlet private weak var avatarStackView: UIStackView!
+    @IBOutlet private weak var closeButton: UIButton!
+    @IBOutlet private weak var avatarStackView: AvatarStackView!
     @IBOutlet private weak var memberCountLabel: UILabel!
     @IBOutlet private weak var joinButton: UIButton!
 
-    private let maxAvatars = 5
     private let viewModel: InviteViewModel
     private var cancellables = Set<AnyCancellable>()
 
@@ -52,42 +51,24 @@ final class InviteViewController: UIViewController {
     // MARK: - Setup
 
     private func setUpViews() {
-        closeButton.configuration = .circle(symbol: "xmark", pointSize: 16, background: .sky, foreground: .ink)
+        closeButton.configuration = .circle(symbol: "xmark", background: .ink.withAlphaComponent(0.72), foreground: .white)
         closeButton.accessibilityLabel = "Đóng lời mời"
-        joinButton.configuration = .capsule(title: "Tham gia", background: .brand, foreground: .white)
-
-        titleLabel.font = AppFont.heavy(24)
-        statusLabel.font = AppFont.semibold(16)
-        memberCountLabel.font = AppFont.regular(15)
-        dateLabel.font = AppFont.film(27)
-        dateLabel.layer.shadowColor = UIColor.filmGlow.cgColor
-        dateLabel.layer.shadowOpacity = 0.7
-        dateLabel.layer.shadowOffset = .zero
-        dateLabel.layer.shadowRadius = 3
-        dateStripView.layer.cornerRadius = 10
+        joinButton.configuration = .capsule(title: "Tham gia")
+        coverView.layer.cornerRadius = 36
+        gradientView.configure(from: .black.withAlphaComponent(0), to: .black.withAlphaComponent(0.66))
+        inviterLabel.font = AppFont.semibold(18)
+        dateLabel.font = AppFont.mono(16)
+        memberCountLabel.font = AppFont.regular(16)
         contentView.isHidden = true
     }
 
     private func show(_ preview: InvitePreview) {
-        titleLabel.text = "\(preview.inviterName) rủ bạn đi cùng"
-        inviterAvatarView.configure(
-            initial: String(preview.inviterName.prefix(1)),
-            colorIndex: preview.inviterIndex,
-            borderColor: .white
-        )
-        coverView.configure(image: preview.cover, tripName: preview.tripName)
-        statusLabel.text = viewModel.statusText(for: preview)
-        dateLabel.text = viewModel.dateText(for: preview)
+        coverImageView.image = preview.cover
+        inviterLabel.text = "\(preview.inviterName) rủ bạn đi cùng"
+        titleLabel.setTitle(preview.tripName, size: 46, tracking: -0.045)
+        dateLabel.text = preview.dates?.stampText ?? "Chưa chốt ngày"
         memberCountLabel.text = "\(preview.memberInitials.count) người đang ở trong nhóm"
-
-        avatarStackView.arrangedSubviews.forEach { $0.removeFromSuperview() }
-        for (index, initial) in preview.memberInitials.prefix(maxAvatars).enumerated() {
-            let avatar = AvatarView()
-            avatar.configure(initial: initial, colorIndex: index, borderColor: .background)
-            avatar.widthAnchor.constraint(equalToConstant: 34).isActive = true
-            avatar.heightAnchor.constraint(equalToConstant: 34).isActive = true
-            avatarStackView.addArrangedSubview(avatar)
-        }
+        avatarStackView.configure(initials: preview.memberInitials)
         contentView.isHidden = false
         loadingView.stopAnimating()
     }

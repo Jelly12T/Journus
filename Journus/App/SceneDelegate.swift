@@ -4,12 +4,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
 
-    private let services = AppServices(
-        auth: SceneDelegate.makeAuthService(),
-        session: SessionStore(),
-        invite: MockInviteService(),
-        onboarding: OnboardingService()
-    )
+    private let services = SceneDelegate.makeServices()
     private let navigationController = UINavigationController()
 
     func scene(
@@ -36,6 +31,30 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     // MARK: - Services
 
+    private static func makeServices() -> AppServices {
+        let session = SessionStore()
+        let trips = TripStore()
+        let places = PlaceStore()
+        let photos = PhotoService(session: session)
+        return AppServices(
+            auth: makeAuthService(),
+            session: session,
+            trips: trips,
+            places: places,
+            photos: photos,
+            location: LocationService(),
+            capture: CaptureService(
+                session: session,
+                trips: trips,
+                places: places,
+                photos: photos,
+                namer: PlaceNamer()
+            ),
+            invite: MockInviteService(session: session, trips: trips),
+            onboarding: OnboardingService()
+        )
+    }
+
     private static func makeAuthService() -> AuthServicing {
         #if DEV
         DevAuthService()
@@ -47,6 +66,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     // MARK: - Root
 
     private func showRoot(invite: InviteLink?) {
+        services.capture.sendDrafts()
         let screens: [UIViewController]
         if let user = services.session.user {
             screens = HomeRouter.stack(with: Dependency(services: services, data: HomeData(user: user)), invite: invite)

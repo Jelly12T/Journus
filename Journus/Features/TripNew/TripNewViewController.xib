@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="TripNewViewController" customModule="Journus" customModuleProvider="target">
+            <connections>
+                <outlet property="closeButton" destination="Tri-Id-001" id="Tri-Id-045"/>
+                <outlet property="titleLabel" destination="Tri-Id-002" id="Tri-Id-046"/>
+                <outlet property="nameField" destination="Tri-Id-003" id="Tri-Id-047"/>
+                <outlet property="dateControl" destination="Tri-Id-004" id="Tri-Id-048"/>
+                <outlet property="dateTitleLabel" destination="Tri-Id-005" id="Tri-Id-049"/>
+                <outlet property="dateLabel" destination="Tri-Id-006" id="Tri-Id-050"/>
+                <outlet property="errorLabel" destination="Tri-Id-007" id="Tri-Id-051"/>
+                <outlet property="createButton" destination="Tri-Id-008" id="Tri-Id-052"/>
+                <outlet property="createBottomConstraint" destination="Tri-Id-009" id="Tri-Id-053"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="Tri-Id-054"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-001">
+                    <rect key="frame" x="14" y="66" width="44" height="44"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="44" id="Tri-Id-014"/>
+                        <constraint firstAttribute="height" constant="44" id="Tri-Id-015"/>
+                    </constraints>
+                    <state key="normal" title=""/>
+                    <connections>
+                        <action selector="closeButtonTapped" destination="-1" eventType="touchUpInside" id="Tri-Id-013"/>
+                    </connections>
+                </button>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Đi đâu?" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-002">
+                    <rect key="frame" x="20" y="140" width="353" height="44"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="40"/>
+                    <color key="textColor" name="Ink"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" textAlignment="natural" minimumFontSize="17" placeholder="Tên chuyến" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-003">
+                    <rect key="frame" x="20" y="206" width="353" height="68"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="68" id="Tri-Id-016"/>
+                    </constraints>
+                    <color key="textColor" name="Ink"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="22"/>
+                    <textInputTraits key="textInputTraits" autocapitalizationType="sentences" returnKeyType="done"/>
+                    <connections>
+                        <action selector="nameChanged" destination="-1" eventType="editingChanged" id="Tri-Id-017"/>
+                    </connections>
+                </textField>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-004" customClass="UIControl">
+                    <rect key="frame" x="20" y="284" width="353" height="68"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Ngày đi" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-005">
+                            <rect key="frame" x="20" y="24" width="70" height="20"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <color key="textColor" name="TextSecondary"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Chưa chốt" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-006">
+                            <rect key="frame" x="200" y="24" width="110" height="20"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <color key="textColor" name="Ink"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-010">
+                            <rect key="frame" x="325" y="26" width="12" height="16"/>
+                            <color key="tintColor" name="TextSecondary"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="12" id="Tri-Id-011"/>
+                                <constraint firstAttribute="height" constant="16" id="Tri-Id-012"/>
+                            </constraints>
+                        </imageView>
+                    </subviews>
+                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstItem="Tri-Id-005" firstAttribute="leading" secondItem="Tri-Id-004" secondAttribute="leading" constant="20" id="Tri-Id-018"/>
+                        <constraint firstItem="Tri-Id-005" firstAttribute="centerY" secondItem="Tri-Id-004" secondAttribute="centerY" id="Tri-Id-019"/>
+                        <constraint firstItem="Tri-Id-006" firstAttribute="leading" secondItem="Tri-Id-005" secondAttribute="trailing" relation="greaterThanOrEqual" constant="8" id="Tri-Id-020"/>
+                        <constraint firstItem="Tri-Id-006" firstAttribute="centerY" secondItem="Tri-Id-004" secondAttribute="centerY" id="Tri-Id-021"/>
+                        <constraint firstItem="Tri-Id-010" firstAttribute="leading" secondItem="Tri-Id-006" secondAttribute="trailing" constant="8" id="Tri-Id-022"/>
+                        <constraint firstItem="Tri-Id-010" firstAttribute="centerY" secondItem="Tri-Id-004" secondAttribute="centerY" id="Tri-Id-023"/>
+                        <constraint firstItem="Tri-Id-004" firstAttribute="trailing" secondItem="Tri-Id-010" secondAttribute="trailing" constant="18" id="Tri-Id-024"/>
+                        <constraint firstItem="Tri-Id-004" firstAttribute="height" constant="68" id="Tri-Id-025"/>
+                    </constraints>
+                    <connections>
+                        <action selector="dateControlTapped" destination="-1" eventType="touchUpInside" id="Tri-Id-026"/>
+                    </connections>
+                </view>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-007">
+                    <rect key="frame" x="24" y="366" width="345" height="20"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                    <color key="textColor" name="Danger"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-008">
+                    <rect key="frame" x="20" y="748" width="353" height="60"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="60" id="Tri-Id-028"/>
+                    </constraints>
+                    <state key="normal" title="Tạo chuyến"/>
+                    <connections>
+                        <action selector="createButtonTapped" destination="-1" eventType="touchUpInside" id="Tri-Id-027"/>
+                    </connections>
+                </button>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" name="Background"/>
+            <constraints>
+                <constraint firstItem="Tri-Id-001" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="7" id="Tri-Id-029"/>
+                <constraint firstItem="Tri-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="14" id="Tri-Id-030"/>
+                <constraint firstItem="Tri-Id-002" firstAttribute="top" secondItem="Tri-Id-001" secondAttribute="bottom" constant="30" id="Tri-Id-031"/>
+                <constraint firstItem="Tri-Id-002" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Tri-Id-032"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Tri-Id-002" secondAttribute="trailing" constant="20" id="Tri-Id-033"/>
+                <constraint firstItem="Tri-Id-003" firstAttribute="top" secondItem="Tri-Id-002" secondAttribute="bottom" constant="22" id="Tri-Id-034"/>
+                <constraint firstItem="Tri-Id-003" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Tri-Id-035"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Tri-Id-003" secondAttribute="trailing" constant="20" id="Tri-Id-036"/>
+                <constraint firstItem="Tri-Id-004" firstAttribute="top" secondItem="Tri-Id-003" secondAttribute="bottom" constant="10" id="Tri-Id-037"/>
+                <constraint firstItem="Tri-Id-004" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Tri-Id-038"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Tri-Id-004" secondAttribute="trailing" constant="20" id="Tri-Id-039"/>
+                <constraint firstItem="Tri-Id-007" firstAttribute="top" secondItem="Tri-Id-004" secondAttribute="bottom" constant="14" id="Tri-Id-040"/>
+                <constraint firstItem="Tri-Id-007" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="24" id="Tri-Id-041"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Tri-Id-007" secondAttribute="trailing" constant="24" id="Tri-Id-042"/>
+                <constraint firstItem="Tri-Id-008" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Tri-Id-043"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Tri-Id-008" secondAttribute="trailing" constant="20" id="Tri-Id-044"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Tri-Id-008" secondAttribute="bottom" constant="10" id="Tri-Id-009"/>
+            </constraints>
+        </view>
+    </objects>
+    <resources>
+        <namedColor name="Background">
+            <color red="0.9568627450980393" green="0.9568627450980393" blue="0.9607843137254902" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Danger">
+            <color red="0.7215686274509804" green="0.058823529411764705" blue="0.22745098039215686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Ink">
+            <color red="0.07058823529411765" green="0.07058823529411765" blue="0.0784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="TextSecondary">
+            <color red="0.3607843137254902" green="0.3607843137254902" blue="0.38823529411764707" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>

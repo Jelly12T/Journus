@@ -2,9 +2,10 @@ import UIKit
 
 protocol HomeRouting: AnyObject {
     func openInvite(with dependency: Dependency<InviteData>)
-    func openNewTrip()
-    func openCamera()
-    func openRecap()
+    func openNewTrip(with dependency: Dependency<TripNewData>)
+    func openTrip(with dependency: Dependency<TripData>)
+    func openExitTrip(with dependency: Dependency<ExitTripData>)
+    func openCamera(with dependency: Dependency<CameraData>)
 }
 
 final class HomeRouter: HomeRouting {
@@ -23,26 +24,38 @@ final class HomeRouter: HomeRouting {
 
     static func stack(with dependency: Dependency<HomeData>, invite: InviteLink?) -> [UIViewController] {
         let home = build(with: dependency)
-        guard let invite else { return [home] }
-        return [home, InviteRouter.build(with: dependency.with(InviteData(link: invite)))]
+        if let invite {
+            return [home, InviteRouter.build(with: dependency.with(InviteData(link: invite)))]
+        }
+        let services = dependency.services
+        guard let trip = services.capture.target(at: services.location.point, openedIn: nil).trip else { return [home] }
+        return [home, TripRouter.build(with: dependency.with(TripData(tripID: trip.id)))]
     }
 
     // MARK: - Navigation
 
     func openInvite(with dependency: Dependency<InviteData>) {
-        let invite = InviteRouter.build(with: dependency)
-        viewController?.navigationController?.pushViewController(invite, animated: true)
+        push(InviteRouter.build(with: dependency))
     }
 
-    func openNewTrip() {
-        viewController?.showMessage("Màn Chuyến mới chưa làm.")
+    func openNewTrip(with dependency: Dependency<TripNewData>) {
+        push(TripNewRouter.build(with: dependency))
     }
 
-    func openCamera() {
-        viewController?.showMessage("Màn Máy ảnh chưa làm.")
+    func openTrip(with dependency: Dependency<TripData>) {
+        push(TripRouter.build(with: dependency))
     }
 
-    func openRecap() {
-        viewController?.showMessage("Màn Hồi ức chưa làm.")
+    func openExitTrip(with dependency: Dependency<ExitTripData>) {
+        guard let viewController else { return }
+        viewController.present(ExitTripRouter.build(with: dependency, width: viewController.view.bounds.width), animated: true)
+    }
+
+    func openCamera(with dependency: Dependency<CameraData>) {
+        viewController?.present(CameraRouter.build(with: dependency), animated: true)
+    }
+
+    private func push(_ screen: UIViewController) {
+        viewController?.navigationController?.pushViewController(screen, animated: true)
     }
 }

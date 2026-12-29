@@ -2,12 +2,12 @@ import UIKit
 
 struct InvitePreview {
     let tripName: String
-    let schedule: TripSchedule?
+    let dates: TripDateRange?
+    let timeZone: TimeZone
     let cover: UIImage?
     let inviterName: String
-    let inviterIndex: Int
     let memberInitials: [String]
-    let isMember: Bool
+    let joinedTripID: UUID?
 }
 
 struct UnclaimedName {
@@ -23,5 +23,5 @@ enum InviteError: Error {
 protocol InviteServicing: AnyObject {
     func preview(of link: InviteLink) async throws -> InvitePreview
     func unclaimedNames(of link: InviteLink) async throws -> [UnclaimedName]
-    func join(_ link: InviteLink, claiming nameID: String?, displayName: String) async throws
+    func join(_ link: InviteLink, claiming nameID: String?, displayName: String) async throws -> UUID
 }

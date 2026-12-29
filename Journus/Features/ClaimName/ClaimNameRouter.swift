@@ -15,14 +15,7 @@ final class ClaimNameRouter: ClaimNameRouting {
         let viewModel = ClaimNameViewModel(dependency: dependency, router: router)
         let viewController = ClaimNameViewController(viewModel: viewModel)
         router.viewController = viewController
-
-        let height = viewController.view.systemLayoutSizeFitting(
-            CGSize(width: width, height: UIView.layoutFittingCompressedSize.height),
-            withHorizontalFittingPriority: .required,
-            verticalFittingPriority: .fittingSizeLevel
-        ).height
-        viewController.sheetPresentationController?.detents = [.custom { _ in height }]
-        viewController.sheetPresentationController?.preferredCornerRadius = 26
+        viewController.fitSheetToContent(width: width)
         return viewController
     }
 

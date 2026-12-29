@@ -10,6 +10,8 @@ final class WidgetHintViewModel {
         self.router = router
     }
 
+    var buttonTitle: String { dependency.data.tripID == nil ? "Xong" : "Vào chuyến" }
+
     // MARK: - Actions
 
     func didShow() {
@@ -17,6 +19,7 @@ final class WidgetHintViewModel {
     }
 
     func openTrip() {
-        router.openTrip()
+        guard let tripID = dependency.data.tripID else { return router.close() }
+        router.openTrip(with: dependency.with(TripData(tripID: tripID)))
     }
 }

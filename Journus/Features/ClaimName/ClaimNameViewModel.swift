@@ -6,7 +6,6 @@ final class ClaimNameViewModel {
     private let router: ClaimNameRouting
 
     var names: [UnclaimedName] { dependency.data.names }
-    var firstColorIndex: Int { dependency.data.firstColorIndex }
     var singleName: UnclaimedName? { names.count == 1 ? names.first : nil }
 
     init(dependency: Dependency<ClaimNameData>, router: ClaimNameRouting) {

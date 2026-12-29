@@ -2,7 +2,6 @@ import UIKit
 
 final class ClaimNameViewController: UIViewController {
 
-    @IBOutlet private weak var avatarView: AvatarView!
     @IBOutlet private weak var titleLabel: UILabel!
     @IBOutlet private weak var subtitleLabel: UILabel!
     @IBOutlet private weak var buttonStackView: UIStackView!
@@ -30,36 +29,20 @@ final class ClaimNameViewController: UIViewController {
     // MARK: - Setup
 
     private func setUpTexts() {
-        titleLabel.font = AppFont.heavy(22)
-        titleLabel.text = viewModel.title
-        subtitleLabel.font = AppFont.regular(15)
+        titleLabel.setTitle(viewModel.title, size: 26, tracking: -0.03)
+        subtitleLabel.font = AppFont.regular(16)
         subtitleLabel.text = viewModel.subtitle
-
-        avatarView.isHidden = viewModel.singleName == nil
-        if let name = viewModel.singleName {
-            avatarView.configure(
-                initial: String(name.name.prefix(1)),
-                colorIndex: viewModel.firstColorIndex,
-                borderColor: .white
-            )
-        }
     }
 
     private func setUpButtons() {
         for name in viewModel.names {
-            addButton(
-                configuration: .capsule(title: viewModel.buttonTitle(for: name), background: .brand, foreground: .white),
-                height: 54
-            ) { [weak self] in self?.viewModel.pick(name) }
+            addButton(configuration: .capsule(title: viewModel.buttonTitle(for: name)), height: 56) { [weak self] in
+                self?.viewModel.pick(name)
+            }
         }
-
-        var other = UIButton.Configuration.plain()
-        other.attributedTitle = AttributedString(
-            "Không, mình là người khác",
-            attributes: AttributeContainer([.font: AppFont.semibold(16)])
-        )
-        other.baseForegroundColor = .brand
-        addButton(configuration: other, height: 48) { [weak self] in self?.viewModel.pick(nil) }
+        addButton(configuration: .text("Không, mình là người khác"), height: 50) { [weak self] in
+            self?.viewModel.pick(nil)
+        }
     }
 
     private func addButton(configuration: UIButton.Configuration, height: CGFloat, onTap: @escaping () -> Void) {

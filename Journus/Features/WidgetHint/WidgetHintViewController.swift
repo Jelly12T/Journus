@@ -22,8 +22,8 @@ final class WidgetHintViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        titleLabel.font = AppFont.heavy(25)
-        openTripButton.configuration = .capsule(title: "Vào chuyến", background: .brand, foreground: .white)
+        titleLabel.setTitle("Đưa ảnh của nhóm ra màn hình chính", size: 30)
+        openTripButton.configuration = .capsule(title: viewModel.buttonTitle)
         setUpSteps()
     }
 
@@ -50,8 +50,7 @@ final class WidgetHintViewController: UIViewController {
             stepStackView.addArrangedSubview(WidgetStepView(
                 number: index + 1,
                 text: step.text,
-                boldParts: step.bold,
-                showsDivider: index < steps.count - 1
+                boldParts: step.bold
             ))
         }
     }

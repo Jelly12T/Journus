@@ -11,10 +11,10 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="WidgetHintViewController" customModule="Journus" customModuleProvider="target">
             <connections>
-                <outlet property="titleLabel" destination="Wid-Id-002" id="Wid-Id-023"/>
-                <outlet property="stepStackView" destination="Wid-Id-003" id="Wid-Id-024"/>
-                <outlet property="openTripButton" destination="Wid-Id-004" id="Wid-Id-025"/>
-                <outlet property="view" destination="i5M-Pr-FkT" id="Wid-Id-026"/>
+                <outlet property="titleLabel" destination="Wid-Id-002" id="Wid-Id-021"/>
+                <outlet property="stepStackView" destination="Wid-Id-003" id="Wid-Id-022"/>
+                <outlet property="openTripButton" destination="Wid-Id-004" id="Wid-Id-023"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="Wid-Id-024"/>
             </connections>
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
@@ -23,23 +23,22 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Wid-Id-001" customClass="WidgetPreviewView" customModule="Journus" customModuleProvider="target">
-                    <rect key="frame" x="0" y="82" width="393" height="344"/>
+                    <rect key="frame" x="0" y="76" width="393" height="350"/>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                 </view>
-                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Thấy ảnh của nhóm
-mà không cần mở app" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Wid-Id-002">
-                    <rect key="frame" x="24" y="440" width="345" height="60"/>
-                    <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Đưa ảnh của nhóm ra màn hình chính" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Wid-Id-002">
+                    <rect key="frame" x="24" y="456" width="345" height="66"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="30"/>
                     <color key="textColor" name="Ink"/>
                     <nil key="highlightedColor"/>
                 </label>
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="0" translatesAutoresizingMaskIntoConstraints="NO" id="Wid-Id-003">
-                    <rect key="frame" x="24" y="518" width="345" height="150"/>
+                    <rect key="frame" x="24" y="536" width="345" height="162"/>
                 </stackView>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Wid-Id-004">
-                    <rect key="frame" x="24" y="764" width="345" height="54"/>
+                    <rect key="frame" x="20" y="748" width="353" height="60"/>
                     <constraints>
-                        <constraint firstAttribute="height" constant="54" id="Wid-Id-006"/>
+                        <constraint firstAttribute="height" constant="60" id="Wid-Id-006"/>
                     </constraints>
                     <state key="normal" title="Vào chuyến"/>
                     <connections>
@@ -50,31 +49,29 @@ mà không cần mở app" textAlignment="center" lineBreakMode="tailTruncation"
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" name="Background"/>
             <constraints>
-                <constraint firstItem="Wid-Id-001" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="23" id="Wid-Id-007"/>
+                <constraint firstItem="Wid-Id-001" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="17" id="Wid-Id-007"/>
                 <constraint firstItem="Wid-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="Wid-Id-008"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Wid-Id-001" secondAttribute="trailing" id="Wid-Id-009"/>
-                <constraint firstItem="Wid-Id-001" firstAttribute="height" relation="greaterThanOrEqual" constant="260" priority="745" id="Wid-Id-010"/>
-                <constraint firstItem="Wid-Id-002" firstAttribute="top" secondItem="Wid-Id-001" secondAttribute="bottom" constant="14" id="Wid-Id-011"/>
+                <constraint firstItem="Wid-Id-001" firstAttribute="height" constant="350" priority="740" id="Wid-Id-010"/>
+                <constraint firstItem="Wid-Id-002" firstAttribute="top" secondItem="Wid-Id-001" secondAttribute="bottom" constant="30" id="Wid-Id-011"/>
                 <constraint firstItem="Wid-Id-002" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="24" id="Wid-Id-012"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Wid-Id-002" secondAttribute="trailing" constant="24" id="Wid-Id-013"/>
-                <constraint firstItem="Wid-Id-003" firstAttribute="top" secondItem="Wid-Id-002" secondAttribute="bottom" constant="18" id="Wid-Id-014"/>
+                <constraint firstItem="Wid-Id-003" firstAttribute="top" secondItem="Wid-Id-002" secondAttribute="bottom" constant="14" id="Wid-Id-014"/>
                 <constraint firstItem="Wid-Id-003" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="24" id="Wid-Id-015"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Wid-Id-003" secondAttribute="trailing" constant="24" id="Wid-Id-016"/>
-                <constraint firstItem="Wid-Id-004" firstAttribute="top" secondItem="Wid-Id-003" secondAttribute="bottom" constant="96" priority="740" id="Wid-Id-017"/>
-                <constraint firstItem="Wid-Id-004" firstAttribute="top" secondItem="Wid-Id-003" secondAttribute="bottom" relation="greaterThanOrEqual" constant="16" id="Wid-Id-018"/>
-                <constraint firstItem="Wid-Id-004" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="24" id="Wid-Id-019"/>
-                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Wid-Id-004" secondAttribute="trailing" constant="24" id="Wid-Id-020"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Wid-Id-004" secondAttribute="bottom" priority="750" id="Wid-Id-021"/>
-                <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="Wid-Id-004" secondAttribute="bottom" relation="greaterThanOrEqual" constant="16" id="Wid-Id-022"/>
+                <constraint firstItem="Wid-Id-004" firstAttribute="top" secondItem="Wid-Id-003" secondAttribute="bottom" relation="greaterThanOrEqual" constant="12" id="Wid-Id-017"/>
+                <constraint firstItem="Wid-Id-004" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Wid-Id-018"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Wid-Id-004" secondAttribute="trailing" constant="20" id="Wid-Id-019"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Wid-Id-004" secondAttribute="bottom" constant="10" id="Wid-Id-020"/>
             </constraints>
         </view>
     </objects>
     <resources>
         <namedColor name="Background">
-            <color red="0.9490196078431372" green="0.9803921568627451" blue="0.9882352941176471" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.9568627450980393" green="0.9568627450980393" blue="0.9607843137254902" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="Ink">
-            <color red="0.03137254901960784" green="0.1568627450980392" blue="0.23137254901960785" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.07058823529411765" green="0.07058823529411765" blue="0.0784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>
 </document>

@@ -1,0 +1,59 @@
+import Foundation
+
+struct CalendarDay: Codable, Hashable, Comparable {
+    let year: Int
+    let month: Int
+    let day: Int
+
+    init(year: Int, month: Int, day: Int) {
+        self.year = year
+        self.month = month
+        self.day = day
+    }
+
+    init?(_ components: DateComponents) {
+        guard let year = components.year, let month = components.month, let day = components.day else { return nil }
+        self.init(year: year, month: month, day: day)
+    }
+
+    init(date: Date, timeZone: TimeZone) {
+        let parts = Calendar.gregorian(in: timeZone).dateComponents([.year, .month, .day], from: date)
+        self.init(year: parts.year ?? 0, month: parts.month ?? 0, day: parts.day ?? 0)
+    }
+
+    func date(in timeZone: TimeZone) -> Date {
+        let calendar = Calendar.gregorian(in: timeZone)
+        return calendar.date(from: DateComponents(year: year, month: month, day: day)) ?? .distantPast
+    }
+
+    var shortText: String { "\(day)/\(month)" }
+
+    static func < (lhs: CalendarDay, rhs: CalendarDay) -> Bool {
+        (lhs.year, lhs.month, lhs.day) < (rhs.year, rhs.month, rhs.day)
+    }
+}
+
+// MARK: - TripDateRange
+
+struct TripDateRange: Codable, Hashable {
+    let start: CalendarDay
+    let end: CalendarDay
+
+    var text: String {
+        "\(start.shortText) – \(end.shortText)"
+    }
+
+    var stampText: String {
+        String(format: "%02d.%02d – %02d.%02d", start.day, start.month, end.day, end.month)
+    }
+}
+
+// MARK: - Calendar
+
+extension Calendar {
+    static func gregorian(in timeZone: TimeZone) -> Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        return calendar
+    }
+}
