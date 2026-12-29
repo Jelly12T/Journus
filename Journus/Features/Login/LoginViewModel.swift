@@ -1,0 +1,37 @@
+import Combine
+
+final class LoginViewModel {
+
+    @Published private(set) var loadingProvider: AuthProvider?
+    @Published private(set) var errorMessage: String?
+
+    private let dependency: Dependency<LoginData>
+    private let router: LoginRouting
+
+    init(dependency: Dependency<LoginData>, router: LoginRouting) {
+        self.dependency = dependency
+        self.router = router
+    }
+
+    // MARK: - Sign in
+
+    func signIn(with provider: AuthProvider) {
+        guard loadingProvider == nil else { return }
+        loadingProvider = provider
+        errorMessage = nil
+
+        Task {
+            defer { loadingProvider = nil }
+            do {
+                let user = try await dependency.services.auth.signIn(with: provider)
+                dependency.services.session.user = user
+                router.openHome(with: dependency.with(HomeData(user: user)))
+            } catch AuthError.cancelled {
+            } catch AuthError.notConfigured {
+                errorMessage = "Đăng nhập bằng Google chưa dùng được. Bạn dùng Apple nhé."
+            } catch {
+                errorMessage = "Chưa đăng nhập được. Bạn thử lại nhé."
+            }
+        }
+    }
+}
