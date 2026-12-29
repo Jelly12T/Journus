@@ -4,6 +4,10 @@ options:
   deploymentTarget:
     iOS: "18.0"
   createIntermediateGroups: true
+configs:
+  Debug: debug
+  Dev: debug
+  Release: release
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -33,7 +37,26 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+      configs:
+        Dev:
+          PRODUCT_BUNDLE_IDENTIFIER: com.journus.app.dev
+          INFOPLIST_KEY_CFBundleDisplayName: Journus Dev
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG DEV
 schemes:
+  Journus Dev:
+    build:
+      targets:
+        Journus: all
+    run:
+      config: Dev
+    test:
+      config: Dev
+    profile:
+      config: Dev
+    analyze:
+      config: Dev
+    archive:
+      config: Dev
   Journus:
     build:
       targets:

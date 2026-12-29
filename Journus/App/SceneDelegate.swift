@@ -5,7 +5,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
 
     private let services = AppServices(
-        auth: AuthService(),
+        auth: SceneDelegate.makeAuthService(),
         session: SessionStore(),
         invite: MockInviteService(),
         onboarding: OnboardingService()
@@ -32,6 +32,16 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let invite = inviteLink(in: URLContexts) else { return }
         navigationController.dismiss(animated: false)
         showRoot(invite: invite)
+    }
+
+    // MARK: - Services
+
+    private static func makeAuthService() -> AuthServicing {
+        #if DEV
+        DevAuthService()
+        #else
+        AuthService()
+        #endif
     }
 
     // MARK: - Root
