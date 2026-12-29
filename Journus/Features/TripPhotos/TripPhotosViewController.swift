@@ -188,6 +188,6 @@ extension TripPhotosViewController: UICollectionViewDataSource {
 
 extension TripPhotosViewController: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        viewModel.openPhoto()
+        viewModel.openPhoto(sections[indexPath.section].photos[indexPath.item])
     }
 }

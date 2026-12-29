@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="PlaceEditViewController" customModule="Journus" customModuleProvider="target">
+            <connections>
+                <outlet property="nameField" destination="Pla-Id-001" id="Pla-Id-047"/>
+                <outlet property="dayStripView" destination="Pla-Id-002" id="Pla-Id-048"/>
+                <outlet property="timeView" destination="Pla-Id-003" id="Pla-Id-049"/>
+                <outlet property="timeTitleLabel" destination="Pla-Id-004" id="Pla-Id-050"/>
+                <outlet property="earlierButton" destination="Pla-Id-005" id="Pla-Id-051"/>
+                <outlet property="timeLabel" destination="Pla-Id-006" id="Pla-Id-052"/>
+                <outlet property="laterButton" destination="Pla-Id-007" id="Pla-Id-053"/>
+                <outlet property="tipField" destination="Pla-Id-008" id="Pla-Id-054"/>
+                <outlet property="removeButton" destination="Pla-Id-009" id="Pla-Id-055"/>
+                <outlet property="doneButton" destination="Pla-Id-010" id="Pla-Id-056"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="Pla-Id-057"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Pla-Id-011">
+                    <rect key="frame" x="20" y="22" width="353" height="258"/>
+                    <subviews>
+                        <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" textAlignment="natural" minimumFontSize="17" placeholder="Tên nơi" translatesAutoresizingMaskIntoConstraints="NO" id="Pla-Id-001">
+                            <rect key="frame" x="0" y="0" width="353" height="44"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="44" id="Pla-Id-030"/>
+                            </constraints>
+                            <color key="textColor" name="Ink"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="26"/>
+                            <textInputTraits key="textInputTraits" autocapitalizationType="sentences" returnKeyType="done"/>
+                            <connections>
+                                <action selector="nameChanged" destination="-1" eventType="editingChanged" id="Pla-Id-031"/>
+                            </connections>
+                        </textField>
+                        <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Pla-Id-002" customClass="DayStripView" customModule="Journus" customModuleProvider="target">
+                            <rect key="frame" x="0" y="56" width="353" height="58"/>
+                        </scrollView>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Pla-Id-003">
+                            <rect key="frame" x="0" y="126" width="353" height="60"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Giờ hẹn" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Pla-Id-004">
+                                    <rect key="frame" x="18" y="19" width="80" height="22"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" name="Ink"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Pla-Id-005">
+                                    <rect key="frame" x="175" y="8" width="44" height="44"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="44" id="Pla-Id-014"/>
+                                        <constraint firstAttribute="height" constant="44" id="Pla-Id-015"/>
+                                    </constraints>
+                                    <state key="normal" title=""/>
+                                    <connections>
+                                        <action selector="earlierButtonTapped" destination="-1" eventType="touchUpInside" id="Pla-Id-013"/>
+                                    </connections>
+                                </button>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="09:00" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Pla-Id-006">
+                                    <rect key="frame" x="223" y="18" width="74" height="24"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="19"/>
+                                    <color key="textColor" name="Ink"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Pla-Id-007">
+                                    <rect key="frame" x="301" y="8" width="44" height="44"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="44" id="Pla-Id-017"/>
+                                        <constraint firstAttribute="height" constant="44" id="Pla-Id-018"/>
+                                    </constraints>
+                                    <state key="normal" title=""/>
+                                    <connections>
+                                        <action selector="laterButtonTapped" destination="-1" eventType="touchUpInside" id="Pla-Id-016"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                            <color key="backgroundColor" name="Background"/>
+                            <constraints>
+                                <constraint firstItem="Pla-Id-003" firstAttribute="height" constant="60" id="Pla-Id-019"/>
+                                <constraint firstItem="Pla-Id-004" firstAttribute="leading" secondItem="Pla-Id-003" secondAttribute="leading" constant="18" id="Pla-Id-020"/>
+                                <constraint firstItem="Pla-Id-004" firstAttribute="centerY" secondItem="Pla-Id-003" secondAttribute="centerY" id="Pla-Id-021"/>
+                                <constraint firstItem="Pla-Id-005" firstAttribute="leading" secondItem="Pla-Id-004" secondAttribute="trailing" relation="greaterThanOrEqual" constant="8" id="Pla-Id-022"/>
+                                <constraint firstItem="Pla-Id-005" firstAttribute="centerY" secondItem="Pla-Id-003" secondAttribute="centerY" id="Pla-Id-023"/>
+                                <constraint firstItem="Pla-Id-006" firstAttribute="centerY" secondItem="Pla-Id-003" secondAttribute="centerY" id="Pla-Id-024"/>
+                                <constraint firstItem="Pla-Id-007" firstAttribute="centerY" secondItem="Pla-Id-003" secondAttribute="centerY" id="Pla-Id-025"/>
+                                <constraint firstItem="Pla-Id-006" firstAttribute="leading" secondItem="Pla-Id-005" secondAttribute="trailing" constant="4" id="Pla-Id-026"/>
+                                <constraint firstItem="Pla-Id-007" firstAttribute="leading" secondItem="Pla-Id-006" secondAttribute="trailing" constant="4" id="Pla-Id-027"/>
+                                <constraint firstItem="Pla-Id-006" firstAttribute="width" constant="74" id="Pla-Id-028"/>
+                                <constraint firstItem="Pla-Id-003" firstAttribute="trailing" secondItem="Pla-Id-007" secondAttribute="trailing" constant="8" id="Pla-Id-029"/>
+                            </constraints>
+                        </view>
+                        <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" textAlignment="natural" minimumFontSize="17" placeholder="Lời dặn cho cả nhóm" translatesAutoresizingMaskIntoConstraints="NO" id="Pla-Id-008">
+                            <rect key="frame" x="0" y="198" width="353" height="60"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="60" id="Pla-Id-032"/>
+                            </constraints>
+                            <color key="textColor" name="Ink"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <textInputTraits key="textInputTraits" autocapitalizationType="sentences" returnKeyType="done"/>
+                            <connections>
+                                <action selector="tipChanged" destination="-1" eventType="editingChanged" id="Pla-Id-033"/>
+                            </connections>
+                        </textField>
+                    </subviews>
+                </stackView>
+                <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Pla-Id-012">
+                    <rect key="frame" x="20" y="300" width="353" height="56"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Pla-Id-009">
+                            <rect key="frame" x="0" y="0" width="172" height="56"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="56" id="Pla-Id-035"/>
+                            </constraints>
+                            <state key="normal" title="Bỏ nơi này"/>
+                            <connections>
+                                <action selector="removeButtonTapped" destination="-1" eventType="touchUpInside" id="Pla-Id-034"/>
+                            </connections>
+                        </button>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Pla-Id-010">
+                            <rect key="frame" x="180" y="0" width="173" height="56"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="56" id="Pla-Id-037"/>
+                            </constraints>
+                            <state key="normal" title="Xong"/>
+                            <connections>
+                                <action selector="doneButtonTapped" destination="-1" eventType="touchUpInside" id="Pla-Id-036"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                </stackView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="Pla-Id-011" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="22" id="Pla-Id-038"/>
+                <constraint firstItem="Pla-Id-011" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Pla-Id-039"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Pla-Id-011" secondAttribute="trailing" constant="20" id="Pla-Id-040"/>
+                <constraint firstItem="Pla-Id-002" firstAttribute="height" constant="58" id="Pla-Id-041"/>
+                <constraint firstItem="Pla-Id-012" firstAttribute="top" secondItem="Pla-Id-011" secondAttribute="bottom" constant="20" id="Pla-Id-042"/>
+                <constraint firstItem="Pla-Id-012" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Pla-Id-043"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Pla-Id-012" secondAttribute="trailing" constant="20" id="Pla-Id-044"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Pla-Id-012" secondAttribute="bottom" priority="750" id="Pla-Id-045"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="Pla-Id-012" secondAttribute="bottom" relation="greaterThanOrEqual" constant="16" id="Pla-Id-046"/>
+            </constraints>
+        </view>
+    </objects>
+    <resources>
+        <namedColor name="Background">
+            <color red="0.9568627450980393" green="0.9568627450980393" blue="0.9607843137254902" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Ink">
+            <color red="0.07058823529411765" green="0.07058823529411765" blue="0.0784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>

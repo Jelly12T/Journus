@@ -17,6 +17,9 @@ struct AppServices {
     let trips: TripStoring
     let places: PlaceStoring
     let photos: PhotoServicing
+    let reactions: ReactionStoring
+    let importer: PhotoImporting
+    let placeSearch: PlaceSearching
     let location: LocationServicing
     let capture: CaptureService
     let invite: InviteServicing
@@ -28,13 +31,18 @@ struct AppServices {
         try trips.exit(trip, userID: userID)
         switch exit {
         case .delete:
-            photos.remove { $0.tripID == trip.id }
+            removePhotos { $0.tripID == trip.id }
             try? places.remove { $0.tripID == trip.id }
         case .leave where removesMyPhotos:
-            photos.remove { $0.tripID == trip.id && $0.authorID == userID }
+            removePhotos { $0.tripID == trip.id && $0.authorID == userID }
         case .leave:
             break
         }
+    }
+
+    private func removePhotos(where shouldRemove: (Photo) -> Bool) {
+        reactions.remove(ofPhotos: Set(photos.all.filter(shouldRemove).map(\.id)))
+        photos.remove(where: shouldRemove)
     }
 
     func changeDates(of trip: Trip, to dates: TripDateRange?) throws {
@@ -43,7 +51,7 @@ struct AppServices {
         try trips.save(updated)
         for var place in places.places(in: trip.id) {
             guard let day = place.day else { continue }
-            if let dates, (dates.start...dates.end).contains(day) { continue }
+            if let dates, dates.contains(day) { continue }
             place.day = nil
             try places.save(place)
         }

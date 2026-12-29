@@ -3,7 +3,8 @@ import UIKit
 protocol CameraRouting: AnyObject {
     func close()
     func openDone(with dependency: Dependency<CameraDoneData>)
-    func openImport()
+    func openImport(with dependency: Dependency<ImportPhotosData>)
+    func openTrip(with dependency: Dependency<TripData>)
     func openSettings()
 }
 
@@ -35,8 +36,14 @@ final class CameraRouter: CameraRouting {
         viewController?.navigationController?.pushViewController(CameraDoneRouter.build(with: dependency), animated: false)
     }
 
-    func openImport() {
-        viewController?.showMessage("Màn Lấy ảnh từ máy chưa làm.")
+    func openImport(with dependency: Dependency<ImportPhotosData>) {
+        viewController?.present(ImportPhotosRouter.build(with: dependency), animated: true)
+    }
+
+    func openTrip(with dependency: Dependency<TripData>) {
+        guard let host = viewController?.navigationController?.presentingViewController as? UINavigationController else { return }
+        TripRouter.show(with: dependency, in: host, animated: false)
+        host.dismiss(animated: true)
     }
 
     func openSettings() {

@@ -28,6 +28,8 @@ protocol PhotoServicing: AnyObject {
     func videoURL(of photo: Photo) -> URL?
     func cover(of trip: Trip) -> TripPhoto?
     func exportOriginals() async
+    func finishImport(of photo: Photo) async
+    func shareURL(of photo: Photo) async -> URL?
 }
 
 // MARK: - PhotoService
@@ -144,6 +146,15 @@ final class PhotoService: PhotoServicing {
 
     // MARK: - Export
 
+    func shareURL(of photo: Photo) async -> URL? {
+        if let videoURL = videoURL(of: photo) { return videoURL }
+        let lightURL = lightURL(of: photo)
+        if !exists(lightURL) {
+            await makeLight(of: photo).value
+        }
+        return exists(lightURL) ? lightURL : nil
+    }
+
     func exportOriginals() async {
         guard !isExporting else { return }
         isExporting = true
@@ -151,18 +162,24 @@ final class PhotoService: PhotoServicing {
         for photo in all where !photo.isDraft && !photo.isExported && photo.source != .library && photo.authorID == session.user?.id {
             let originalURL = originalURL(of: photo)
             guard exists(originalURL) else { continue }
-            let isSaved = await PhotoLibrary.save(
+            let assetID = await PhotoLibrary.save(
                 originalURL,
                 isVideo: photo.kind == .video,
                 takenAt: photo.takenAt,
                 point: photo.point
             )
-            guard isSaved else { return }
+            guard let assetID else { return }
             guard var current = all.first(where: { $0.id == photo.id }) else { continue }
             current.isExported = true
+            current.assetID = assetID.isEmpty ? nil : assetID
             try? store.save(current)
             await removeOriginalIfNeeded(of: photo)
         }
+    }
+
+    func finishImport(of photo: Photo) async {
+        await lightTasks[photo.id]?.value
+        await removeOriginalIfNeeded(of: photo)
     }
 
     private func removeOriginalIfNeeded(of photo: Photo) async {

@@ -1,6 +1,6 @@
 import CoreLocation
 
-struct GeoPoint: Codable, Hashable {
+nonisolated struct GeoPoint: Codable, Hashable {
     let latitude: Double
     let longitude: Double
 

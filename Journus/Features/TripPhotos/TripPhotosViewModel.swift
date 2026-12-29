@@ -25,9 +25,16 @@ final class TripPhotosViewModel {
     init(dependency: Dependency<TripPhotosData>, router: TripPhotosRouting) {
         self.dependency = dependency
         self.router = router
-        focusPhotoID = dependency.data.focusPhotoID
+        dependency.data.focusPhoto
+            .compactMap { $0 }
+            .sink { [weak self] in self?.focus(on: $0) }
+            .store(in: &cancellables)
         services.photos.publisher.map { _ in }
-            .merge(with: services.trips.tripsPublisher.map { _ in })
+            .merge(
+                with: services.trips.tripsPublisher.map { _ in },
+                services.places.publisher.map { _ in },
+                services.reactions.publisher
+            )
             .sink { [weak self] in self?.refresh() }
             .store(in: &cancellables)
     }
@@ -54,8 +61,9 @@ final class TripPhotosViewModel {
         }
         sections = PhotoGrouping.sections(
             of: photos.filter { selectedAuthorID == nil || $0.authorID == selectedAuthorID },
-            places: services.places.places(in: tripID),
-            trip: trip
+            places: services.places.all.filter { $0.tripID == tripID },
+            trip: trip,
+            likes: services.reactions.likeCounts
         )
     }
 
@@ -68,6 +76,12 @@ final class TripPhotosViewModel {
 
     func image(for photo: Photo) async -> UIImage? {
         await services.photos.loadImage(for: photo)
+    }
+
+    private func focus(on photoID: UUID) {
+        focusPhotoID = photoID
+        selectedAuthorID = nil
+        refresh()
     }
 
     func takeFocusPath() -> IndexPath? {
@@ -88,8 +102,9 @@ final class TripPhotosViewModel {
         refresh()
     }
 
-    func openPhoto() {
-        router.openPhoto()
+    func openPhoto(_ photo: Photo) {
+        let data = PhotoDetailData(tripID: dependency.data.tripID, photoID: photo.id, authorID: selectedAuthorID)
+        router.openPhoto(with: dependency.with(data))
     }
 
     func capture() {

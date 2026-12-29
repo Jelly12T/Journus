@@ -34,6 +34,11 @@ struct Trip: Codable, Identifiable {
 
     var timeZone: TimeZone { TimeZone(identifier: timeZoneID) ?? .current }
 
+    func name(of authorID: String?, for userID: String?) -> String {
+        guard authorID != userID else { return "Bạn" }
+        return members.first { $0.userID == authorID }?.displayName ?? "Ai đó"
+    }
+
     var isViewLinkOn: Bool { viewLinkToken != nil }
 
     func phase(now: Date = Date()) -> TripPhase {

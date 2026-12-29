@@ -81,7 +81,7 @@ final class TripViewController: UIViewController {
 
     // MARK: - Tabs
 
-    private func show(_ tab: TripViewModel.Tab) {
+    private func show(_ tab: TripViewModel.Tab, hasPlaces: Bool) {
         for (button, item) in zip(tabStackView.arrangedSubviews, TripViewModel.Tab.allCases) {
             guard let button = button as? UIButton else { continue }
             var configuration = UIButton.Configuration.text(item.title, foreground: item == tab ? .ink : .textSecondary)
@@ -97,7 +97,7 @@ final class TripViewController: UIViewController {
             foreground: .ink,
             symbol: tab.addSymbol
         )
-        addButton.isHidden = !viewModel.showsAddButton
+        addButton.isHidden = tab == .plan && !hasPlaces
         embed(tabs[tab])
     }
 
@@ -122,9 +122,8 @@ final class TripViewController: UIViewController {
             .sink { [weak self] in self?.titleLabel.text = $0 }
             .store(in: &cancellables)
 
-        viewModel.$tab
-            .receive(on: RunLoop.main)
-            .sink { [weak self] in self?.show($0) }
+        viewModel.$tab.combineLatest(viewModel.$hasPlaces)
+            .sink { [weak self] in self?.show($0, hasPlaces: $1) }
             .store(in: &cancellables)
     }
 }

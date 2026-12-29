@@ -27,6 +27,17 @@ struct CalendarDay: Codable, Hashable, Comparable {
     }
 
     var shortText: String { "\(day)/\(month)" }
+    var chipText: String { "\(weekdayText) \(day)" }
+
+    var weekdayText: String {
+        let weekday = Calendar.gregorian(in: .gmt).component(.weekday, from: date(in: .gmt))
+        return weekday == 1 ? "CN" : "T\(weekday)"
+    }
+
+    func adding(days: Int) -> CalendarDay {
+        let date = Calendar.gregorian(in: .gmt).date(byAdding: .day, value: days, to: date(in: .gmt))
+        return date.map { CalendarDay(date: $0, timeZone: .gmt) } ?? self
+    }
 
     static func < (lhs: CalendarDay, rhs: CalendarDay) -> Bool {
         (lhs.year, lhs.month, lhs.day) < (rhs.year, rhs.month, rhs.day)
@@ -41,6 +52,14 @@ struct TripDateRange: Codable, Hashable {
 
     var text: String {
         "\(start.shortText) – \(end.shortText)"
+    }
+
+    var days: [CalendarDay] {
+        Array(sequence(first: start) { day in day < end ? day.adding(days: 1) : nil })
+    }
+
+    func contains(_ day: CalendarDay) -> Bool {
+        (start...end).contains(day)
     }
 
     var stampText: String {

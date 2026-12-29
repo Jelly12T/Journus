@@ -4,8 +4,9 @@ import CoreLocation
 protocol LocationServicing: AnyObject {
     var point: GeoPoint? { get }
     var updates: AnyPublisher<Void, Never> { get }
-    func start()
-    func stop()
+    func start(for owner: AnyObject)
+    func startIfAllowed(for owner: AnyObject)
+    func stop(for owner: AnyObject)
 }
 
 // MARK: - LocationService
@@ -15,7 +16,7 @@ final class LocationService: NSObject, LocationServicing {
     private let manager = CLLocationManager()
     private let subject = PassthroughSubject<Void, Never>()
     private var location: CLLocation?
-    private var isRunning = false
+    private var owners: Set<ObjectIdentifier> = []
     // 60 giây
     private let maxAge: TimeInterval = 60
 
@@ -34,8 +35,8 @@ final class LocationService: NSObject, LocationServicing {
         manager.desiredAccuracy = kCLLocationAccuracyBest
     }
 
-    func start() {
-        isRunning = true
+    func start(for owner: AnyObject) {
+        owners.insert(ObjectIdentifier(owner))
         if manager.authorizationStatus == .notDetermined {
             manager.requestWhenInUseAuthorization()
         } else {
@@ -43,8 +44,15 @@ final class LocationService: NSObject, LocationServicing {
         }
     }
 
-    func stop() {
-        isRunning = false
+    func startIfAllowed(for owner: AnyObject) {
+        let status = manager.authorizationStatus
+        guard status == .authorizedWhenInUse || status == .authorizedAlways else { return }
+        start(for: owner)
+    }
+
+    func stop(for owner: AnyObject) {
+        owners.remove(ObjectIdentifier(owner))
+        guard owners.isEmpty else { return }
         manager.stopUpdatingLocation()
     }
 }
@@ -54,7 +62,7 @@ final class LocationService: NSObject, LocationServicing {
 extension LocationService: CLLocationManagerDelegate {
 
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
-        guard isRunning, manager.authorizationStatus != .notDetermined else { return }
+        guard !owners.isEmpty, manager.authorizationStatus != .notDetermined else { return }
         manager.startUpdatingLocation()
         subject.send()
     }

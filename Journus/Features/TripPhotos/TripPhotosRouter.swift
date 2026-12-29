@@ -1,7 +1,7 @@
 import UIKit
 
 protocol TripPhotosRouting: AnyObject {
-    func openPhoto()
+    func openPhoto(with dependency: Dependency<PhotoDetailData>)
 }
 
 final class TripPhotosRouter: TripPhotosRouting {
@@ -20,7 +20,7 @@ final class TripPhotosRouter: TripPhotosRouting {
 
     // MARK: - Navigation
 
-    func openPhoto() {
-        viewController?.showMessage("Màn xem một tấm ảnh chưa làm.")
+    func openPhoto(with dependency: Dependency<PhotoDetailData>) {
+        viewController?.present(PhotoDetailRouter.build(with: dependency), animated: true)
     }
 }

@@ -22,7 +22,7 @@ struct PlaceMatcher {
         if let place = bestToday(places.filter { $0.day == today }, near: point, at: date) {
             return .today(place)
         }
-        if let place = nearest(places.filter { $0.day != today }, to: point) {
+        if let place = places.filter({ $0.day != today }).nearest(to: point) {
             return .otherDay(place)
         }
         return .walkIn
@@ -45,7 +45,7 @@ struct PlaceMatcher {
     }
 
     private func bestToday(_ places: [Place], near point: GeoPoint, at date: Date) -> Place? {
-        guard let nearest = nearest(places, to: point) else { return nil }
+        guard let nearest = places.nearest(to: point) else { return nil }
         let rivals = places.filter {
             $0.minuteOfDay != nil
                 && $0.point.distance(to: nearest.point) < AppDefaults.nearbyPlaceDistance
@@ -57,12 +57,6 @@ struct PlaceMatcher {
     }
 
     // MARK: - Helpers
-
-    private func nearest(_ places: [Place], to point: GeoPoint) -> Place? {
-        places
-            .filter { $0.point.distance(to: point) <= AppDefaults.placeRadius }
-            .min { $0.point.distance(to: point) < $1.point.distance(to: point) }
-    }
 
     private func gap(_ place: Place, now: Int) -> Int {
         abs((place.minuteOfDay ?? .max) - now)

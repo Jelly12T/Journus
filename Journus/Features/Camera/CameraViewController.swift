@@ -162,11 +162,20 @@ final class CameraViewController: UIViewController {
         }
     }
 
+    private func showLibrary(_ image: UIImage) {
+        libraryButton.configuration?.image = nil
+        libraryButton.configuration?.background.image = image
+        libraryButton.configuration?.background.imageContentMode = .scaleAspectFill
+        libraryButton.configuration?.background.strokeColor = .white
+        libraryButton.configuration?.background.strokeWidth = 2
+    }
+
     // MARK: - Binding
 
     private func bindViewModel() {
         viewModel.$access.sink { [weak self] in self?.show($0) }.store(in: &cancellables)
         viewModel.$flashMode.sink { [weak self] in self?.show($0) }.store(in: &cancellables)
+        viewModel.$libraryImage.compactMap { $0 }.sink { [weak self] in self?.showLibrary($0) }.store(in: &cancellables)
         viewModel.$showsRecordHint.sink { [weak self] in self?.hintLabel.isHidden = !$0 }.store(in: &cancellables)
         viewModel.$notice
             .sink { [weak self] notice in

@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ImportPhotosViewController" customModule="Journus" customModuleProvider="target">
+            <connections>
+                <outlet property="closeButton" destination="Imp-Id-001" id="Imp-Id-069"/>
+                <outlet property="headerLabel" destination="Imp-Id-002" id="Imp-Id-070"/>
+                <outlet property="loadingView" destination="Imp-Id-003" id="Imp-Id-071"/>
+                <outlet property="scrollView" destination="Imp-Id-004" id="Imp-Id-072"/>
+                <outlet property="titleLabel" destination="Imp-Id-005" id="Imp-Id-073"/>
+                <outlet property="groupStackView" destination="Imp-Id-006" id="Imp-Id-074"/>
+                <outlet property="missingContainerView" destination="Imp-Id-007" id="Imp-Id-075"/>
+                <outlet property="missingCardView" destination="Imp-Id-008" id="Imp-Id-076"/>
+                <outlet property="missingTitleLabel" destination="Imp-Id-009" id="Imp-Id-077"/>
+                <outlet property="missingHintLabel" destination="Imp-Id-010" id="Imp-Id-078"/>
+                <outlet property="missingButton" destination="Imp-Id-011" id="Imp-Id-079"/>
+                <outlet property="emptyView" destination="Imp-Id-012" id="Imp-Id-080"/>
+                <outlet property="emptyLabel" destination="Imp-Id-013" id="Imp-Id-081"/>
+                <outlet property="pickButton" destination="Imp-Id-014" id="Imp-Id-082"/>
+                <outlet property="addButton" destination="Imp-Id-015" id="Imp-Id-083"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="Imp-Id-084"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Imp-Id-004">
+                    <rect key="frame" x="0" y="118" width="393" height="734"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Imp-Id-005">
+                            <rect key="frame" x="20" y="14" width="353" height="66"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="30"/>
+                            <color key="textColor" name="Ink"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="22" translatesAutoresizingMaskIntoConstraints="NO" id="Imp-Id-017">
+                            <rect key="frame" x="0" y="96" width="393" height="216"/>
+                            <subviews>
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="Imp-Id-006">
+                                    <rect key="frame" x="0" y="0" width="393" height="120"/>
+                                </stackView>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Imp-Id-007">
+                                    <rect key="frame" x="0" y="140" width="393" height="76"/>
+                                    <subviews>
+                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Imp-Id-008">
+                                            <rect key="frame" x="12" y="0" width="369" height="76"/>
+                                            <subviews>
+                                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="0" translatesAutoresizingMaskIntoConstraints="NO" id="Imp-Id-016">
+                                                    <rect key="frame" x="18" y="18" width="210" height="40"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="5 ảnh thiếu vị trí" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Imp-Id-009">
+                                                            <rect key="frame" x="0" y="0" width="200" height="22"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                            <color key="textColor" name="Ink"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Không chọn cũng được" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Imp-Id-010">
+                                                            <rect key="frame" x="0" y="22" width="200" height="18"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                            <color key="textColor" name="TextSecondary"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                </stackView>
+                                                <button horizontalHuggingPriority="760" horizontalCompressionResistancePriority="760" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Imp-Id-011">
+                                                    <rect key="frame" x="247" y="16" width="106" height="44"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="44" id="Imp-Id-019"/>
+                                                    </constraints>
+                                                    <state key="normal" title="Chọn nơi"/>
+                                                    <connections>
+                                                        <action selector="missingButtonTapped" destination="-1" eventType="touchUpInside" id="Imp-Id-018"/>
+                                                    </connections>
+                                                </button>
+                                            </subviews>
+                                            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <constraints>
+                                                <constraint firstItem="Imp-Id-008" firstAttribute="height" constant="76" id="Imp-Id-020"/>
+                                                <constraint firstItem="Imp-Id-016" firstAttribute="leading" secondItem="Imp-Id-008" secondAttribute="leading" constant="18" id="Imp-Id-021"/>
+                                                <constraint firstItem="Imp-Id-016" firstAttribute="centerY" secondItem="Imp-Id-008" secondAttribute="centerY" id="Imp-Id-022"/>
+                                                <constraint firstItem="Imp-Id-011" firstAttribute="leading" secondItem="Imp-Id-016" secondAttribute="trailing" constant="10" id="Imp-Id-023"/>
+                                                <constraint firstItem="Imp-Id-011" firstAttribute="centerY" secondItem="Imp-Id-008" secondAttribute="centerY" id="Imp-Id-024"/>
+                                                <constraint firstItem="Imp-Id-008" firstAttribute="trailing" secondItem="Imp-Id-011" secondAttribute="trailing" constant="16" id="Imp-Id-025"/>
+                                            </constraints>
+                                        </view>
+                                    </subviews>
+                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstItem="Imp-Id-008" firstAttribute="top" secondItem="Imp-Id-007" secondAttribute="top" id="Imp-Id-026"/>
+                                        <constraint firstItem="Imp-Id-008" firstAttribute="leading" secondItem="Imp-Id-007" secondAttribute="leading" constant="12" id="Imp-Id-027"/>
+                                        <constraint firstItem="Imp-Id-007" firstAttribute="trailing" secondItem="Imp-Id-008" secondAttribute="trailing" constant="12" id="Imp-Id-028"/>
+                                        <constraint firstItem="Imp-Id-007" firstAttribute="bottom" secondItem="Imp-Id-008" secondAttribute="bottom" id="Imp-Id-029"/>
+                                    </constraints>
+                                </view>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="Imp-Id-005" firstAttribute="top" secondItem="Imp-Id-004" secondAttribute="top" constant="14" id="Imp-Id-030"/>
+                        <constraint firstItem="Imp-Id-005" firstAttribute="leading" secondItem="Imp-Id-004" secondAttribute="leading" constant="20" id="Imp-Id-031"/>
+                        <constraint firstItem="Imp-Id-004" firstAttribute="trailing" secondItem="Imp-Id-005" secondAttribute="trailing" constant="20" id="Imp-Id-032"/>
+                        <constraint firstItem="Imp-Id-005" firstAttribute="width" secondItem="Imp-Id-004" secondAttribute="width" constant="-40" id="Imp-Id-033"/>
+                        <constraint firstItem="Imp-Id-017" firstAttribute="top" secondItem="Imp-Id-005" secondAttribute="bottom" constant="14" id="Imp-Id-034"/>
+                        <constraint firstItem="Imp-Id-017" firstAttribute="leading" secondItem="Imp-Id-004" secondAttribute="leading" id="Imp-Id-035"/>
+                        <constraint firstItem="Imp-Id-004" firstAttribute="trailing" secondItem="Imp-Id-017" secondAttribute="trailing" id="Imp-Id-036"/>
+                        <constraint firstItem="Imp-Id-017" firstAttribute="width" secondItem="Imp-Id-004" secondAttribute="width" id="Imp-Id-037"/>
+                        <constraint firstItem="Imp-Id-004" firstAttribute="bottom" secondItem="Imp-Id-017" secondAttribute="bottom" constant="16" id="Imp-Id-038"/>
+                    </constraints>
+                </scrollView>
+                <activityIndicatorView opaque="NO" contentMode="scaleToFill" hidden="YES" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="Imp-Id-003">
+                    <rect key="frame" x="186" y="416" width="20" height="20"/>
+                </activityIndicatorView>
+                <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Imp-Id-012">
+                    <rect key="frame" x="0" y="370" width="393" height="116"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Không còn ảnh nào của chuyến này trong máy." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Imp-Id-013">
+                            <rect key="frame" x="24" y="0" width="345" height="44"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <color key="textColor" name="TextSecondary"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Imp-Id-014">
+                            <rect key="frame" x="24" y="60" width="345" height="56"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="56" id="Imp-Id-040"/>
+                            </constraints>
+                            <state key="normal" title="Tự chọn ảnh"/>
+                            <connections>
+                                <action selector="pickButtonTapped" destination="-1" eventType="touchUpInside" id="Imp-Id-039"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstItem="Imp-Id-013" firstAttribute="top" secondItem="Imp-Id-012" secondAttribute="top" id="Imp-Id-041"/>
+                        <constraint firstItem="Imp-Id-013" firstAttribute="leading" secondItem="Imp-Id-012" secondAttribute="leading" constant="24" id="Imp-Id-042"/>
+                        <constraint firstItem="Imp-Id-012" firstAttribute="trailing" secondItem="Imp-Id-013" secondAttribute="trailing" constant="24" id="Imp-Id-043"/>
+                        <constraint firstItem="Imp-Id-014" firstAttribute="top" secondItem="Imp-Id-013" secondAttribute="bottom" constant="16" id="Imp-Id-044"/>
+                        <constraint firstItem="Imp-Id-014" firstAttribute="leading" secondItem="Imp-Id-012" secondAttribute="leading" constant="24" id="Imp-Id-045"/>
+                        <constraint firstItem="Imp-Id-012" firstAttribute="trailing" secondItem="Imp-Id-014" secondAttribute="trailing" constant="24" id="Imp-Id-046"/>
+                        <constraint firstItem="Imp-Id-012" firstAttribute="bottom" secondItem="Imp-Id-014" secondAttribute="bottom" id="Imp-Id-047"/>
+                    </constraints>
+                </view>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Ảnh trong máy" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Imp-Id-002">
+                    <rect key="frame" x="100" y="78" width="193" height="20"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <color key="textColor" name="Ink"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Imp-Id-001">
+                    <rect key="frame" x="14" y="66" width="44" height="44"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="44" id="Imp-Id-049"/>
+                        <constraint firstAttribute="height" constant="44" id="Imp-Id-050"/>
+                    </constraints>
+                    <state key="normal" title=""/>
+                    <connections>
+                        <action selector="closeButtonTapped" destination="-1" eventType="touchUpInside" id="Imp-Id-048"/>
+                    </connections>
+                </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Imp-Id-015">
+                    <rect key="frame" x="20" y="748" width="353" height="60"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="60" id="Imp-Id-052"/>
+                    </constraints>
+                    <state key="normal" title="Thêm ảnh"/>
+                    <connections>
+                        <action selector="addButtonTapped" destination="-1" eventType="touchUpInside" id="Imp-Id-051"/>
+                    </connections>
+                </button>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" name="Background"/>
+            <constraints>
+                <constraint firstItem="Imp-Id-001" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="7" id="Imp-Id-053"/>
+                <constraint firstItem="Imp-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="14" id="Imp-Id-054"/>
+                <constraint firstItem="Imp-Id-002" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="Imp-Id-055"/>
+                <constraint firstItem="Imp-Id-002" firstAttribute="centerY" secondItem="Imp-Id-001" secondAttribute="centerY" id="Imp-Id-056"/>
+                <constraint firstItem="Imp-Id-004" firstAttribute="top" secondItem="Imp-Id-001" secondAttribute="bottom" constant="8" id="Imp-Id-057"/>
+                <constraint firstItem="Imp-Id-004" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="Imp-Id-058"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Imp-Id-004" secondAttribute="trailing" id="Imp-Id-059"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="Imp-Id-004" secondAttribute="bottom" id="Imp-Id-060"/>
+                <constraint firstItem="Imp-Id-003" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="Imp-Id-061"/>
+                <constraint firstItem="Imp-Id-003" firstAttribute="centerY" secondItem="i5M-Pr-FkT" secondAttribute="centerY" id="Imp-Id-062"/>
+                <constraint firstItem="Imp-Id-012" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="Imp-Id-063"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Imp-Id-012" secondAttribute="trailing" id="Imp-Id-064"/>
+                <constraint firstItem="Imp-Id-012" firstAttribute="centerY" secondItem="i5M-Pr-FkT" secondAttribute="centerY" id="Imp-Id-065"/>
+                <constraint firstItem="Imp-Id-015" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Imp-Id-066"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Imp-Id-015" secondAttribute="trailing" constant="20" id="Imp-Id-067"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Imp-Id-015" secondAttribute="bottom" constant="10" id="Imp-Id-068"/>
+            </constraints>
+        </view>
+    </objects>
+    <resources>
+        <namedColor name="Background">
+            <color red="0.9568627450980393" green="0.9568627450980393" blue="0.9607843137254902" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Ink">
+            <color red="0.07058823529411765" green="0.07058823529411765" blue="0.0784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="TextSecondary">
+            <color red="0.3607843137254902" green="0.3607843137254902" blue="0.38823529411764707" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>

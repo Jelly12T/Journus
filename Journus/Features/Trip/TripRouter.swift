@@ -5,8 +5,8 @@ protocol TripRouting: AnyObject {
     func openInfo(with dependency: Dependency<TripInfoData>)
     func openInvite(with dependency: Dependency<InviteFriendsData>)
     func openCamera(with dependency: Dependency<CameraData>)
-    func openImport()
-    func openPlaceAdd()
+    func openImport(with dependency: Dependency<ImportPhotosData>)
+    func openPlaceAdd(with dependency: Dependency<PlaceAddData>)
     func openMoneyAdd()
 }
 
@@ -22,13 +22,15 @@ final class TripRouter: TripRouting {
         let viewController = TripViewController(viewModel: viewModel, tabs: [
             .photos: TripPhotosRouter.build(with: dependency.with(TripPhotosData(
                 tripID: dependency.data.tripID,
-                focusPhotoID: dependency.data.focusPhotoID,
+                focusPhoto: viewModel.focusPhoto.eraseToAnyPublisher(),
                 onCapture: { [weak viewModel] in viewModel?.openCamera() }
             ))),
             .plan: TripPlanRouter.build(with: dependency.with(TripPlanData(
                 tripID: dependency.data.tripID,
+                onSelectDay: { [weak viewModel] in viewModel?.selectedDay = $0 },
                 onAddPlace: { [weak viewModel] in viewModel?.addPlace() },
-                onInvite: { [weak viewModel] in viewModel?.inviteFriends() }
+                onInvite: { [weak viewModel] in viewModel?.inviteFriends() },
+                onOpenPhoto: { [weak viewModel] in viewModel?.showPhoto($0) }
             ))),
             .money: TripMoneyRouter.build(with: dependency.with(TripMoneyData()))
         ])
@@ -61,12 +63,12 @@ final class TripRouter: TripRouting {
         viewController?.present(CameraRouter.build(with: dependency), animated: true)
     }
 
-    func openImport() {
-        viewController?.showMessage("Màn Lấy ảnh từ máy chưa làm.")
+    func openImport(with dependency: Dependency<ImportPhotosData>) {
+        viewController?.present(ImportPhotosRouter.build(with: dependency), animated: true)
     }
 
-    func openPlaceAdd() {
-        viewController?.showMessage("Màn Thêm nơi chưa làm.")
+    func openPlaceAdd(with dependency: Dependency<PlaceAddData>) {
+        viewController?.navigationController?.pushViewController(PlaceAddRouter.build(with: dependency), animated: true)
     }
 
     func openMoneyAdd() {

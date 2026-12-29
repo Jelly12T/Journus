@@ -18,6 +18,7 @@ final class CameraViewModel {
     @Published private(set) var isBusy = false
     @Published private(set) var recordingStart: Date?
     @Published private(set) var showsRecordHint: Bool
+    @Published private(set) var libraryImage: UIImage?
 
     let camera = CameraSession()
 
@@ -50,7 +51,8 @@ final class CameraViewModel {
             } else {
                 access = .denied
             }
-            services.location.start()
+            services.location.start(for: self)
+            libraryImage = await services.importer.latestThumbnail()
             await services.capture.fillMissingNames()
             refreshTarget()
         }
@@ -58,7 +60,7 @@ final class CameraViewModel {
 
     func stop() {
         camera.stop()
-        services.location.stop()
+        services.location.stop(for: self)
     }
 
     private func startCamera() async -> Bool {
@@ -211,7 +213,16 @@ final class CameraViewModel {
     }
 
     func openImport() {
-        router.openImport()
+        let target = services.capture.target(at: services.location.point, openedIn: dependency.data.tripID)
+        guard let tripID = target.trip?.id else {
+            notice = "Chưa có chuyến nào đang đi để thêm ảnh"
+            return
+        }
+        let data = ImportPhotosData(tripID: tripID) { [weak self] in
+            guard let self else { return }
+            router.openTrip(with: dependency.with(TripData(tripID: tripID)))
+        }
+        router.openImport(with: dependency.with(data))
     }
 
     func openSettings() {

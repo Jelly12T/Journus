@@ -29,6 +29,10 @@ final class TripViewModel {
 
     @Published private(set) var name = ""
     @Published private(set) var tab: Tab
+    @Published private(set) var hasPlaces = false
+
+    let focusPhoto: CurrentValueSubject<UUID?, Never>
+    var selectedDay: CalendarDay?
 
     private let dependency: Dependency<TripData>
     private let router: TripRouting
@@ -42,6 +46,7 @@ final class TripViewModel {
         self.dependency = dependency
         self.router = router
         opensInvite = dependency.data.opensInvite
+        focusPhoto = CurrentValueSubject(dependency.data.focusPhotoID)
         let tripID = dependency.data.tripID
         let userID = dependency.services.session.user?.id
         let hasPhotos = dependency.services.photos.all.contains { $0.tripID == tripID && $0.isVisible(to: userID) }
@@ -50,11 +55,14 @@ final class TripViewModel {
             .compactMap { trips in trips.first { $0.id == tripID }?.name }
             .sink { [weak self] in self?.name = $0 }
             .store(in: &cancellables)
+        services.places.publisher
+            .map { places in places.contains { $0.tripID == tripID && $0.removedAt == nil } }
+            .removeDuplicates()
+            .sink { [weak self] in self?.hasPlaces = $0 }
+            .store(in: &cancellables)
     }
 
     // MARK: - Tabs
-
-    var showsAddButton: Bool { tab != .plan }
 
     func select(_ tab: Tab) {
         self.tab = tab
@@ -62,8 +70,8 @@ final class TripViewModel {
 
     func add() {
         switch tab {
-        case .photos: router.openImport()
-        case .plan: router.openPlaceAdd()
+        case .photos: importPhotos()
+        case .plan: addPlace()
         case .money: router.openMoneyAdd()
         }
     }
@@ -89,7 +97,16 @@ final class TripViewModel {
     }
 
     func addPlace() {
-        router.openPlaceAdd()
+        router.openPlaceAdd(with: dependency.with(PlaceAddData(tripID: tripID, day: selectedDay)))
+    }
+
+    func importPhotos() {
+        router.openImport(with: dependency.with(ImportPhotosData(tripID: tripID) { [weak self] in self?.tab = .photos }))
+    }
+
+    func showPhoto(_ photoID: UUID) {
+        tab = .photos
+        focusPhoto.send(photoID)
     }
 
     func inviteFriends() {

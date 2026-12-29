@@ -38,6 +38,7 @@ struct Photo: Codable, Identifiable {
     var releaseAt: Date?
     var upload: Upload = .queued
     let source: Source
+    var assetID: String?
     private var kindValue: Kind?
     private var draftValue: Bool?
     private var exportedValue: Bool?

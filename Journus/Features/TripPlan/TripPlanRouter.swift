@@ -1,7 +1,10 @@
+import MapKit
 import UIKit
 
 protocol TripPlanRouting: AnyObject {
     func openDates(with dependency: Dependency<TripDatesData>)
+    func openPlaceEdit(with dependency: Dependency<PlaceEditData>)
+    func openDirections(to place: Place)
     func showError(_ message: String)
 }
 
@@ -25,6 +28,18 @@ final class TripPlanRouter: TripPlanRouting {
         guard let viewController else { return }
         let sheet = TripDatesRouter.build(with: dependency, width: viewController.view.bounds.width)
         viewController.present(sheet, animated: true)
+    }
+
+    func openPlaceEdit(with dependency: Dependency<PlaceEditData>) {
+        guard let viewController else { return }
+        let sheet = PlaceEditRouter.build(with: dependency, width: viewController.view.bounds.width)
+        viewController.present(sheet, animated: true)
+    }
+
+    func openDirections(to place: Place) {
+        let item = MKMapItem(placemark: MKPlacemark(coordinate: place.point.coordinate))
+        item.name = place.name
+        item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeDefault])
     }
 
     func showError(_ message: String) {

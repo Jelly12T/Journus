@@ -43,7 +43,7 @@ final class CaptureService {
         let opened = trips.trips.first { $0.id == tripID }
         guard let trip = opened ?? activeTrip(at: point, date: date) else { return .loose }
         guard trip.phase(now: date).isOngoing else {
-            return .outsideDates(trip, point.flatMap { nearestPlace(in: trip, to: $0) })
+            return .outsideDates(trip, point.flatMap { places.places(in: trip.id).nearest(to: $0) })
         }
         let matcher = PlaceMatcher(
             places: places.places(in: trip.id),
@@ -51,12 +51,6 @@ final class CaptureService {
             timeZone: trip.timeZone
         )
         return .trip(trip, matcher.match(point: point, at: date))
-    }
-
-    private func nearestPlace(in trip: Trip, to point: GeoPoint) -> Place? {
-        places.places(in: trip.id)
-            .filter { $0.point.distance(to: point) <= AppDefaults.placeRadius }
-            .min { $0.point.distance(to: point) < $1.point.distance(to: point) }
     }
 
     private func activeTrip(at point: GeoPoint?, date: Date) -> Trip? {
@@ -128,6 +122,12 @@ final class CaptureService {
         photo.placeID.map(removeEmptyWalkIn)
     }
 
+    func remove(_ photoID: UUID) {
+        guard let photo = photo(photoID) else { return }
+        photos.remove { $0.id == photoID }
+        photo.placeID.map(removeEmptyWalkIn)
+    }
+
     private func removeEmptyWalkIn(_ placeID: UUID) {
         guard !photos.all.contains(where: { $0.placeID == placeID }) else { return }
         try? places.remove { $0.id == placeID && $0.source == .walkIn }
@@ -161,13 +161,12 @@ final class CaptureService {
 
     private func addWalkIn(name: String, needsName: Bool, trip: Trip, point: GeoPoint, date: Date) throws -> UUID {
         let day = CalendarDay(date: date, timeZone: trip.timeZone)
-        let lastOrder = places.places(in: trip.id).filter { $0.day == day }.map(\.order).max() ?? 0
         let place = Place(
             tripID: trip.id,
             name: name,
             point: point,
             day: day,
-            order: lastOrder + 1,
+            order: places.nextOrder(in: trip.id, day: day),
             source: .walkIn,
             needsName: needsName
         )

@@ -29,7 +29,7 @@ enum PhotoGrouping {
         case unknown
     }
 
-    static func sections(of photos: [Photo], places: [Place], trip: Trip) -> [PhotoSection] {
+    static func sections(of photos: [Photo], places: [Place], trip: Trip, likes: [UUID: Int] = [:]) -> [PhotoSection] {
         let names = Dictionary(places.map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first })
         let groups = Dictionary(grouping: photos) { photo -> Key in
             if let placeID = photo.placeID, names[placeID] != nil { return .place(placeID) }
@@ -39,9 +39,17 @@ enum PhotoGrouping {
         }
         return groups
             .map { key, photos in
-                PhotoSection(title: title(of: key, names: names), photos: photos.sorted { $0.takenAt > $1.takenAt })
+                PhotoSection(title: title(of: key, names: names), photos: heroFirst(photos, likes: likes))
             }
             .sorted { $0.newest > $1.newest }
+    }
+
+    private static func heroFirst(_ photos: [Photo], likes: [UUID: Int]) -> [Photo] {
+        var sorted = photos.sorted { $0.takenAt > $1.takenAt }
+        let most = sorted.map { likes[$0.id] ?? 0 }.max() ?? 0
+        guard most > 0, let index = sorted.firstIndex(where: { likes[$0.id] == most }) else { return sorted }
+        sorted.insert(sorted.remove(at: index), at: 0)
+        return sorted
     }
 
     private static func title(of key: Key, names: [UUID: String]) -> String {

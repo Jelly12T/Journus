@@ -11,15 +11,25 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="TripPlanViewController" customModule="Journus" customModuleProvider="target">
             <connections>
-                <outlet property="numberLabel" destination="Tri-Id-001" id="Tri-Id-041"/>
-                <outlet property="captionLabel" destination="Tri-Id-002" id="Tri-Id-042"/>
-                <outlet property="dateControl" destination="Tri-Id-003" id="Tri-Id-043"/>
-                <outlet property="dateTitleLabel" destination="Tri-Id-004" id="Tri-Id-044"/>
-                <outlet property="dateLabel" destination="Tri-Id-005" id="Tri-Id-045"/>
-                <outlet property="dateArrowView" destination="Tri-Id-006" id="Tri-Id-046"/>
-                <outlet property="addButton" destination="Tri-Id-007" id="Tri-Id-047"/>
-                <outlet property="inviteButton" destination="Tri-Id-008" id="Tri-Id-048"/>
-                <outlet property="view" destination="i5M-Pr-FkT" id="Tri-Id-049"/>
+                <outlet property="emptyView" destination="Tri-Id-001" id="Tri-Id-084"/>
+                <outlet property="numberLabel" destination="Tri-Id-002" id="Tri-Id-085"/>
+                <outlet property="captionLabel" destination="Tri-Id-003" id="Tri-Id-086"/>
+                <outlet property="dateControl" destination="Tri-Id-004" id="Tri-Id-087"/>
+                <outlet property="dateTitleLabel" destination="Tri-Id-005" id="Tri-Id-088"/>
+                <outlet property="dateLabel" destination="Tri-Id-006" id="Tri-Id-089"/>
+                <outlet property="dateArrowView" destination="Tri-Id-007" id="Tri-Id-090"/>
+                <outlet property="addButton" destination="Tri-Id-008" id="Tri-Id-091"/>
+                <outlet property="inviteButton" destination="Tri-Id-009" id="Tri-Id-092"/>
+                <outlet property="listView" destination="Tri-Id-010" id="Tri-Id-093"/>
+                <outlet property="dayStripView" destination="Tri-Id-011" id="Tri-Id-094"/>
+                <outlet property="tableView" destination="Tri-Id-012" id="Tri-Id-095"/>
+                <outlet property="noneLabel" destination="Tri-Id-013" id="Tri-Id-096"/>
+                <outlet property="fadeView" destination="Tri-Id-014" id="Tri-Id-097"/>
+                <outlet property="undoView" destination="Tri-Id-015" id="Tri-Id-098"/>
+                <outlet property="undoLabel" destination="Tri-Id-016" id="Tri-Id-099"/>
+                <outlet property="undoButton" destination="Tri-Id-017" id="Tri-Id-100"/>
+                <outlet property="tableTopConstraint" destination="Tri-Id-018" id="Tri-Id-101"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="Tri-Id-102"/>
             </connections>
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
@@ -27,98 +37,187 @@
             <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="83" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-001">
-                    <rect key="frame" x="12" y="48" width="369" height="135"/>
-                    <fontDescription key="fontDescription" type="system" pointSize="150"/>
-                    <color key="textColor" name="Ink"/>
-                    <nil key="highlightedColor"/>
-                </label>
-                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="ngày nữa là đi" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-002">
-                    <rect key="frame" x="20" y="195" width="353" height="28"/>
-                    <fontDescription key="fontDescription" type="system" pointSize="22"/>
-                    <color key="textColor" name="Ink"/>
-                    <nil key="highlightedColor"/>
-                </label>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-003" customClass="UIControl">
-                    <rect key="frame" x="20" y="48" width="353" height="68"/>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-001">
+                    <rect key="frame" x="0" y="0" width="393" height="698"/>
                     <subviews>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Ngày đi" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-004">
-                            <rect key="frame" x="20" y="24" width="70" height="20"/>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="83" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-002">
+                            <rect key="frame" x="12" y="48" width="369" height="135"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="150"/>
+                            <color key="textColor" name="Ink"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="ngày nữa là đi" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-003">
+                            <rect key="frame" x="20" y="195" width="353" height="28"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="22"/>
+                            <color key="textColor" name="Ink"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-004" customClass="UIControl">
+                            <rect key="frame" x="20" y="48" width="353" height="68"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Ngày đi" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-005">
+                                    <rect key="frame" x="20" y="24" width="70" height="20"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" name="TextSecondary"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Chưa chốt" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-006">
+                                    <rect key="frame" x="200" y="24" width="110" height="20"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" name="Ink"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-007">
+                                    <rect key="frame" x="325" y="26" width="12" height="16"/>
+                                    <color key="tintColor" name="TextSecondary"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="12" id="Tri-Id-019"/>
+                                        <constraint firstAttribute="height" constant="16" id="Tri-Id-020"/>
+                                    </constraints>
+                                </imageView>
+                            </subviews>
+                            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstItem="Tri-Id-005" firstAttribute="leading" secondItem="Tri-Id-004" secondAttribute="leading" constant="20" id="Tri-Id-021"/>
+                                <constraint firstItem="Tri-Id-005" firstAttribute="centerY" secondItem="Tri-Id-004" secondAttribute="centerY" id="Tri-Id-022"/>
+                                <constraint firstItem="Tri-Id-006" firstAttribute="leading" secondItem="Tri-Id-005" secondAttribute="trailing" relation="greaterThanOrEqual" constant="8" id="Tri-Id-023"/>
+                                <constraint firstItem="Tri-Id-006" firstAttribute="centerY" secondItem="Tri-Id-004" secondAttribute="centerY" id="Tri-Id-024"/>
+                                <constraint firstItem="Tri-Id-007" firstAttribute="leading" secondItem="Tri-Id-006" secondAttribute="trailing" constant="8" id="Tri-Id-025"/>
+                                <constraint firstItem="Tri-Id-007" firstAttribute="centerY" secondItem="Tri-Id-004" secondAttribute="centerY" id="Tri-Id-026"/>
+                                <constraint firstItem="Tri-Id-004" firstAttribute="trailing" secondItem="Tri-Id-007" secondAttribute="trailing" constant="18" id="Tri-Id-027"/>
+                                <constraint firstItem="Tri-Id-004" firstAttribute="height" constant="68" id="Tri-Id-028"/>
+                            </constraints>
+                            <connections>
+                                <action selector="dateControlTapped" destination="-1" eventType="touchUpInside" id="Tri-Id-029"/>
+                            </connections>
+                        </view>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-008">
+                            <rect key="frame" x="20" y="288" width="353" height="60"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="60" id="Tri-Id-031"/>
+                            </constraints>
+                            <state key="normal" title="Thêm nơi đầu tiên"/>
+                            <connections>
+                                <action selector="addButtonTapped" destination="-1" eventType="touchUpInside" id="Tri-Id-030"/>
+                            </connections>
+                        </button>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-009">
+                            <rect key="frame" x="20" y="358" width="353" height="60"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="60" id="Tri-Id-033"/>
+                            </constraints>
+                            <state key="normal" title="Rủ bạn"/>
+                            <connections>
+                                <action selector="inviteButtonTapped" destination="-1" eventType="touchUpInside" id="Tri-Id-032"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstItem="Tri-Id-002" firstAttribute="top" secondItem="Tri-Id-001" secondAttribute="top" constant="48" id="Tri-Id-034"/>
+                        <constraint firstItem="Tri-Id-002" firstAttribute="leading" secondItem="Tri-Id-001" secondAttribute="leading" constant="12" id="Tri-Id-035"/>
+                        <constraint firstItem="Tri-Id-001" firstAttribute="trailing" secondItem="Tri-Id-002" secondAttribute="trailing" constant="12" id="Tri-Id-036"/>
+                        <constraint firstItem="Tri-Id-002" firstAttribute="height" constant="135" id="Tri-Id-037"/>
+                        <constraint firstItem="Tri-Id-003" firstAttribute="top" secondItem="Tri-Id-002" secondAttribute="bottom" constant="12" id="Tri-Id-038"/>
+                        <constraint firstItem="Tri-Id-003" firstAttribute="leading" secondItem="Tri-Id-001" secondAttribute="leading" constant="20" id="Tri-Id-039"/>
+                        <constraint firstItem="Tri-Id-001" firstAttribute="trailing" secondItem="Tri-Id-003" secondAttribute="trailing" constant="20" id="Tri-Id-040"/>
+                        <constraint firstItem="Tri-Id-003" firstAttribute="height" constant="28" id="Tri-Id-041"/>
+                        <constraint firstItem="Tri-Id-004" firstAttribute="top" secondItem="Tri-Id-001" secondAttribute="top" constant="48" id="Tri-Id-042"/>
+                        <constraint firstItem="Tri-Id-004" firstAttribute="leading" secondItem="Tri-Id-001" secondAttribute="leading" constant="20" id="Tri-Id-043"/>
+                        <constraint firstItem="Tri-Id-001" firstAttribute="trailing" secondItem="Tri-Id-004" secondAttribute="trailing" constant="20" id="Tri-Id-044"/>
+                        <constraint firstItem="Tri-Id-008" firstAttribute="top" secondItem="Tri-Id-003" secondAttribute="bottom" constant="65" id="Tri-Id-045"/>
+                        <constraint firstItem="Tri-Id-008" firstAttribute="leading" secondItem="Tri-Id-001" secondAttribute="leading" constant="20" id="Tri-Id-046"/>
+                        <constraint firstItem="Tri-Id-001" firstAttribute="trailing" secondItem="Tri-Id-008" secondAttribute="trailing" constant="20" id="Tri-Id-047"/>
+                        <constraint firstItem="Tri-Id-009" firstAttribute="top" secondItem="Tri-Id-008" secondAttribute="bottom" constant="10" id="Tri-Id-048"/>
+                        <constraint firstItem="Tri-Id-009" firstAttribute="leading" secondItem="Tri-Id-001" secondAttribute="leading" constant="20" id="Tri-Id-049"/>
+                        <constraint firstItem="Tri-Id-001" firstAttribute="trailing" secondItem="Tri-Id-009" secondAttribute="trailing" constant="20" id="Tri-Id-050"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-010">
+                    <rect key="frame" x="0" y="0" width="393" height="698"/>
+                    <subviews>
+                        <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-011" customClass="DayStripView" customModule="Journus" customModuleProvider="target">
+                            <rect key="frame" x="14" y="10" width="365" height="58"/>
+                        </scrollView>
+                        <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsVerticalScrollIndicator="NO" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-012">
+                            <rect key="frame" x="0" y="72" width="393" height="626"/>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        </tableView>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Ngày này chưa có nơi nào" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-013">
+                            <rect key="frame" x="20" y="90" width="353" height="22"/>
                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                             <color key="textColor" name="TextSecondary"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Chưa chốt" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-005">
-                            <rect key="frame" x="200" y="24" width="110" height="20"/>
-                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                            <color key="textColor" name="Ink"/>
-                            <nil key="highlightedColor"/>
-                        </label>
-                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-006">
-                            <rect key="frame" x="325" y="26" width="12" height="16"/>
-                            <color key="tintColor" name="TextSecondary"/>
+                        <view userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-014" customClass="GradientView" customModule="Journus" customModuleProvider="target">
+                            <rect key="frame" x="0" y="548" width="393" height="150"/>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        </view>
+                        <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-015">
+                            <rect key="frame" x="20" y="516" width="353" height="56"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Đã bỏ Ga Đà Lạt" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-016">
+                                    <rect key="frame" x="20" y="18" width="220" height="20"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-017">
+                                    <rect key="frame" x="255" y="0" width="90" height="56"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="56" id="Tri-Id-052"/>
+                                    </constraints>
+                                    <state key="normal" title="Hoàn tác"/>
+                                    <connections>
+                                        <action selector="undoButtonTapped" destination="-1" eventType="touchUpInside" id="Tri-Id-051"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                            <color key="backgroundColor" name="Ink"/>
                             <constraints>
-                                <constraint firstAttribute="width" constant="12" id="Tri-Id-009"/>
-                                <constraint firstAttribute="height" constant="16" id="Tri-Id-010"/>
+                                <constraint firstItem="Tri-Id-015" firstAttribute="height" constant="56" id="Tri-Id-053"/>
+                                <constraint firstItem="Tri-Id-016" firstAttribute="leading" secondItem="Tri-Id-015" secondAttribute="leading" constant="20" id="Tri-Id-054"/>
+                                <constraint firstItem="Tri-Id-016" firstAttribute="centerY" secondItem="Tri-Id-015" secondAttribute="centerY" id="Tri-Id-055"/>
+                                <constraint firstItem="Tri-Id-017" firstAttribute="leading" secondItem="Tri-Id-016" secondAttribute="trailing" relation="greaterThanOrEqual" constant="8" id="Tri-Id-056"/>
+                                <constraint firstItem="Tri-Id-017" firstAttribute="top" secondItem="Tri-Id-015" secondAttribute="top" id="Tri-Id-057"/>
+                                <constraint firstItem="Tri-Id-015" firstAttribute="trailing" secondItem="Tri-Id-017" secondAttribute="trailing" constant="8" id="Tri-Id-058"/>
                             </constraints>
-                        </imageView>
+                        </view>
                     </subviews>
-                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
-                        <constraint firstItem="Tri-Id-004" firstAttribute="leading" secondItem="Tri-Id-003" secondAttribute="leading" constant="20" id="Tri-Id-011"/>
-                        <constraint firstItem="Tri-Id-004" firstAttribute="centerY" secondItem="Tri-Id-003" secondAttribute="centerY" id="Tri-Id-012"/>
-                        <constraint firstItem="Tri-Id-005" firstAttribute="leading" secondItem="Tri-Id-004" secondAttribute="trailing" relation="greaterThanOrEqual" constant="8" id="Tri-Id-013"/>
-                        <constraint firstItem="Tri-Id-005" firstAttribute="centerY" secondItem="Tri-Id-003" secondAttribute="centerY" id="Tri-Id-014"/>
-                        <constraint firstItem="Tri-Id-006" firstAttribute="leading" secondItem="Tri-Id-005" secondAttribute="trailing" constant="8" id="Tri-Id-015"/>
-                        <constraint firstItem="Tri-Id-006" firstAttribute="centerY" secondItem="Tri-Id-003" secondAttribute="centerY" id="Tri-Id-016"/>
-                        <constraint firstItem="Tri-Id-003" firstAttribute="trailing" secondItem="Tri-Id-006" secondAttribute="trailing" constant="18" id="Tri-Id-017"/>
-                        <constraint firstItem="Tri-Id-003" firstAttribute="height" constant="68" id="Tri-Id-018"/>
+                        <constraint firstItem="Tri-Id-011" firstAttribute="top" secondItem="Tri-Id-010" secondAttribute="top" constant="10" id="Tri-Id-059"/>
+                        <constraint firstItem="Tri-Id-011" firstAttribute="leading" secondItem="Tri-Id-010" secondAttribute="leading" constant="14" id="Tri-Id-060"/>
+                        <constraint firstItem="Tri-Id-010" firstAttribute="trailing" secondItem="Tri-Id-011" secondAttribute="trailing" constant="14" id="Tri-Id-061"/>
+                        <constraint firstItem="Tri-Id-011" firstAttribute="height" constant="58" id="Tri-Id-062"/>
+                        <constraint firstItem="Tri-Id-012" firstAttribute="top" secondItem="Tri-Id-010" secondAttribute="top" constant="72" id="Tri-Id-018"/>
+                        <constraint firstItem="Tri-Id-012" firstAttribute="leading" secondItem="Tri-Id-010" secondAttribute="leading" id="Tri-Id-063"/>
+                        <constraint firstItem="Tri-Id-010" firstAttribute="trailing" secondItem="Tri-Id-012" secondAttribute="trailing" id="Tri-Id-064"/>
+                        <constraint firstItem="Tri-Id-010" firstAttribute="bottom" secondItem="Tri-Id-012" secondAttribute="bottom" id="Tri-Id-065"/>
+                        <constraint firstItem="Tri-Id-013" firstAttribute="top" secondItem="Tri-Id-012" secondAttribute="top" constant="18" id="Tri-Id-066"/>
+                        <constraint firstItem="Tri-Id-013" firstAttribute="leading" secondItem="Tri-Id-010" secondAttribute="leading" constant="20" id="Tri-Id-067"/>
+                        <constraint firstItem="Tri-Id-010" firstAttribute="trailing" secondItem="Tri-Id-013" secondAttribute="trailing" constant="20" id="Tri-Id-068"/>
+                        <constraint firstItem="Tri-Id-014" firstAttribute="leading" secondItem="Tri-Id-010" secondAttribute="leading" id="Tri-Id-069"/>
+                        <constraint firstItem="Tri-Id-010" firstAttribute="trailing" secondItem="Tri-Id-014" secondAttribute="trailing" id="Tri-Id-070"/>
+                        <constraint firstItem="Tri-Id-010" firstAttribute="bottom" secondItem="Tri-Id-014" secondAttribute="bottom" id="Tri-Id-071"/>
+                        <constraint firstItem="Tri-Id-014" firstAttribute="height" constant="150" id="Tri-Id-072"/>
+                        <constraint firstItem="Tri-Id-015" firstAttribute="leading" secondItem="Tri-Id-010" secondAttribute="leading" constant="20" id="Tri-Id-073"/>
+                        <constraint firstItem="Tri-Id-010" firstAttribute="trailing" secondItem="Tri-Id-015" secondAttribute="trailing" constant="20" id="Tri-Id-074"/>
+                        <constraint firstItem="Tri-Id-010" firstAttribute="bottom" secondItem="Tri-Id-015" secondAttribute="bottom" constant="126" id="Tri-Id-075"/>
                     </constraints>
-                    <connections>
-                        <action selector="dateControlTapped" destination="-1" eventType="touchUpInside" id="Tri-Id-019"/>
-                    </connections>
                 </view>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-007">
-                    <rect key="frame" x="20" y="288" width="353" height="60"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="60" id="Tri-Id-021"/>
-                    </constraints>
-                    <state key="normal" title="Thêm nơi đầu tiên"/>
-                    <connections>
-                        <action selector="addButtonTapped" destination="-1" eventType="touchUpInside" id="Tri-Id-020"/>
-                    </connections>
-                </button>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-008">
-                    <rect key="frame" x="20" y="358" width="353" height="60"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="60" id="Tri-Id-023"/>
-                    </constraints>
-                    <state key="normal" title="Rủ bạn"/>
-                    <connections>
-                        <action selector="inviteButtonTapped" destination="-1" eventType="touchUpInside" id="Tri-Id-022"/>
-                    </connections>
-                </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" name="Background"/>
             <constraints>
-                <constraint firstItem="Tri-Id-001" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="48" id="Tri-Id-024"/>
-                <constraint firstItem="Tri-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="12" id="Tri-Id-025"/>
-                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Tri-Id-001" secondAttribute="trailing" constant="12" id="Tri-Id-026"/>
-                <constraint firstItem="Tri-Id-001" firstAttribute="height" constant="135" id="Tri-Id-027"/>
-                <constraint firstItem="Tri-Id-002" firstAttribute="top" secondItem="Tri-Id-001" secondAttribute="bottom" constant="12" id="Tri-Id-028"/>
-                <constraint firstItem="Tri-Id-002" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Tri-Id-029"/>
-                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Tri-Id-002" secondAttribute="trailing" constant="20" id="Tri-Id-030"/>
-                <constraint firstItem="Tri-Id-002" firstAttribute="height" constant="28" id="Tri-Id-031"/>
-                <constraint firstItem="Tri-Id-003" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="48" id="Tri-Id-032"/>
-                <constraint firstItem="Tri-Id-003" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Tri-Id-033"/>
-                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Tri-Id-003" secondAttribute="trailing" constant="20" id="Tri-Id-034"/>
-                <constraint firstItem="Tri-Id-007" firstAttribute="top" secondItem="Tri-Id-002" secondAttribute="bottom" constant="65" id="Tri-Id-035"/>
-                <constraint firstItem="Tri-Id-007" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Tri-Id-036"/>
-                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Tri-Id-007" secondAttribute="trailing" constant="20" id="Tri-Id-037"/>
-                <constraint firstItem="Tri-Id-008" firstAttribute="top" secondItem="Tri-Id-007" secondAttribute="bottom" constant="10" id="Tri-Id-038"/>
-                <constraint firstItem="Tri-Id-008" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Tri-Id-039"/>
-                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Tri-Id-008" secondAttribute="trailing" constant="20" id="Tri-Id-040"/>
+                <constraint firstItem="Tri-Id-001" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="Tri-Id-076"/>
+                <constraint firstItem="Tri-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="Tri-Id-077"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Tri-Id-001" secondAttribute="trailing" id="Tri-Id-078"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="Tri-Id-001" secondAttribute="bottom" id="Tri-Id-079"/>
+                <constraint firstItem="Tri-Id-010" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="Tri-Id-080"/>
+                <constraint firstItem="Tri-Id-010" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="Tri-Id-081"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Tri-Id-010" secondAttribute="trailing" id="Tri-Id-082"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="Tri-Id-010" secondAttribute="bottom" id="Tri-Id-083"/>
             </constraints>
         </view>
     </objects>
