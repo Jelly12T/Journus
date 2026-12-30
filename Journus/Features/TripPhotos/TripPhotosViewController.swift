@@ -6,6 +6,8 @@ final class TripPhotosViewController: UIViewController {
     @IBOutlet private weak var emptyControl: UIControl!
     @IBOutlet private weak var emptyLabel: UILabel!
     @IBOutlet private weak var listView: UIView!
+    @IBOutlet private weak var headerStackView: UIStackView!
+    @IBOutlet private weak var recapBoxView: UIView!
     @IBOutlet private weak var countLabel: UILabel!
     @IBOutlet private weak var authorStackView: UIStackView!
     @IBOutlet private weak var collectionView: UICollectionView!
@@ -45,6 +47,7 @@ final class TripPhotosViewController: UIViewController {
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
+        fitHeader()
         scrollToFocus()
     }
 
@@ -52,6 +55,10 @@ final class TripPhotosViewController: UIViewController {
 
     @IBAction private func emptyControlTapped() {
         viewModel.capture()
+    }
+
+    @IBAction private func recapBannerTapped() {
+        viewModel.openRecap()
     }
 
     // MARK: - Setup
@@ -71,6 +78,26 @@ final class TripPhotosViewController: UIViewController {
         collectionView.contentInset.bottom = 130
         collectionView.dataSource = self
         collectionView.delegate = self
+        setUpHeader()
+    }
+
+    // Đầu trang nằm trong lưới ảnh để cuộn theo ảnh
+    private func setUpHeader() {
+        collectionView.addSubview(headerStackView)
+        NSLayoutConstraint.activate([
+            headerStackView.bottomAnchor.constraint(equalTo: collectionView.contentLayoutGuide.topAnchor),
+            headerStackView.leadingAnchor.constraint(equalTo: collectionView.frameLayoutGuide.leadingAnchor),
+            headerStackView.trailingAnchor.constraint(equalTo: collectionView.frameLayoutGuide.trailingAnchor),
+            noneLabel.topAnchor.constraint(equalTo: headerStackView.bottomAnchor, constant: 60)
+        ])
+    }
+
+    private func fitHeader() {
+        let height = headerStackView.systemLayoutSizeFitting(UIView.layoutFittingCompressedSize).height
+        guard collectionView.contentInset.top != height else { return }
+        let isAtTop = collectionView.contentOffset.y <= -collectionView.contentInset.top
+        collectionView.contentInset.top = height
+        if isAtTop { collectionView.contentOffset.y = -height }
     }
 
     private func makeLayout() -> UICollectionViewLayout {
@@ -153,6 +180,13 @@ final class TripPhotosViewController: UIViewController {
             .sink { [weak self] isEmpty in
                 self?.emptyControl.isHidden = !isEmpty
                 self?.listView.isHidden = isEmpty
+            }
+            .store(in: &cancellables)
+
+        viewModel.$hasRecap
+            .sink { [weak self] hasRecap in
+                self?.recapBoxView.isHidden = !hasRecap
+                self?.view.setNeedsLayout()
             }
             .store(in: &cancellables)
 

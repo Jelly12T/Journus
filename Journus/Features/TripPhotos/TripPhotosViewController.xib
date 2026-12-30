@@ -17,6 +17,8 @@
                 <outlet property="countLabel" destination="Tri-Id-004" id="Tri-Id-049"/>
                 <outlet property="authorStackView" destination="Tri-Id-005" id="Tri-Id-050"/>
                 <outlet property="collectionView" destination="Tri-Id-006" id="Tri-Id-051"/>
+                <outlet property="headerStackView" destination="Tri-Id-060" id="Tri-Id-074"/>
+                <outlet property="recapBoxView" destination="Tri-Id-061" id="Tri-Id-075"/>
                 <outlet property="noneLabel" destination="Tri-Id-007" id="Tri-Id-052"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="Tri-Id-053"/>
             </connections>
@@ -59,29 +61,71 @@
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-003">
                     <rect key="frame" x="0" y="0" width="393" height="698"/>
                     <subviews>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="12 ảnh" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" horizontalHuggingPriority="252" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-004">
-                            <rect key="frame" x="20" y="28" width="60" height="18"/>
-                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                            <color key="textColor" name="TextSecondary"/>
-                            <nil key="highlightedColor"/>
-                        </label>
-                        <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceHorizontal="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-018">
-                            <rect key="frame" x="203" y="16" width="176" height="44"/>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-060">
+                            <rect key="frame" x="0" y="0" width="393" height="190"/>
                             <subviews>
-                                <stackView opaque="NO" contentMode="scaleToFill" spacing="0" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-005">
-                                    <rect key="frame" x="0" y="0" width="176" height="44"/>
-                                </stackView>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-061">
+                                    <rect key="frame" x="0" y="0" width="393" height="132"/>
+                                    <subviews>
+                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-062" customClass="RecapBannerView" customModule="Journus" customModuleProvider="target">
+                                            <rect key="frame" x="12" y="16" width="369" height="116"/>
+                                            <constraints>
+                                                <constraint firstItem="Tri-Id-062" firstAttribute="height" constant="116" id="Tri-Id-064"/>
+                                            </constraints>
+                                            <connections>
+                                                <action selector="recapBannerTapped" destination="-1" eventType="touchUpInside" id="Tri-Id-065"/>
+                                            </connections>
+                                        </view>
+                                    </subviews>
+                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstItem="Tri-Id-062" firstAttribute="top" secondItem="Tri-Id-061" secondAttribute="top" constant="16" id="Tri-Id-066"/>
+                                        <constraint firstItem="Tri-Id-062" firstAttribute="leading" secondItem="Tri-Id-061" secondAttribute="leading" constant="12" id="Tri-Id-067"/>
+                                        <constraint firstItem="Tri-Id-061" firstAttribute="trailing" secondItem="Tri-Id-062" secondAttribute="trailing" constant="12" id="Tri-Id-068"/>
+                                        <constraint firstItem="Tri-Id-061" firstAttribute="bottom" secondItem="Tri-Id-062" secondAttribute="bottom" id="Tri-Id-069"/>
+                                    </constraints>
+                                </view>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-063">
+                                    <rect key="frame" x="0" y="132" width="393" height="62"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="12 ảnh" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" horizontalHuggingPriority="252" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-004">
+                                            <rect key="frame" x="20" y="25" width="60" height="18"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                            <color key="textColor" name="TextSecondary"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceHorizontal="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-018">
+                                            <rect key="frame" x="203" y="12" width="176" height="44"/>
+                                            <subviews>
+                                                <stackView opaque="NO" contentMode="scaleToFill" spacing="0" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-005">
+                                                    <rect key="frame" x="0" y="0" width="176" height="44"/>
+                                                </stackView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="Tri-Id-005" firstAttribute="top" secondItem="Tri-Id-018" secondAttribute="top" id="Tri-Id-019"/>
+                                                <constraint firstItem="Tri-Id-005" firstAttribute="leading" secondItem="Tri-Id-018" secondAttribute="leading" id="Tri-Id-020"/>
+                                                <constraint firstItem="Tri-Id-018" firstAttribute="trailing" secondItem="Tri-Id-005" secondAttribute="trailing" id="Tri-Id-021"/>
+                                                <constraint firstItem="Tri-Id-018" firstAttribute="bottom" secondItem="Tri-Id-005" secondAttribute="bottom" id="Tri-Id-022"/>
+                                                <constraint firstItem="Tri-Id-005" firstAttribute="height" secondItem="Tri-Id-018" secondAttribute="height" id="Tri-Id-023"/>
+                                            </constraints>
+                                        </scrollView>
+                                    </subviews>
+                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstItem="Tri-Id-004" firstAttribute="leading" secondItem="Tri-Id-063" secondAttribute="leading" constant="20" id="Tri-Id-024"/>
+                                        <constraint firstItem="Tri-Id-004" firstAttribute="centerY" secondItem="Tri-Id-018" secondAttribute="centerY" id="Tri-Id-025"/>
+                                        <constraint firstItem="Tri-Id-018" firstAttribute="top" secondItem="Tri-Id-063" secondAttribute="top" constant="12" id="Tri-Id-026"/>
+                                        <constraint firstItem="Tri-Id-018" firstAttribute="height" constant="44" id="Tri-Id-027"/>
+                                        <constraint firstItem="Tri-Id-063" firstAttribute="trailing" secondItem="Tri-Id-018" secondAttribute="trailing" constant="14" id="Tri-Id-028"/>
+                                        <constraint firstItem="Tri-Id-018" firstAttribute="leading" secondItem="Tri-Id-004" secondAttribute="trailing" relation="greaterThanOrEqual" constant="8" id="Tri-Id-029"/>
+                                        <constraint firstItem="Tri-Id-018" firstAttribute="width" secondItem="Tri-Id-005" secondAttribute="width" priority="740" id="Tri-Id-030"/>
+                                        <constraint firstItem="Tri-Id-063" firstAttribute="bottom" secondItem="Tri-Id-018" secondAttribute="bottom" constant="6" id="Tri-Id-073"/>
+                                    </constraints>
+                                </view>
                             </subviews>
-                            <constraints>
-                                <constraint firstItem="Tri-Id-005" firstAttribute="top" secondItem="Tri-Id-018" secondAttribute="top" id="Tri-Id-019"/>
-                                <constraint firstItem="Tri-Id-005" firstAttribute="leading" secondItem="Tri-Id-018" secondAttribute="leading" id="Tri-Id-020"/>
-                                <constraint firstItem="Tri-Id-018" firstAttribute="trailing" secondItem="Tri-Id-005" secondAttribute="trailing" id="Tri-Id-021"/>
-                                <constraint firstItem="Tri-Id-018" firstAttribute="bottom" secondItem="Tri-Id-005" secondAttribute="bottom" id="Tri-Id-022"/>
-                                <constraint firstItem="Tri-Id-005" firstAttribute="height" secondItem="Tri-Id-018" secondAttribute="height" id="Tri-Id-023"/>
-                            </constraints>
-                        </scrollView>
+                        </stackView>
                         <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-006">
-                            <rect key="frame" x="0" y="66" width="393" height="632"/>
+                            <rect key="frame" x="0" y="0" width="393" height="698"/>
                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="3" minimumInteritemSpacing="3" id="Tri-Id-017">
                                 <size key="itemSize" width="128" height="128"/>
@@ -99,18 +143,14 @@
                     </subviews>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
-                        <constraint firstItem="Tri-Id-004" firstAttribute="leading" secondItem="Tri-Id-003" secondAttribute="leading" constant="20" id="Tri-Id-024"/>
-                        <constraint firstItem="Tri-Id-004" firstAttribute="centerY" secondItem="Tri-Id-018" secondAttribute="centerY" id="Tri-Id-025"/>
-                        <constraint firstItem="Tri-Id-018" firstAttribute="top" secondItem="Tri-Id-003" secondAttribute="top" constant="12" id="Tri-Id-026"/>
-                        <constraint firstItem="Tri-Id-018" firstAttribute="height" constant="44" id="Tri-Id-027"/>
-                        <constraint firstItem="Tri-Id-003" firstAttribute="trailing" secondItem="Tri-Id-018" secondAttribute="trailing" constant="14" id="Tri-Id-028"/>
-                        <constraint firstItem="Tri-Id-018" firstAttribute="leading" secondItem="Tri-Id-004" secondAttribute="trailing" relation="greaterThanOrEqual" constant="8" id="Tri-Id-029"/>
-                        <constraint firstItem="Tri-Id-018" firstAttribute="width" secondItem="Tri-Id-005" secondAttribute="width" priority="740" id="Tri-Id-030"/>
-                        <constraint firstItem="Tri-Id-006" firstAttribute="top" secondItem="Tri-Id-003" secondAttribute="top" constant="62" id="Tri-Id-031"/>
+                        <constraint firstItem="Tri-Id-006" firstAttribute="top" secondItem="Tri-Id-003" secondAttribute="top" id="Tri-Id-031"/>
                         <constraint firstItem="Tri-Id-006" firstAttribute="leading" secondItem="Tri-Id-003" secondAttribute="leading" id="Tri-Id-032"/>
                         <constraint firstItem="Tri-Id-003" firstAttribute="trailing" secondItem="Tri-Id-006" secondAttribute="trailing" id="Tri-Id-033"/>
                         <constraint firstItem="Tri-Id-003" firstAttribute="bottom" secondItem="Tri-Id-006" secondAttribute="bottom" id="Tri-Id-034"/>
-                        <constraint firstItem="Tri-Id-007" firstAttribute="top" secondItem="Tri-Id-006" secondAttribute="top" constant="60" id="Tri-Id-035"/>
+                        <constraint firstItem="Tri-Id-007" firstAttribute="top" secondItem="Tri-Id-060" secondAttribute="bottom" constant="60" id="Tri-Id-035"/>
+                        <constraint firstItem="Tri-Id-060" firstAttribute="top" secondItem="Tri-Id-003" secondAttribute="top" id="Tri-Id-070"/>
+                        <constraint firstItem="Tri-Id-060" firstAttribute="leading" secondItem="Tri-Id-003" secondAttribute="leading" id="Tri-Id-071"/>
+                        <constraint firstItem="Tri-Id-003" firstAttribute="trailing" secondItem="Tri-Id-060" secondAttribute="trailing" id="Tri-Id-072"/>
                         <constraint firstItem="Tri-Id-007" firstAttribute="leading" secondItem="Tri-Id-003" secondAttribute="leading" constant="20" id="Tri-Id-036"/>
                         <constraint firstItem="Tri-Id-003" firstAttribute="trailing" secondItem="Tri-Id-007" secondAttribute="trailing" constant="20" id="Tri-Id-037"/>
                     </constraints>

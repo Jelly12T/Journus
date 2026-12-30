@@ -2,6 +2,7 @@ import UIKit
 
 protocol TripPhotosRouting: AnyObject {
     func openPhoto(with dependency: Dependency<PhotoDetailData>)
+    func openRecap(with dependency: Dependency<RecapData>)
 }
 
 final class TripPhotosRouter: TripPhotosRouting {
@@ -22,5 +23,9 @@ final class TripPhotosRouter: TripPhotosRouting {
 
     func openPhoto(with dependency: Dependency<PhotoDetailData>) {
         viewController?.present(PhotoDetailRouter.build(with: dependency), animated: true)
+    }
+
+    func openRecap(with dependency: Dependency<RecapData>) {
+        viewController?.present(RecapRouter.build(with: dependency), animated: true)
     }
 }

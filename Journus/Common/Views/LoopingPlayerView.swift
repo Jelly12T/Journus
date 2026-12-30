@@ -8,9 +8,13 @@ final class LoopingPlayerView: UIView {
     private var player: AVQueuePlayer?
     private var looper: AVPlayerLooper?
 
-    func play(_ url: URL) {
+    // Chỉ lặp vài giây đầu nếu có truyền số giây
+    func play(_ url: URL, seconds: Double? = nil, isMuted: Bool = false) {
         let player = AVQueuePlayer()
-        looper = AVPlayerLooper(player: player, templateItem: AVPlayerItem(url: url))
+        player.isMuted = isMuted
+        let item = AVPlayerItem(url: url)
+        if let seconds { item.forwardPlaybackEndTime = CMTime(seconds: seconds, preferredTimescale: 600) }
+        looper = AVPlayerLooper(player: player, templateItem: item)
         self.player = player
         (layer as? AVPlayerLayer)?.player = player
         (layer as? AVPlayerLayer)?.videoGravity = .resizeAspectFill

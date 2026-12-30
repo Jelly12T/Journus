@@ -13,11 +13,13 @@ final class TripPhotosViewModel {
     @Published private(set) var sections: [PhotoSection] = []
     @Published private(set) var authors: [Author] = []
     @Published private(set) var isEmpty = true
+    @Published private(set) var hasRecap = false
 
     private let dependency: Dependency<TripPhotosData>
     private let router: TripPhotosRouting
     private var selectedAuthorID: String?
     private var focusPhotoID: UUID?
+    private var routeTask: Task<Void, Never>?
     private var cancellables = Set<AnyCancellable>()
 
     private var services: AppServices { dependency.services }
@@ -65,6 +67,15 @@ final class TripPhotosViewModel {
             trip: trip,
             likes: services.reactions.likeCounts
         )
+        hasRecap = trip.phase() == .finished && photos.contains { $0.visibility == .group }
+        prepareRecap()
+    }
+
+    // Tìm đường sẵn để bấm vào là xem được ngay
+    private func prepareRecap() {
+        guard hasRecap, routeTask == nil else { return }
+        guard let recap = RecapSceneLoader(services: services).recap(ofTrip: dependency.data.tripID), recap.hasRoute else { return }
+        routeTask = Task { [routes = services.routes] in _ = await routes.legs(of: recap) }
     }
 
     func timeText(of photo: Photo) -> String {
@@ -104,6 +115,10 @@ final class TripPhotosViewModel {
     func openPhoto(_ photo: Photo) {
         let data = PhotoDetailData(tripID: dependency.data.tripID, photoID: photo.id, authorID: selectedAuthorID)
         router.openPhoto(with: dependency.with(data))
+    }
+
+    func openRecap() {
+        router.openRecap(with: dependency.with(RecapData(tripID: dependency.data.tripID)))
     }
 
     func capture() {

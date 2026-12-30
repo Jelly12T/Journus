@@ -26,6 +26,16 @@ enum AppDefaults {
     static let placeRadius: Double = 200
     static let nearbyPlaceDistance: Double = 50
     static let duplicatePlaceDistance: Double = 100
+    static let stayHiddenRadius: Double = 300
+    // Xa hơn thì coi như đi máy bay hoặc tàu
+    static let farLegDistance: Double = 100_000
+    // Hồi ức dài 35 giây
+    static let recapDuration: TimeInterval = 35
+    static let recapMaxStops = 7
+    static let recapMaxShotsPerStop = 3
+    // Ít hơn 3 nơi thì chiếu lần lượt từng ảnh
+    static let recapMinStops = 3
+    static let recapMaxSlides = 10
     // Cạnh dài, đơn vị pixel
     nonisolated static let lightPhotoSize = 2048
 }

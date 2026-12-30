@@ -46,6 +46,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             expenses: ExpenseStore(),
             importer: PhotoImporter(),
             placeSearch: ApplePlaceSearch(),
+            routes: AppleRouteFinder(),
             location: LocationService(),
             capture: CaptureService(
                 session: session,

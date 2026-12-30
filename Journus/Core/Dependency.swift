@@ -21,6 +21,7 @@ struct AppServices {
     let expenses: ExpenseStoring
     let importer: PhotoImporting
     let placeSearch: PlaceSearching
+    let routes: RouteFinding
     let location: LocationServicing
     let capture: CaptureService
     let invite: InviteServicing
