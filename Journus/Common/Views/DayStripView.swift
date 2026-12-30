@@ -57,9 +57,9 @@ final class DayStripView: UIScrollView {
         configuration.titleAlignment = .center
         configuration.contentInsets = .zero
         configuration.baseBackgroundColor = isSelected ? .ink : background
-        configuration.baseForegroundColor = isSelected ? .white : .textSecondary
+        configuration.baseForegroundColor = isSelected ? .onInk : .textMuted
         configuration.cornerStyle = .fixed
-        configuration.background.cornerRadius = 18
+        configuration.background.cornerRadius = 22
 
         let button = UIButton(configuration: configuration)
         button.addAction(UIAction { [weak self] _ in self?.onPick?(day) }, for: .touchUpInside)

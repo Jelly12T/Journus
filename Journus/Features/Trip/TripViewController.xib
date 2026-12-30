@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
@@ -58,7 +58,7 @@
                         <action selector="infoButtonTapped" destination="-1" eventType="touchUpInside" id="Tri-Id-011"/>
                     </connections>
                 </button>
-                <stackView opaque="NO" contentMode="scaleToFill" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-004">
+                <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-004">
                     <rect key="frame" x="12" y="110" width="280" height="44"/>
                 </stackView>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-006" customClass="CameraButton" customModule="Journus" customModuleProvider="target">
@@ -77,7 +77,6 @@
                     <constraints>
                         <constraint firstAttribute="height" constant="48" id="Tri-Id-018"/>
                     </constraints>
-                    <state key="normal" title="Từ máy"/>
                     <connections>
                         <action selector="addButtonTapped" destination="-1" eventType="touchUpInside" id="Tri-Id-017"/>
                     </connections>
@@ -93,9 +92,9 @@
                 <constraint firstItem="Tri-Id-002" firstAttribute="leading" secondItem="Tri-Id-001" secondAttribute="trailing" constant="10" id="Tri-Id-023"/>
                 <constraint firstItem="Tri-Id-003" firstAttribute="leading" secondItem="Tri-Id-002" secondAttribute="trailing" constant="10" id="Tri-Id-024"/>
                 <constraint firstItem="Tri-Id-002" firstAttribute="centerY" secondItem="Tri-Id-001" secondAttribute="centerY" id="Tri-Id-025"/>
-                <constraint firstItem="Tri-Id-004" firstAttribute="top" secondItem="Tri-Id-001" secondAttribute="bottom" id="Tri-Id-026"/>
+                <constraint firstItem="Tri-Id-004" firstAttribute="top" secondItem="Tri-Id-001" secondAttribute="bottom" constant="4" id="Tri-Id-026"/>
                 <constraint firstItem="Tri-Id-004" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="12" id="Tri-Id-027"/>
-                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Tri-Id-004" secondAttribute="trailing" relation="greaterThanOrEqual" constant="12" id="Tri-Id-028"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Tri-Id-004" secondAttribute="trailing" constant="12" id="Tri-Id-028"/>
                 <constraint firstItem="Tri-Id-004" firstAttribute="height" constant="44" id="Tri-Id-029"/>
                 <constraint firstItem="Tri-Id-005" firstAttribute="top" secondItem="Tri-Id-004" secondAttribute="bottom" id="Tri-Id-030"/>
                 <constraint firstItem="Tri-Id-005" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="Tri-Id-031"/>
@@ -111,10 +110,10 @@
     </objects>
     <resources>
         <namedColor name="Background">
-            <color red="0.9568627450980393" green="0.9568627450980393" blue="0.9607843137254902" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.043137254901960784" green="0.043137254901960784" blue="0.054901960784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="Ink">
-            <color red="0.07058823529411765" green="0.07058823529411765" blue="0.0784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.9607843137254902" green="0.9607843137254902" blue="0.9686274509803922" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>
 </document>

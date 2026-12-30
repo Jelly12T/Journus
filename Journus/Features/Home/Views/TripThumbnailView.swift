@@ -10,8 +10,7 @@ final class TripThumbnailView: UIControl {
     init(item: HomeViewModel.Item) {
         super.init(frame: .zero)
         let card = card(for: item)
-        card.backgroundColor = .white
-        card.layer.cornerRadius = 20
+        card.applyCardStyle(cornerRadius: 26)
         card.clipsToBounds = true
         card.heightAnchor.constraint(equalToConstant: size).isActive = true
 

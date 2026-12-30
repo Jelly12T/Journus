@@ -32,6 +32,7 @@ final class PlaceAddViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        addAmbientView().configure(with: viewModel.cover)
         setUpViews()
         setUpTable()
         bindViewModel()
@@ -70,12 +71,15 @@ final class PlaceAddViewController: UIViewController {
         statusLabel.font = AppFont.semibold(16)
 
         searchField.font = AppFont.medium(18)
-        searchField.backgroundColor = .white
-        searchField.layer.cornerRadius = 30
+        searchField.applyCardStyle(cornerRadius: 30)
+        searchField.attributedPlaceholder = NSAttributedString(
+            string: "Tìm nơi hoặc dán link",
+            attributes: [.foregroundColor: UIColor.textSecondary]
+        )
         let icon = UIImageView(image: UIImage(systemName: "magnifyingglass"))
         icon.tintColor = .ink
         icon.contentMode = .center
-        icon.frame = CGRect(x: 0, y: 0, width: 52, height: 60)
+        icon.widthAnchor.constraint(equalToConstant: 52).isActive = true
         searchField.leftView = icon
         searchField.leftViewMode = .always
         searchField.accessibilityLabel = "Tìm nơi"

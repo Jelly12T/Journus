@@ -52,7 +52,10 @@ enum LegalText {
     private static func highlightBlanks(in text: NSMutableAttributedString) {
         let string = text.string
         for match in string.matches(of: /\[[^\]]+\]/) {
-            text.addAttribute(.backgroundColor, value: UIColor.highlight, range: NSRange(match.range, in: string))
+            text.addAttributes([
+                .backgroundColor: UIColor.highlight,
+                .foregroundColor: UIColor.highlightText
+            ], range: NSRange(match.range, in: string))
         }
     }
 }

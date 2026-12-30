@@ -17,6 +17,7 @@ final class InviteViewController: UIViewController {
     @IBOutlet private weak var joinButton: UIButton!
 
     private let viewModel: InviteViewModel
+    private lazy var ambientView = addAmbientView()
     private var cancellables = Set<AnyCancellable>()
 
     init(viewModel: InviteViewModel) {
@@ -51,11 +52,15 @@ final class InviteViewController: UIViewController {
     // MARK: - Setup
 
     private func setUpViews() {
-        closeButton.configuration = .circle(symbol: "xmark", background: .ink.withAlphaComponent(0.72), foreground: .white)
+        closeButton.configuration = .circle(symbol: "xmark", foreground: .white).onGlass(.onPhoto)
         closeButton.accessibilityLabel = "Đóng lời mời"
         joinButton.configuration = .capsule(title: "Tham gia")
-        coverView.layer.cornerRadius = 36
-        gradientView.configure(from: .black.withAlphaComponent(0), to: .black.withAlphaComponent(0.66))
+        coverView.layer.cornerRadius = 44
+        gradientView.configure([
+            (.black.withAlphaComponent(0), 0),
+            (.black.withAlphaComponent(0.6), 0.46),
+            (.black.withAlphaComponent(0.74), 1)
+        ])
         inviterLabel.font = AppFont.semibold(18)
         dateLabel.font = AppFont.mono(16)
         memberCountLabel.font = AppFont.regular(16)
@@ -64,6 +69,7 @@ final class InviteViewController: UIViewController {
 
     private func show(_ preview: InvitePreview) {
         coverImageView.image = preview.cover
+        ambientView.configure(with: preview.cover)
         inviterLabel.text = "\(preview.inviterName) rủ bạn đi cùng"
         titleLabel.setTitle(preview.tripName, size: 46, tracking: -0.045)
         dateLabel.text = preview.dates?.stampText ?? "Chưa chốt ngày"

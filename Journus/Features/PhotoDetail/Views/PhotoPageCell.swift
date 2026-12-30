@@ -4,6 +4,7 @@ final class PhotoPageCell: UICollectionViewCell {
 
     static let reuseID = "PhotoPageCell"
 
+    private let cardView = UIView()
     private let imageView = UIImageView()
     private let playerView = LoopingPlayerView()
     private let gradientView = GradientView()
@@ -31,33 +32,40 @@ final class PhotoPageCell: UICollectionViewCell {
     // MARK: - Setup
 
     private func setUp() {
-        clipsToBounds = true
-        contentView.backgroundColor = .chip
+        cardView.backgroundColor = .chip
+        cardView.layer.cornerRadius = 40
+        cardView.clipsToBounds = true
+        cardView.translatesAutoresizingMaskIntoConstraints = false
+        contentView.addSubview(cardView)
         imageView.contentMode = .scaleAspectFill
         imageView.clipsToBounds = true
         playerView.isHidden = true
-        gradientView.configure(from: .black.withAlphaComponent(0), to: .black.withAlphaComponent(0.5))
+        gradientView.configure(from: .black.withAlphaComponent(0), to: .black.withAlphaComponent(0.78), end: 0.8)
         stampLabel.font = AppFont.mono(16)
         stampLabel.textColor = .stamp
         for view in [imageView, playerView, gradientView, stampLabel] {
             view.translatesAutoresizingMaskIntoConstraints = false
-            contentView.addSubview(view)
+            cardView.addSubview(view)
         }
         for view in [imageView, playerView] {
             NSLayoutConstraint.activate([
-                view.topAnchor.constraint(equalTo: contentView.topAnchor),
-                view.bottomAnchor.constraint(equalTo: contentView.bottomAnchor),
-                view.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
-                view.trailingAnchor.constraint(equalTo: contentView.trailingAnchor)
+                view.topAnchor.constraint(equalTo: cardView.topAnchor),
+                view.bottomAnchor.constraint(equalTo: cardView.bottomAnchor),
+                view.leadingAnchor.constraint(equalTo: cardView.leadingAnchor),
+                view.trailingAnchor.constraint(equalTo: cardView.trailingAnchor)
             ])
         }
         NSLayoutConstraint.activate([
-            gradientView.heightAnchor.constraint(equalToConstant: 96),
-            gradientView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor),
-            gradientView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
-            gradientView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
-            stampLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -18),
-            stampLabel.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -14)
+            cardView.topAnchor.constraint(equalTo: contentView.topAnchor),
+            cardView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor),
+            cardView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 12),
+            cardView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -12),
+            gradientView.heightAnchor.constraint(equalToConstant: 120),
+            gradientView.bottomAnchor.constraint(equalTo: cardView.bottomAnchor),
+            gradientView.leadingAnchor.constraint(equalTo: cardView.leadingAnchor),
+            gradientView.trailingAnchor.constraint(equalTo: cardView.trailingAnchor),
+            stampLabel.trailingAnchor.constraint(equalTo: cardView.trailingAnchor, constant: -20),
+            stampLabel.bottomAnchor.constraint(equalTo: cardView.bottomAnchor, constant: -18)
         ])
         isAccessibilityElement = true
         accessibilityTraits = .image

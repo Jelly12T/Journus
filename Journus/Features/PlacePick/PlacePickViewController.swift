@@ -62,7 +62,9 @@ extension PlacePickViewController: UITableViewDataSource {
         content.secondaryText = item.detail
         content.secondaryTextProperties.font = AppFont.regular(15)
         content.secondaryTextProperties.color = .textSecondary
-        content.directionalLayoutMargins.leading = 0
+        content.directionalLayoutMargins = .zero
+        content.textToSecondaryTextVerticalPadding = 2
+        cell.contentView.directionalLayoutMargins = .zero
         cell.contentConfiguration = content
         cell.backgroundColor = .clear
         cell.tintColor = .ink

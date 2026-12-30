@@ -32,7 +32,11 @@ final class ExitTripViewController: UIViewController {
 
     private func setUpButtons() {
         for action in viewModel.actions {
-            let configuration = UIButton.Configuration.capsule(title: action.title, background: action.isDanger ? .danger : .ink)
+            let configuration = UIButton.Configuration.capsule(
+                title: action.title,
+                background: action.isDanger ? .dangerFill : .ink,
+                foreground: action.isDanger ? .white : .onInk
+            )
             addButton(configuration, height: 56) { [weak self] in self?.viewModel.perform(action) }
         }
         addButton(.text(viewModel.cancelTitle), height: 50) { [weak self] in self?.viewModel.cancel() }

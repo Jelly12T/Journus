@@ -77,12 +77,12 @@ final class TripPlanViewController: UIViewController {
 
     private func setUpViews() {
         captionLabel.font = AppFont.semibold(22)
-        dateControl.layer.cornerRadius = 22
+        dateControl.applyCardStyle(cornerRadius: 26)
         dateControl.isAccessibilityElement = true
         dateControl.accessibilityLabel = "Ngày đi, chưa chốt"
         dateTitleLabel.font = AppFont.regular(17)
         dateLabel.font = AppFont.semibold(17)
-        inviteButton.configuration = .capsule(title: "Rủ bạn", background: .white, foreground: .ink, symbol: "person.2")
+        inviteButton.configuration = .softCapsule(title: "Rủ bạn", symbol: "person.2")
     }
 
     private func setUpList() {
@@ -93,8 +93,8 @@ final class TripPlanViewController: UIViewController {
         // Chừa chỗ cho nút máy ảnh
         tableView.contentInset.bottom = 130
         noneLabel.font = AppFont.regular(17)
-        fadeView.configure(from: .background.withAlphaComponent(0), to: .background, end: 0.62)
-        undoView.layer.cornerRadius = 28
+        fadeView.configure(from: .background.withAlphaComponent(0), to: .background, end: 0.7)
+        undoView.applyFloatingGlass(cornerRadius: 28)
         undoLabel.font = AppFont.regular(16)
         undoButton.configuration = .text("Hoàn tác", foreground: .stamp)
     }
@@ -116,7 +116,7 @@ final class TripPlanViewController: UIViewController {
 
     private func show(_ days: [CalendarDay?]) {
         dayStripView.isHidden = days.isEmpty
-        tableTopConstraint.constant = days.isEmpty ? 10 : 72
+        tableTopConstraint.constant = days.isEmpty ? 10 : 78
         dayStripView.configure(days: days, selected: viewModel.selectedDay)
     }
 

@@ -20,6 +20,8 @@ final class CameraViewModel {
     @Published private(set) var showsRecordHint: Bool
     @Published private(set) var libraryImage: UIImage?
 
+    var cover: UIImage? { dependency.data.tripID.flatMap(services.cover) }
+
     let camera = CameraSession()
 
     private let dependency: Dependency<CameraData>

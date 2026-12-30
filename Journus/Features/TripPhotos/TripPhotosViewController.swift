@@ -12,8 +12,10 @@ final class TripPhotosViewController: UIViewController {
     @IBOutlet private weak var noneLabel: UILabel!
 
     private let viewModel: TripPhotosViewModel
-    private static let gap: CGFloat = 3
-    private static let heroHeight: CGFloat = 320
+    private static let gap: CGFloat = 6
+    private static let sideInset: CGFloat = 12
+    private static let sectionSpacing: CGFloat = 14
+    private static let heroHeight: CGFloat = 330
 
     private var sections: [PhotoSection] = []
     private var cancellables = Set<AnyCancellable>()
@@ -55,7 +57,7 @@ final class TripPhotosViewController: UIViewController {
     // MARK: - Setup
 
     private func setUpViews() {
-        emptyControl.layer.cornerRadius = 32
+        emptyControl.applyCardStyle(cornerRadius: 40)
         emptyControl.isAccessibilityElement = true
         emptyControl.accessibilityTraits = .button
         emptyControl.accessibilityLabel = emptyLabel.text
@@ -74,13 +76,18 @@ final class TripPhotosViewController: UIViewController {
     private func makeLayout() -> UICollectionViewLayout {
         UICollectionViewCompositionalLayout { [weak self] index, environment in
             let rows = self.flatMap { $0.sections.indices.contains(index) ? $0.sections[index].rows : nil } ?? []
-            let frames = Self.frames(rows: rows, width: environment.container.effectiveContentSize.width)
+            let frames = Self.frames(rows: rows, width: environment.container.effectiveContentSize.width - Self.sideInset * 2)
             let height = frames.last?.maxY ?? 1
             let group = NSCollectionLayoutGroup.custom(
                 layoutSize: .init(widthDimension: .fractionalWidth(1), heightDimension: .absolute(height))
             ) { _ in frames.map { NSCollectionLayoutGroupCustomItem(frame: $0) } }
             let section = NSCollectionLayoutSection(group: group)
-            section.contentInsets.bottom = Self.gap
+            section.contentInsets = NSDirectionalEdgeInsets(
+                top: 0,
+                leading: Self.sideInset,
+                bottom: Self.sectionSpacing,
+                trailing: Self.sideInset
+            )
             return section
         }
     }
@@ -103,7 +110,7 @@ final class TripPhotosViewController: UIViewController {
         switch count {
         case 1: 220
         case 2: 172
-        default: 128
+        default: 118
         }
     }
 
@@ -122,6 +129,7 @@ final class TripPhotosViewController: UIViewController {
         for author in authors {
             let avatar = AvatarView(frame: CGRect(x: 4, y: 4, width: 36, height: 36))
             avatar.configure(initial: author.initial, isHighlighted: author.isSelected)
+            if !author.isSelected { avatar.backgroundColor = .white.withAlphaComponent(0.16) }
             let button = UIButton(primaryAction: UIAction { [weak self] _ in self?.viewModel.toggleAuthor(author) })
             button.addSubview(avatar)
             button.widthAnchor.constraint(equalToConstant: 44).isActive = true

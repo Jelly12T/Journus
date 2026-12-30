@@ -40,6 +40,7 @@ final class PhotoDetailViewModel {
     // MARK: - Content
 
     var currentIndex: Int { index }
+    var cover: UIImage? { services.cover(ofTrip: dependency.data.tripID) }
 
     private func refresh() {
         let data = dependency.data

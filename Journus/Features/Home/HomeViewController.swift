@@ -19,6 +19,7 @@ final class HomeViewController: UIViewController {
     @IBOutlet private weak var cameraButton: CameraButton!
 
     private let viewModel: HomeViewModel
+    private lazy var ambientView = addAmbientView()
     private var cancellables = Set<AnyCancellable>()
 
     init(viewModel: HomeViewModel) {
@@ -65,12 +66,17 @@ final class HomeViewController: UIViewController {
         addButton.configuration = .circle(symbol: "plus", pointSize: 21)
         addButton.accessibilityLabel = "Tạo chuyến mới"
 
-        emptyCardView.layer.cornerRadius = 32
-        emptyGradientView.configure(from: .black.withAlphaComponent(0.5), to: .black.withAlphaComponent(0))
+        emptyCardView.layer.cornerRadius = 40
+        let night = UIColor(red: 8 / 255, green: 8 / 255, blue: 20 / 255, alpha: 1)
+        emptyGradientView.configure([
+            (night.withAlphaComponent(0.78), 0),
+            (night.withAlphaComponent(0.6), 0.55),
+            (night.withAlphaComponent(0), 1)
+        ])
         emptyTitleLabel.setTitle("Chuyến đầu tiên\nđi đâu?", size: 36)
         emptySubtitleLabel.font = AppFont.regular(17)
         createButton.configuration = .capsule(title: "Tạo chuyến")
-        pasteButton.configuration = .capsule(title: "Dán link mời", background: .white, foreground: .ink)
+        pasteButton.configuration = .softCapsule(title: "Dán link mời")
         statusLabel.font = AppFont.regular(15)
     }
 
@@ -80,6 +86,7 @@ final class HomeViewController: UIViewController {
         emptyView.isHidden = !items.isEmpty
         tripsView.isHidden = items.isEmpty
         addButton.isHidden = items.isEmpty
+        ambientView.configure(with: items.isEmpty ? .sampleCamp : items.first?.cover)
         guard let featured = items.first else { return }
 
         featuredView.configure(with: featured)

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
@@ -44,7 +44,7 @@
                             <nil key="highlightedColor"/>
                         </label>
                     </subviews>
-                    <color key="backgroundColor" name="EmptyFill"/>
+                    <color key="backgroundColor" name="Card"/>
                     <constraints>
                         <constraint firstItem="Tri-Id-008" firstAttribute="centerX" secondItem="Tri-Id-001" secondAttribute="centerX" id="Tri-Id-011"/>
                         <constraint firstItem="Tri-Id-008" firstAttribute="centerY" secondItem="Tri-Id-001" secondAttribute="centerY" constant="-19" id="Tri-Id-012"/>
@@ -101,12 +101,12 @@
                     <constraints>
                         <constraint firstItem="Tri-Id-004" firstAttribute="leading" secondItem="Tri-Id-003" secondAttribute="leading" constant="20" id="Tri-Id-024"/>
                         <constraint firstItem="Tri-Id-004" firstAttribute="centerY" secondItem="Tri-Id-018" secondAttribute="centerY" id="Tri-Id-025"/>
-                        <constraint firstItem="Tri-Id-018" firstAttribute="top" secondItem="Tri-Id-003" secondAttribute="top" constant="16" id="Tri-Id-026"/>
+                        <constraint firstItem="Tri-Id-018" firstAttribute="top" secondItem="Tri-Id-003" secondAttribute="top" constant="12" id="Tri-Id-026"/>
                         <constraint firstItem="Tri-Id-018" firstAttribute="height" constant="44" id="Tri-Id-027"/>
                         <constraint firstItem="Tri-Id-003" firstAttribute="trailing" secondItem="Tri-Id-018" secondAttribute="trailing" constant="14" id="Tri-Id-028"/>
                         <constraint firstItem="Tri-Id-018" firstAttribute="leading" secondItem="Tri-Id-004" secondAttribute="trailing" relation="greaterThanOrEqual" constant="8" id="Tri-Id-029"/>
                         <constraint firstItem="Tri-Id-018" firstAttribute="width" secondItem="Tri-Id-005" secondAttribute="width" priority="740" id="Tri-Id-030"/>
-                        <constraint firstItem="Tri-Id-006" firstAttribute="top" secondItem="Tri-Id-003" secondAttribute="top" constant="66" id="Tri-Id-031"/>
+                        <constraint firstItem="Tri-Id-006" firstAttribute="top" secondItem="Tri-Id-003" secondAttribute="top" constant="62" id="Tri-Id-031"/>
                         <constraint firstItem="Tri-Id-006" firstAttribute="leading" secondItem="Tri-Id-003" secondAttribute="leading" id="Tri-Id-032"/>
                         <constraint firstItem="Tri-Id-003" firstAttribute="trailing" secondItem="Tri-Id-006" secondAttribute="trailing" id="Tri-Id-033"/>
                         <constraint firstItem="Tri-Id-003" firstAttribute="bottom" secondItem="Tri-Id-006" secondAttribute="bottom" id="Tri-Id-034"/>
@@ -117,9 +117,9 @@
                 </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
-            <color key="backgroundColor" name="Background"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
-                <constraint firstItem="Tri-Id-001" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="16" id="Tri-Id-038"/>
+                <constraint firstItem="Tri-Id-001" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="12" id="Tri-Id-038"/>
                 <constraint firstItem="Tri-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="12" id="Tri-Id-039"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Tri-Id-001" secondAttribute="trailing" constant="12" id="Tri-Id-040"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="Tri-Id-001" secondAttribute="bottom" relation="greaterThanOrEqual" constant="126" id="Tri-Id-041"/>
@@ -131,17 +131,14 @@
         </view>
     </objects>
     <resources>
-        <namedColor name="Background">
-            <color red="0.9568627450980393" green="0.9568627450980393" blue="0.9607843137254902" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
-        <namedColor name="EmptyFill">
-            <color red="0.9058823529411765" green="0.9058823529411765" blue="0.9176470588235294" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        <namedColor name="Card">
+            <color red="1.0" green="1.0" blue="1.0" alpha="0.09" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="Ink">
-            <color red="0.07058823529411765" green="0.07058823529411765" blue="0.0784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.9607843137254902" green="0.9607843137254902" blue="0.9686274509803922" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="TextSecondary">
-            <color red="0.3607843137254902" green="0.3607843137254902" blue="0.38823529411764707" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.6509803921568628" green="0.6509803921568628" blue="0.6862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>
 </document>

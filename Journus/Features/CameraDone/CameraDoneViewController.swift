@@ -105,17 +105,23 @@ final class CameraDoneViewController: UIViewController {
 
     private func setUpViews() {
         backdropImageView.alpha = 0.5
-        backdropGradientView.configure(from: .ink.withAlphaComponent(0.3), to: .ink, end: 0.92)
+        backdropGradientView.configure(from: .background.withAlphaComponent(0.3), to: .background, end: 0.92)
         cardView.layer.cornerRadius = 40
-        cardGradientView.configure(from: .black.withAlphaComponent(0), to: .black.withAlphaComponent(0.6))
-        closeButton.configuration = .circle(symbol: "xmark", background: .white.withAlphaComponent(0.18), foreground: .white)
+        cardGradientView.configure([
+            (.black.withAlphaComponent(0), 0),
+            (.black.withAlphaComponent(0.72), 0.62),
+            (.black.withAlphaComponent(0.78), 1)
+        ])
+        closeButton.configuration = .circle(symbol: "xmark", foreground: .white).onGlass(.light)
         closeButton.accessibilityLabel = "Bỏ tấm này"
         stampLabel.font = AppFont.mono(16)
         stampLabel.text = viewModel.stampText
         noticeLabel.font = AppFont.semibold(15)
 
         noteField.font = AppFont.semibold(18)
-        noteField.backgroundColor = .ink.withAlphaComponent(0.72)
+        noteField.backgroundColor = .glass
+        noteField.layer.borderWidth = 1
+        noteField.layer.borderColor = UIColor.glassLine.cgColor
         noteField.layer.cornerRadius = 25
         noteField.clipsToBounds = true
         noteField.attributedPlaceholder = NSAttributedString(
@@ -153,7 +159,7 @@ final class CameraDoneViewController: UIViewController {
             symbol: content.sendsToGroup ? "arrow.up" : "checkmark",
             pointSize: 34,
             background: .brand,
-            foreground: .ink
+            foreground: .onInk
         )
         sendButton.accessibilityLabel = content.sendsToGroup ? "Gửi" : "Lưu"
     }
@@ -162,9 +168,9 @@ final class CameraDoneViewController: UIViewController {
         var configuration = UIButton.Configuration.capsule(
             title: title,
             font: AppFont.semibold(16),
-            background: .white.withAlphaComponent(0.18),
+            foreground: .white,
             symbol: symbol
-        )
+        ).onGlass(.light)
         configuration.imagePlacement = placement
         return configuration
     }

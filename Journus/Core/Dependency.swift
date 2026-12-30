@@ -1,4 +1,4 @@
-import Foundation
+import UIKit
 
 struct Dependency<Data> {
     let services: AppServices
@@ -24,6 +24,10 @@ struct AppServices {
     let capture: CaptureService
     let invite: InviteServicing
     let onboarding: OnboardingServicing
+
+    func cover(ofTrip tripID: UUID) -> UIImage? {
+        trips.trips.first { $0.id == tripID }.flatMap(photos.cover)
+    }
 
     func exit(_ trip: Trip, removesMyPhotos: Bool = false) throws {
         let userID = session.user?.id

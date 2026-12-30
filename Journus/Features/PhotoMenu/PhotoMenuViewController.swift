@@ -29,8 +29,7 @@ final class PhotoMenuViewController: UIViewController {
     // MARK: - Rows
 
     private func makeRow(for item: PhotoMenuData.Item) -> UIButton {
-        var configuration = UIButton.Configuration.text(item.title, foreground: item.isDanger ? .danger : .ink)
-        configuration.attributedTitle?.font = AppFont.semibold(18)
+        var configuration = UIButton.Configuration.text(item.title, font: AppFont.semibold(18), foreground: item.isDanger ? .danger : .ink)
         configuration.image = UIImage(systemName: item.symbol)
         configuration.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(pointSize: 18, weight: .medium)
         configuration.imagePadding = 12

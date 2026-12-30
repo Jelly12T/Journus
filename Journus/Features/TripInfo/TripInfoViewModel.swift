@@ -1,5 +1,5 @@
 import Combine
-import Foundation
+import UIKit
 
 final class TripInfoViewModel {
 
@@ -30,6 +30,8 @@ final class TripInfoViewModel {
     }
 
     // MARK: - Content
+
+    var cover: UIImage? { services.cover(ofTrip: dependency.data.tripID) }
 
     func isOwner(of trip: Trip) -> Bool { trip.exit(for: userID) == .delete }
     func exitTitle(for trip: Trip) -> String { trip.exit(for: userID).title }

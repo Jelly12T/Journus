@@ -30,6 +30,7 @@ final class TripNewViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        _ = addAmbientView()
         setUpViews()
         bindViewModel()
     }
@@ -71,13 +72,12 @@ final class TripNewViewController: UIViewController {
         titleLabel.setTitle("Đi đâu?", size: 40)
 
         nameField.font = AppFont.semibold(22)
-        nameField.backgroundColor = .white
-        nameField.layer.cornerRadius = 22
+        nameField.applyCardStyle(cornerRadius: 26)
         nameField.attributedPlaceholder = NSAttributedString(string: "Tên chuyến", attributes: [.foregroundColor: UIColor.textSecondary])
         nameField.setPadding(20)
         nameField.delegate = self
 
-        dateControl.layer.cornerRadius = 22
+        dateControl.applyCardStyle(cornerRadius: 26)
         dateControl.isAccessibilityElement = true
         dateControl.accessibilityTraits = .button
         dateTitleLabel.font = AppFont.regular(17)

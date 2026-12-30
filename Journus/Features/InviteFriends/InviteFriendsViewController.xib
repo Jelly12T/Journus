@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
@@ -12,6 +12,7 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="InviteFriendsViewController" customModule="Journus" customModuleProvider="target">
             <connections>
                 <outlet property="titleLabel" destination="Inv-Id-001" id="Inv-Id-024"/>
+                <outlet property="codeBackgroundView" destination="Inv-Id-029" id="Inv-Id-034"/>
                 <outlet property="codeImageView" destination="Inv-Id-002" id="Inv-Id-025"/>
                 <outlet property="shareButton" destination="Inv-Id-003" id="Inv-Id-026"/>
                 <outlet property="closeButton" destination="Inv-Id-004" id="Inv-Id-027"/>
@@ -29,6 +30,10 @@
                     <color key="textColor" name="Ink"/>
                     <nil key="highlightedColor"/>
                 </label>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Inv-Id-029">
+                    <rect key="frame" x="82.666666666666671" y="80" width="228" height="228"/>
+                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="Inv-Id-002">
                     <rect key="frame" x="98" y="80" width="196" height="196"/>
                     <constraints>
@@ -41,7 +46,6 @@
                     <constraints>
                         <constraint firstAttribute="height" constant="56" id="Inv-Id-008"/>
                     </constraints>
-                    <state key="normal" title="Gửi link mời"/>
                     <connections>
                         <action selector="shareButtonTapped" destination="-1" eventType="touchUpInside" id="Inv-Id-007"/>
                     </connections>
@@ -51,21 +55,20 @@
                     <constraints>
                         <constraint firstAttribute="height" constant="50" id="Inv-Id-010"/>
                     </constraints>
-                    <state key="normal" title="Để sau"/>
                     <connections>
                         <action selector="closeButtonTapped" destination="-1" eventType="touchUpInside" id="Inv-Id-009"/>
                     </connections>
                 </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
-            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <color key="backgroundColor" name="Background"/>
             <constraints>
                 <constraint firstItem="Inv-Id-001" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="26" id="Inv-Id-011"/>
                 <constraint firstItem="Inv-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Inv-Id-012"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Inv-Id-001" secondAttribute="trailing" constant="20" id="Inv-Id-013"/>
-                <constraint firstItem="Inv-Id-002" firstAttribute="top" secondItem="Inv-Id-001" secondAttribute="bottom" constant="22" id="Inv-Id-014"/>
+                <constraint firstItem="Inv-Id-002" firstAttribute="top" secondItem="Inv-Id-001" secondAttribute="bottom" constant="38" id="Inv-Id-014"/>
                 <constraint firstItem="Inv-Id-002" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="Inv-Id-015"/>
-                <constraint firstItem="Inv-Id-003" firstAttribute="top" secondItem="Inv-Id-002" secondAttribute="bottom" constant="24" id="Inv-Id-016"/>
+                <constraint firstItem="Inv-Id-003" firstAttribute="top" secondItem="Inv-Id-002" secondAttribute="bottom" constant="40" id="Inv-Id-016"/>
                 <constraint firstItem="Inv-Id-003" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Inv-Id-017"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Inv-Id-003" secondAttribute="trailing" constant="20" id="Inv-Id-018"/>
                 <constraint firstItem="Inv-Id-004" firstAttribute="top" secondItem="Inv-Id-003" secondAttribute="bottom" constant="6" id="Inv-Id-019"/>
@@ -73,12 +76,19 @@
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Inv-Id-004" secondAttribute="trailing" constant="20" id="Inv-Id-021"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Inv-Id-004" secondAttribute="bottom" priority="750" id="Inv-Id-022"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="Inv-Id-004" secondAttribute="bottom" relation="greaterThanOrEqual" constant="16" id="Inv-Id-023"/>
+                <constraint firstItem="Inv-Id-002" firstAttribute="top" secondItem="Inv-Id-029" secondAttribute="top" constant="16" id="Inv-Id-030"/>
+                <constraint firstItem="Inv-Id-002" firstAttribute="leading" secondItem="Inv-Id-029" secondAttribute="leading" constant="16" id="Inv-Id-031"/>
+                <constraint firstItem="Inv-Id-029" firstAttribute="trailing" secondItem="Inv-Id-002" secondAttribute="trailing" constant="16" id="Inv-Id-032"/>
+                <constraint firstItem="Inv-Id-029" firstAttribute="bottom" secondItem="Inv-Id-002" secondAttribute="bottom" constant="16" id="Inv-Id-033"/>
             </constraints>
         </view>
     </objects>
     <resources>
+        <namedColor name="Background">
+            <color red="0.043137254901960784" green="0.043137254901960784" blue="0.054901960784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <namedColor name="Ink">
-            <color red="0.07058823529411765" green="0.07058823529411765" blue="0.0784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.9607843137254902" green="0.9607843137254902" blue="0.9686274509803922" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>
 </document>

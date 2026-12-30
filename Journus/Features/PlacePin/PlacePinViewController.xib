@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
@@ -74,13 +74,12 @@
                             <constraints>
                                 <constraint firstAttribute="height" constant="60" id="Pla-Id-012"/>
                             </constraints>
-                            <state key="normal" title="Thêm nơi này"/>
                             <connections>
                                 <action selector="addButtonTapped" destination="-1" eventType="touchUpInside" id="Pla-Id-011"/>
                             </connections>
                         </button>
                     </subviews>
-                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <color key="backgroundColor" name="Background"/>
                     <constraints>
                         <constraint firstItem="Pla-Id-004" firstAttribute="top" secondItem="Pla-Id-003" secondAttribute="top" constant="20" id="Pla-Id-013"/>
                         <constraint firstItem="Pla-Id-004" firstAttribute="leading" secondItem="Pla-Id-003" secondAttribute="leading" constant="20" id="Pla-Id-014"/>
@@ -115,16 +114,16 @@
     </objects>
     <resources>
         <namedColor name="Background">
-            <color red="0.9568627450980393" green="0.9568627450980393" blue="0.9607843137254902" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.043137254901960784" green="0.043137254901960784" blue="0.054901960784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="Brand">
             <color red="1.0" green="0.3607843137254902" blue="0.10196078431372549" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="Danger">
-            <color red="0.7215686274509804" green="0.058823529411764705" blue="0.22745098039215686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="1.0" green="0.5019607843137255" blue="0.5764705882352941" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="Ink">
-            <color red="0.07058823529411765" green="0.07058823529411765" blue="0.0784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.9607843137254902" green="0.9607843137254902" blue="0.9686274509803922" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>
 </document>

@@ -45,7 +45,7 @@ final class PlaceRowCell: UITableViewCell {
         tipLabel.textColor = .textSecondary
         tipLabel.numberOfLines = 2
         photoButton.backgroundColor = .chip
-        photoButton.layer.cornerRadius = 16
+        photoButton.layer.cornerRadius = 20
         photoButton.clipsToBounds = true
         photoButton.contentHorizontalAlignment = .fill
         photoButton.contentVerticalAlignment = .fill

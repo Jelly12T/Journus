@@ -32,6 +32,7 @@ final class PhotoDetailViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        addAmbientView().configure(with: viewModel.cover)
         setUpViews()
         bindViewModel()
     }
@@ -123,7 +124,7 @@ final class PhotoDetailViewController: UIViewController {
     }
 
     private func pill(_ title: String, symbol: String, isActive: Bool) -> UIButton.Configuration {
-        var configuration = UIButton.Configuration.capsule(title: title, background: .white, foreground: .ink)
+        var configuration = UIButton.Configuration.capsule(title: title, foreground: .ink).onGlass(.floating)
         configuration.image = UIImage(systemName: symbol)?
             .withTintColor(isActive ? .brand : .ink, renderingMode: .alwaysOriginal)
         configuration.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 20)

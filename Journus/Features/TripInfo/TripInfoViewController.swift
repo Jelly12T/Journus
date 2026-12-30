@@ -44,12 +44,19 @@ final class TripInfoViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        addAmbientView().configure(with: viewModel.cover)
         setUpTexts()
         setUpControls()
         viewModel.$trip
             .compactMap { $0 }
             .sink { [weak self] in self?.show($0) }
             .store(in: &cancellables)
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        // iOS 26 bỏ qua màu núm đặt trước khi màn hiện
+        [shareSwitch, viewLinkSwitch].forEach(updateThumb)
     }
 
     // MARK: - Actions
@@ -70,10 +77,12 @@ final class TripInfoViewController: UIViewController {
     }
 
     @IBAction private func shareSwitchChanged() {
+        updateThumb(of: shareSwitch)
         viewModel.setSharesPhotos(shareSwitch.isOn)
     }
 
     @IBAction private func viewLinkSwitchChanged() {
+        updateThumb(of: viewLinkSwitch)
         viewModel.setViewLink(viewLinkSwitch.isOn)
     }
 
@@ -106,15 +115,9 @@ final class TripInfoViewController: UIViewController {
         backButton.configuration = .circle(symbol: "chevron.left")
         backButton.accessibilityLabel = "Quay lại"
         inviteButton.configuration = .capsule(title: "Mời thêm bạn", symbol: "plus")
-        viewLinkButton.configuration = .capsule(
-            title: "Gửi link xem",
-            font: AppFont.semibold(16),
-            background: .background,
-            foreground: .ink,
-            symbol: "link"
-        )
+        viewLinkButton.configuration = .softCapsule(title: "Gửi link xem", font: AppFont.semibold(16), symbol: "link")
         for card in [infoCardView, membersCardView, switchesCardView] {
-            card?.layer.cornerRadius = 28
+            card?.applyCardStyle(cornerRadius: 34)
             card?.clipsToBounds = true
         }
         shareSwitch.onTintColor = .ink
@@ -123,6 +126,11 @@ final class TripInfoViewController: UIViewController {
         viewLinkSwitch.accessibilityLabel = viewLinkTitleLabel.text
         dateControl.isAccessibilityElement = true
         scrollView.keyboardDismissMode = .onDrag
+    }
+
+    // Công tắc bật có nền sáng nên núm phải tối
+    private func updateThumb(of control: UISwitch) {
+        control.thumbTintColor = control.isOn ? .onInk : .ink
     }
 
     // MARK: - Content
@@ -149,6 +157,7 @@ final class TripInfoViewController: UIViewController {
         viewLinkView.isHidden = !isOwner
         viewLinkSwitch.setOn(trip.isViewLinkOn, animated: false)
         viewLinkButtonView.isHidden = !isOwner || !trip.isViewLinkOn
+        [shareSwitch, viewLinkSwitch].forEach(updateThumb)
         exitButton.configuration = .text(viewModel.exitTitle(for: trip), foreground: .danger)
     }
 }

@@ -6,7 +6,7 @@ extension UIButton.Configuration {
         title: String,
         font: UIFont = AppFont.semibold(17),
         background: UIColor = .ink,
-        foreground: UIColor = .white,
+        foreground: UIColor = .onInk,
         symbol: String? = nil
     ) -> UIButton.Configuration {
         var configuration = UIButton.Configuration.filled()
@@ -21,9 +21,25 @@ extension UIButton.Configuration {
         return configuration
     }
 
-    static func text(_ title: String, foreground: UIColor = .ink) -> UIButton.Configuration {
+    // Nút phụ, nền trắng mờ
+    static func softCapsule(
+        title: String,
+        font: UIFont = AppFont.semibold(17),
+        symbol: String? = nil
+    ) -> UIButton.Configuration {
+        var configuration = capsule(title: title, font: font, background: .soft, foreground: .ink, symbol: symbol)
+        configuration.background.strokeColor = .cardLine
+        configuration.background.strokeWidth = 1
+        return configuration
+    }
+
+    static func text(
+        _ title: String,
+        font: UIFont = AppFont.semibold(17),
+        foreground: UIColor = .ink
+    ) -> UIButton.Configuration {
         var configuration = UIButton.Configuration.plain()
-        configuration.attributedTitle = AttributedString(title, attributes: AttributeContainer([.font: AppFont.semibold(17)]))
+        configuration.attributedTitle = AttributedString(title, attributes: AttributeContainer([.font: font]))
         configuration.baseForegroundColor = foreground
         return configuration
     }
@@ -41,6 +57,39 @@ extension UIButton.Configuration {
         configuration.contentInsets = .zero
         configuration.image = UIImage(systemName: symbol)
         configuration.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(pointSize: pointSize, weight: .semibold)
+        return configuration
+    }
+}
+
+// MARK: - Glass
+
+extension UIButton.Configuration {
+
+    enum GlassStyle {
+        // Nằm trên ảnh
+        case onPhoto
+        // Nổi trên nền app
+        case floating
+        // Nằm trên nền ảnh làm mờ
+        case light
+
+        var fill: UIColor {
+            switch self {
+            case .onPhoto: .glass
+            case .floating: .glassFloat
+            case .light: .glassLight
+            }
+        }
+
+        var line: UIColor { self == .onPhoto ? .glassLine : .glassFloatLine }
+    }
+
+    func onGlass(_ style: GlassStyle) -> UIButton.Configuration {
+        var configuration = self
+        configuration.baseBackgroundColor = style.fill
+        configuration.background.visualEffect = UIBlurEffect(style: .systemUltraThinMaterialDark)
+        configuration.background.strokeColor = style.line
+        configuration.background.strokeWidth = 1
         return configuration
     }
 }

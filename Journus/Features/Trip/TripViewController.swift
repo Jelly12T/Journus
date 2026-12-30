@@ -12,6 +12,7 @@ final class TripViewController: UIViewController {
     @IBOutlet private weak var addButton: UIButton!
 
     private let viewModel: TripViewModel
+    private lazy var ambientView = addAmbientView()
     private let tabs: [TripViewModel.Tab: UIViewController]
     private var cancellables = Set<AnyCancellable>()
 
@@ -33,6 +34,11 @@ final class TripViewController: UIViewController {
         setUpViews()
         setUpTabs()
         bindViewModel()
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        ambientView.configure(with: viewModel.cover)
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -66,10 +72,7 @@ final class TripViewController: UIViewController {
         backButton.accessibilityLabel = "Về các chuyến"
         infoButton.configuration = .circle(symbol: "ellipsis")
         infoButton.accessibilityLabel = "Thông tin chuyến"
-        addButton.layer.shadowColor = UIColor.ink.cgColor
-        addButton.layer.shadowOpacity = 0.1
-        addButton.layer.shadowOffset = CGSize(width: 0, height: 4)
-        addButton.layer.shadowRadius = 7
+        tabStackView.applyCardStyle(cornerRadius: 22)
     }
 
     private func setUpTabs() {
@@ -84,19 +87,22 @@ final class TripViewController: UIViewController {
     private func show(_ tab: TripViewModel.Tab, hasPlaces: Bool) {
         for (button, item) in zip(tabStackView.arrangedSubviews, TripViewModel.Tab.allCases) {
             guard let button = button as? UIButton else { continue }
-            var configuration = UIButton.Configuration.text(item.title, foreground: item == tab ? .ink : .textSecondary)
-            configuration.attributedTitle?.font = AppFont.bold(19)
-            configuration.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8)
+            var configuration = UIButton.Configuration.text(item.title, font: AppFont.semibold(16), foreground: item == tab ? .ink : .textMuted)
+            configuration.contentInsets = .zero
+            configuration.cornerStyle = .capsule
+            configuration.background.backgroundColor = item == tab ? .white.withAlphaComponent(0.17) : .clear
             button.configuration = configuration
             button.isSelected = item == tab
         }
-        addButton.configuration = .capsule(
+        var add = UIButton.Configuration.capsule(
             title: tab.addTitle,
             font: AppFont.semibold(15),
-            background: .white,
             foreground: .ink,
             symbol: tab.addSymbol
-        )
+        ).onGlass(.floating)
+        add.imagePadding = 6
+        add.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 13, bottom: 0, trailing: 16)
+        addButton.configuration = add
         addButton.isHidden = tab == .plan && !hasPlaces
         embed(tabs[tab])
     }

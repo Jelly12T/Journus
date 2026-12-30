@@ -21,7 +21,7 @@ final class WidgetPreviewView: ScaledCanvasView {
 
     private func setUpPhone() {
         let phone = UIView(frame: CGRect(x: 0, y: 0, width: 300, height: 350))
-        phone.backgroundColor = .ink
+        phone.backgroundColor = .chip
         phone.layer.cornerRadius = 52
         phone.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
         canvas.addSubview(phone)
@@ -37,7 +37,7 @@ final class WidgetPreviewView: ScaledCanvasView {
         screen.addSubview(wallpaper)
 
         let island = UIView(frame: CGRect(x: 103, y: 12, width: 80, height: 23))
-        island.backgroundColor = .ink
+        island.backgroundColor = .background
         island.layer.cornerRadius = 11.5
         screen.addSubview(island)
     }
@@ -60,7 +60,7 @@ final class WidgetPreviewView: ScaledCanvasView {
         widget.addSubview(shade)
 
         let avatar = AvatarView(frame: CGRect(x: 12, y: 12, width: 24, height: 24))
-        avatar.configure(initial: "H")
+        avatar.configure(initial: "H", isHighlighted: true)
         avatar.backgroundColor = .white
         widget.addSubview(avatar)
 
@@ -81,7 +81,7 @@ final class WidgetPreviewView: ScaledCanvasView {
             withConfiguration: UIImage.SymbolConfiguration(pointSize: 18, weight: .semibold)
         )
         camera.contentMode = .center
-        camera.tintColor = .ink
+        camera.tintColor = .onInk
         camera.backgroundColor = .brand
         camera.layer.cornerRadius = 23.5
         widget.addSubview(camera)

@@ -55,12 +55,12 @@ final class PhotoCommentsViewController: UIViewController {
         tableView.keyboardDismissMode = .interactive
 
         commentField.font = AppFont.regular(17)
-        commentField.backgroundColor = .background
+        commentField.backgroundColor = .card
         commentField.layer.cornerRadius = 26
         commentField.setPadding(20)
         commentField.accessibilityLabel = "Viết bình luận"
         commentField.delegate = self
-        sendButton.configuration = .circle(symbol: "arrow.up", background: .ink, foreground: .white)
+        sendButton.configuration = .circle(symbol: "arrow.up", background: .ink, foreground: .onInk)
         sendButton.accessibilityLabel = "Gửi bình luận"
     }
 

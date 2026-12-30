@@ -37,6 +37,7 @@ final class CameraViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        addAmbientView().configure(with: viewModel.cover)
         setUpViews()
         bindViewModel()
     }
@@ -88,25 +89,23 @@ final class CameraViewController: UIViewController {
     // MARK: - Setup
 
     private func setUpViews() {
-        frameView.layer.cornerRadius = 36
+        frameView.layer.cornerRadius = 44
         frameView.clipsToBounds = true
         previewView.attach(viewModel.camera.session)
         accessLabel.font = AppFont.regular(16)
         noticeLabel.font = AppFont.semibold(15)
         hintLabel.font = AppFont.regular(15)
 
-        let shade = UIColor.ink.withAlphaComponent(0.72)
-        closeButton.configuration = .circle(symbol: "xmark", background: shade, foreground: .white)
+        closeButton.configuration = .circle(symbol: "xmark", foreground: .white).onGlass(.onPhoto)
         closeButton.accessibilityLabel = "Thoát máy ảnh"
-        flashButton.configuration = .circle(symbol: "bolt", background: shade, foreground: .white)
-        let glass = UIColor.white.withAlphaComponent(0.14)
-        flipButton.configuration = .circle(symbol: "arrow.triangle.2.circlepath", background: glass, foreground: .white)
+        flashButton.configuration = .circle(symbol: "bolt", foreground: .white).onGlass(.onPhoto)
+        flipButton.configuration = .circle(symbol: "arrow.triangle.2.circlepath", background: .soft, foreground: .white)
         flipButton.accessibilityLabel = "Đổi camera trước, sau"
-        libraryButton.configuration = .circle(symbol: "photo", background: glass, foreground: .white)
+        libraryButton.configuration = .circle(symbol: "photo", background: .soft, foreground: .white)
         libraryButton.configuration?.cornerStyle = .fixed
-        libraryButton.configuration?.background.cornerRadius = 16
+        libraryButton.configuration?.background.cornerRadius = 18
         libraryButton.accessibilityLabel = "Lấy ảnh có sẵn trong máy"
-        settingsButton.configuration = .capsule(title: "Mở Cài đặt", background: .white, foreground: .ink)
+        settingsButton.configuration = .capsule(title: "Mở Cài đặt", background: .white)
 
         shutterButton.accessibilityLabel = "Chụp, giữ để quay video"
         let hold = UILongPressGestureRecognizer(target: self, action: #selector(shutterHeld))
@@ -144,11 +143,10 @@ final class CameraViewController: UIViewController {
         for button in [closeButton, flashButton, flipButton, libraryButton] {
             button?.isHidden = isRecording
         }
-        let shade = UIColor.ink.withAlphaComponent(0.72)
         if let recordingStart {
             let seconds = max(0, Int(Date().timeIntervalSince(recordingStart)))
             let time = String(format: "%d:%02d", seconds / 60, seconds % 60)
-            var configuration = UIButton.Configuration.capsule(title: time, font: AppFont.mono(20), background: shade)
+            var configuration = UIButton.Configuration.capsule(title: time, font: AppFont.mono(20), foreground: .white).onGlass(.onPhoto)
             configuration.image = UIImage(systemName: "circle.fill")?.withTintColor(.brand, renderingMode: .alwaysOriginal)
             configuration.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(pointSize: 10)
             placeButton.configuration = configuration
@@ -156,9 +154,9 @@ final class CameraViewController: UIViewController {
             placeButton.configuration = .capsule(
                 title: placeTitle,
                 font: AppFont.semibold(16),
-                background: shade,
+                foreground: .white,
                 symbol: "mappin.and.ellipse"
-            )
+            ).onGlass(.onPhoto)
         }
     }
 
@@ -166,7 +164,7 @@ final class CameraViewController: UIViewController {
         libraryButton.configuration?.image = nil
         libraryButton.configuration?.background.image = image
         libraryButton.configuration?.background.imageContentMode = .scaleAspectFill
-        libraryButton.configuration?.background.strokeColor = .white
+        libraryButton.configuration?.background.strokeColor = .white.withAlphaComponent(0.85)
         libraryButton.configuration?.background.strokeWidth = 2
     }
 

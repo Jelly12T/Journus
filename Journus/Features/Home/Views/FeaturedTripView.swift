@@ -24,9 +24,8 @@ final class FeaturedTripView: UIControl {
     // MARK: - Setup
 
     private func setUp() {
-        layer.cornerRadius = 32
+        applyCardStyle(cornerRadius: 40)
         clipsToBounds = true
-        backgroundColor = .white
         imageView.contentMode = .scaleAspectFill
         imageView.clipsToBounds = true
         gradientView.configure(from: .black.withAlphaComponent(0), to: .black.withAlphaComponent(0.6))
@@ -71,6 +70,7 @@ final class FeaturedTripView: UIControl {
         let hasCover = item.cover != nil
         imageView.image = item.cover
         gradientView.isHidden = !hasCover
+        layer.borderWidth = hasCover ? 0 : 1
         nameLabel.textColor = hasCover ? .white : .ink
         subtitleLabel.textColor = hasCover ? .white : .textSecondary
         nameLabel.setTitle(item.trip.name, size: 38)
@@ -79,9 +79,9 @@ final class FeaturedTripView: UIControl {
         var badge = UIButton.Configuration.capsule(
             title: item.phase.title,
             font: AppFont.semibold(14),
-            background: .ink.withAlphaComponent(0.72)
-        )
-        badge.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 13)
+            foreground: .white
+        ).onGlass(.onPhoto)
+        badge.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 11, bottom: 0, trailing: 13)
         if item.phase.isOngoing {
             badge.image = UIImage(systemName: "circle.fill")?.withTintColor(.brand, renderingMode: .alwaysOriginal)
             badge.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(pointSize: 8)

@@ -1,5 +1,5 @@
 import Combine
-import Foundation
+import UIKit
 
 final class TripViewModel {
 
@@ -30,6 +30,8 @@ final class TripViewModel {
     @Published private(set) var name = ""
     @Published private(set) var tab: Tab
     @Published private(set) var hasPlaces = false
+
+    var cover: UIImage? { services.cover(ofTrip: tripID) }
 
     let focusPhoto: CurrentValueSubject<UUID?, Never>
     var selectedDay: CalendarDay?

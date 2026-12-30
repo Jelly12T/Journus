@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
@@ -66,7 +66,7 @@
                                     <nil key="highlightedColor"/>
                                 </label>
                             </subviews>
-                            <color key="backgroundColor" name="Ink"/>
+                            <color key="backgroundColor" name="Background"/>
                             <constraints>
                                 <constraint firstItem="Hom-Id-015" firstAttribute="top" secondItem="Hom-Id-004" secondAttribute="top" id="Hom-Id-017"/>
                                 <constraint firstItem="Hom-Id-015" firstAttribute="leading" secondItem="Hom-Id-004" secondAttribute="leading" id="Hom-Id-018"/>
@@ -75,7 +75,7 @@
                                 <constraint firstItem="Hom-Id-005" firstAttribute="top" secondItem="Hom-Id-004" secondAttribute="top" id="Hom-Id-021"/>
                                 <constraint firstItem="Hom-Id-005" firstAttribute="leading" secondItem="Hom-Id-004" secondAttribute="leading" id="Hom-Id-022"/>
                                 <constraint firstItem="Hom-Id-004" firstAttribute="trailing" secondItem="Hom-Id-005" secondAttribute="trailing" id="Hom-Id-023"/>
-                                <constraint firstItem="Hom-Id-005" firstAttribute="bottom" secondItem="Hom-Id-007" secondAttribute="bottom" constant="80" id="Hom-Id-024"/>
+                                <constraint firstItem="Hom-Id-005" firstAttribute="bottom" secondItem="Hom-Id-007" secondAttribute="bottom" constant="110" id="Hom-Id-024"/>
                                 <constraint firstItem="Hom-Id-006" firstAttribute="top" secondItem="Hom-Id-004" secondAttribute="top" constant="26" id="Hom-Id-025"/>
                                 <constraint firstItem="Hom-Id-006" firstAttribute="leading" secondItem="Hom-Id-004" secondAttribute="leading" constant="24" id="Hom-Id-026"/>
                                 <constraint firstItem="Hom-Id-004" firstAttribute="trailing" secondItem="Hom-Id-006" secondAttribute="trailing" constant="24" id="Hom-Id-027"/>
@@ -89,7 +89,6 @@
                             <constraints>
                                 <constraint firstAttribute="height" constant="60" id="Hom-Id-032"/>
                             </constraints>
-                            <state key="normal" title="Tạo chuyến"/>
                             <connections>
                                 <action selector="createButtonTapped" destination="-1" eventType="touchUpInside" id="Hom-Id-031"/>
                             </connections>
@@ -99,7 +98,6 @@
                             <constraints>
                                 <constraint firstAttribute="height" constant="56" id="Hom-Id-034"/>
                             </constraints>
-                            <state key="normal" title="Dán link mời"/>
                             <connections>
                                 <action selector="pasteButtonTapped" destination="-1" eventType="touchUpInside" id="Hom-Id-033"/>
                             </connections>
@@ -135,7 +133,7 @@
                     <subviews>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Hom-Id-012" customClass="FeaturedTripView" customModule="Journus" customModuleProvider="target">
                             <rect key="frame" x="12" y="0" width="369" height="404"/>
-                            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <color key="backgroundColor" name="Card"/>
                         </view>
                         <scrollView clipsSubviews="NO" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceHorizontal="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Hom-Id-016">
                             <rect key="frame" x="0" y="420" width="393" height="184"/>
@@ -211,13 +209,16 @@
     </objects>
     <resources>
         <namedColor name="Background">
-            <color red="0.9568627450980393" green="0.9568627450980393" blue="0.9607843137254902" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.043137254901960784" green="0.043137254901960784" blue="0.054901960784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Card">
+            <color red="1.0" green="1.0" blue="1.0" alpha="0.09" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="Ink">
-            <color red="0.07058823529411765" green="0.07058823529411765" blue="0.0784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.9607843137254902" green="0.9607843137254902" blue="0.9686274509803922" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="TextSecondary">
-            <color red="0.3607843137254902" green="0.3607843137254902" blue="0.38823529411764707" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.6509803921568628" green="0.6509803921568628" blue="0.6862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>
 </document>

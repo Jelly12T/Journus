@@ -22,6 +22,7 @@ final class WidgetHintViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        _ = addAmbientView()
         titleLabel.setTitle("Đưa ảnh của nhóm ra màn hình chính", size: 30)
         openTripButton.configuration = .capsule(title: viewModel.buttonTitle)
         setUpSteps()

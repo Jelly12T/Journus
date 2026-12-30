@@ -45,9 +45,9 @@ final class PhotoCell: UICollectionViewCell {
         var waiting = UIButton.Configuration.capsule(
             title: "Chờ gửi",
             font: AppFont.semibold(14),
-            background: .ink.withAlphaComponent(0.72),
+            foreground: .white,
             symbol: "clock"
-        )
+        ).onGlass(.onPhoto)
         waiting.imagePadding = 5
         waiting.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 11)
         waitingButton.configuration = waiting
@@ -91,6 +91,7 @@ final class PhotoCell: UICollectionViewCell {
         time: String,
         loadImage: @escaping () async -> UIImage?
     ) {
+        contentView.layer.cornerRadius = title == nil ? 22 : 34
         titleLabel.setTitle(title ?? "", size: 22, tracking: -0.02)
         timeLabel.text = time
         for view in [gradientView, titleLabel, timeLabel] {

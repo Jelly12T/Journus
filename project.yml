@@ -31,7 +31,7 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: Config/Info.plist
         CODE_SIGN_ENTITLEMENTS: Config/Journus.entitlements
-        INFOPLIST_KEY_UIUserInterfaceStyle: Light
+        INFOPLIST_KEY_UIUserInterfaceStyle: Dark
         INFOPLIST_KEY_CFBundleDisplayName: Journus
         INFOPLIST_KEY_NSCameraUsageDescription: "Để chụp ảnh cho chuyến đi của bạn."
         INFOPLIST_KEY_NSMicrophoneUsageDescription: "Để video bạn quay có tiếng."

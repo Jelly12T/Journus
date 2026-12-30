@@ -22,6 +22,7 @@ final class LegalViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        _ = addAmbientView()
         backButton.configuration = .circle(symbol: "chevron.left")
         backButton.accessibilityLabel = "Quay lại"
         titleLabel.font = AppFont.semibold(17)

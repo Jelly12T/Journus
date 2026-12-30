@@ -73,12 +73,12 @@ final class PlaceEditViewController: UIViewController {
         nameField.delegate = self
         tipField.font = AppFont.regular(17)
         tipField.text = viewModel.tip
-        tipField.backgroundColor = .background
-        tipField.layer.cornerRadius = 20
+        tipField.backgroundColor = .card
+        tipField.layer.cornerRadius = 24
         tipField.setPadding(18)
         tipField.accessibilityLabel = "Lời dặn cho cả nhóm"
         tipField.delegate = self
-        timeView.layer.cornerRadius = 20
+        timeView.layer.cornerRadius = 24
         timeTitleLabel.font = AppFont.regular(17)
         timeLabel.font = AppFont.mono(19)
     }
@@ -90,7 +90,10 @@ final class PlaceEditViewController: UIViewController {
         earlierButton.accessibilityLabel = "Sớm hơn 15 phút"
         laterButton.configuration = .circle(symbol: "plus")
         laterButton.accessibilityLabel = "Trễ hơn 15 phút"
-        removeButton.configuration = .capsule(title: "Bỏ nơi này", background: .background, foreground: .danger)
+        removeButton.configuration = .capsule(title: "Bỏ nơi này", background: .card, foreground: .danger)
+        removeButton.configuration?.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 18, bottom: 0, trailing: 18)
+        removeButton.setContentHuggingPriority(.required, for: .horizontal)
+        removeButton.setContentCompressionResistancePriority(.required, for: .horizontal)
         doneButton.configuration = .capsule(title: "Xong")
     }
 
@@ -100,7 +103,7 @@ final class PlaceEditViewController: UIViewController {
         viewModel.$day
             .sink { [weak self] day in
                 guard let self else { return }
-                dayStripView.configure(days: viewModel.days, selected: day, background: .background)
+                dayStripView.configure(days: viewModel.days, selected: day, background: .card)
             }
             .store(in: &cancellables)
 

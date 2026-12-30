@@ -66,13 +66,12 @@ final class PlacePinViewController: UIViewController {
     }
 
     private func setUpViews() {
-        closeButton.configuration = .circle(symbol: "xmark", background: .white)
+        closeButton.configuration = .circle(symbol: "xmark", foreground: .white).onGlass(.onPhoto)
         closeButton.accessibilityLabel = "Đóng"
-        cardView.layer.cornerRadius = 32
+        cardView.layer.cornerRadius = 40
         cardView.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
         nameField.font = AppFont.semibold(19)
-        nameField.backgroundColor = .background
-        nameField.layer.cornerRadius = 20
+        nameField.applyCardStyle(cornerRadius: 24)
         nameField.setPadding(18)
         nameField.delegate = self
         nameField.accessibilityLabel = "Tên nơi"

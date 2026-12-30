@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
@@ -64,7 +64,6 @@
                             <constraints>
                                 <constraint firstAttribute="height" constant="60" id="Log-Id-015"/>
                             </constraints>
-                            <state key="normal" title="Tiếp tục với Apple"/>
                             <connections>
                                 <action selector="appleButtonTapped" destination="-1" eventType="touchUpInside" id="Log-Id-014"/>
                             </connections>
@@ -74,7 +73,6 @@
                             <constraints>
                                 <constraint firstAttribute="height" constant="60" id="Log-Id-017"/>
                             </constraints>
-                            <state key="normal" title="Tiếp tục với Google"/>
                             <connections>
                                 <action selector="googleButtonTapped" destination="-1" eventType="touchUpInside" id="Log-Id-016"/>
                             </connections>
@@ -95,7 +93,6 @@
                             <constraints>
                                 <constraint firstAttribute="height" constant="44" id="Log-Id-021"/>
                             </constraints>
-                            <state key="normal" title="Điều khoản"/>
                             <connections>
                                 <action selector="termsButtonTapped" destination="-1" eventType="touchUpInside" id="Log-Id-020"/>
                             </connections>
@@ -111,7 +108,6 @@
                             <constraints>
                                 <constraint firstAttribute="height" constant="44" id="Log-Id-023"/>
                             </constraints>
-                            <state key="normal" title="Quyền riêng tư"/>
                             <connections>
                                 <action selector="privacyButtonTapped" destination="-1" eventType="touchUpInside" id="Log-Id-022"/>
                             </connections>
@@ -120,7 +116,7 @@
                 </stackView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
-            <color key="backgroundColor" name="Ink"/>
+            <color key="backgroundColor" name="Background"/>
             <constraints>
                 <constraint firstItem="Log-Id-012" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="Log-Id-024"/>
                 <constraint firstItem="Log-Id-012" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="Log-Id-025"/>
@@ -129,7 +125,7 @@
                 <constraint firstItem="Log-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="Log-Id-028"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Log-Id-001" secondAttribute="trailing" id="Log-Id-029"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="Log-Id-001" secondAttribute="bottom" id="Log-Id-030"/>
-                <constraint firstItem="Log-Id-001" firstAttribute="height" constant="470" id="Log-Id-031"/>
+                <constraint firstItem="Log-Id-001" firstAttribute="height" constant="600" id="Log-Id-031"/>
                 <constraint firstItem="Log-Id-002" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="24" id="Log-Id-032"/>
                 <constraint firstItem="Log-Id-003" firstAttribute="top" secondItem="Log-Id-002" secondAttribute="bottom" constant="14" id="Log-Id-033"/>
                 <constraint firstItem="Log-Id-003" firstAttribute="leading" secondItem="Log-Id-002" secondAttribute="leading" id="Log-Id-034"/>
@@ -149,8 +145,8 @@
         </view>
     </objects>
     <resources>
-        <namedColor name="Ink">
-            <color red="0.07058823529411765" green="0.07058823529411765" blue="0.0784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        <namedColor name="Background">
+            <color red="0.043137254901960784" green="0.043137254901960784" blue="0.054901960784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
     </resources>
 </document>

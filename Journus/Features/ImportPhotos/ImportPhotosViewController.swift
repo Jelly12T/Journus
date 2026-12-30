@@ -20,6 +20,7 @@ final class ImportPhotosViewController: UIViewController {
     @IBOutlet private weak var addButton: UIButton!
 
     private let viewModel: ImportPhotosViewModel
+    private lazy var ambientView = addAmbientView()
     private var hasStarted = false
     private var cancellables = Set<AnyCancellable>()
 
@@ -72,11 +73,11 @@ final class ImportPhotosViewController: UIViewController {
         closeButton.configuration = .circle(symbol: "xmark")
         closeButton.accessibilityLabel = "Đóng"
         headerLabel.font = AppFont.semibold(17)
-        missingCardView.layer.cornerRadius = 24
+        missingCardView.applyCardStyle(cornerRadius: 28)
         missingTitleLabel.font = AppFont.semibold(17)
         missingHintLabel.font = AppFont.regular(15)
         emptyLabel.font = AppFont.regular(17)
-        pickButton.configuration = .capsule(title: "Tự chọn ảnh", background: .white, foreground: .ink)
+        pickButton.configuration = .softCapsule(title: "Tự chọn ảnh")
         // Chừa chỗ cho nút Thêm
         scrollView.contentInset.bottom = 90
     }
@@ -101,12 +102,7 @@ final class ImportPhotosViewController: UIViewController {
         missingTitleLabel.text = missing.title
         missingHintLabel.text = missing.hint
         missingButton.isHidden = missing.buttonTitle == nil
-        missingButton.configuration = .capsule(
-            title: missing.buttonTitle ?? "",
-            font: AppFont.semibold(16),
-            background: .background,
-            foreground: .ink
-        )
+        missingButton.configuration = .softCapsule(title: missing.buttonTitle ?? "", font: AppFont.semibold(16))
     }
 
     private func show(_ state: ImportPhotosViewModel.State, count: Int) {
@@ -139,6 +135,7 @@ final class ImportPhotosViewController: UIViewController {
         viewModel.$title
             .sink { [weak self] in self?.titleLabel.setTitle($0, size: 30, tracking: -0.035) }
             .store(in: &cancellables)
+        viewModel.$ambientImage.sink { [weak self] in self?.ambientView.configure(with: $0) }.store(in: &cancellables)
         viewModel.$groups.sink { [weak self] in self?.show($0) }.store(in: &cancellables)
         viewModel.$missing.sink { [weak self] in self?.show($0) }.store(in: &cancellables)
         viewModel.$state.combineLatest(viewModel.$selectedCount)

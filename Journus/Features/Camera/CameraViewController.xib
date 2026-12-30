@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
@@ -37,7 +37,7 @@
                     <subviews>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cam-Id-002" customClass="CameraPreviewView" customModule="Journus" customModuleProvider="target">
                             <rect key="frame" x="0" y="0" width="369" height="560"/>
-                            <color key="backgroundColor" name="Ink"/>
+                            <color key="backgroundColor" name="Background"/>
                         </view>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cam-Id-003">
                             <rect key="frame" x="0" y="0" width="369" height="560"/>
@@ -53,13 +53,12 @@
                                     <constraints>
                                         <constraint firstAttribute="height" constant="50" id="Cam-Id-015"/>
                                     </constraints>
-                                    <state key="normal" title="Mở Cài đặt"/>
                                     <connections>
                                         <action selector="settingsButtonTapped" destination="-1" eventType="touchUpInside" id="Cam-Id-014"/>
                                     </connections>
                                 </button>
                             </subviews>
-                            <color key="backgroundColor" name="Ink"/>
+                            <color key="backgroundColor" name="Background"/>
                             <constraints>
                                 <constraint firstItem="Cam-Id-004" firstAttribute="centerY" secondItem="Cam-Id-003" secondAttribute="centerY" constant="-30" id="Cam-Id-016"/>
                                 <constraint firstItem="Cam-Id-004" firstAttribute="leading" secondItem="Cam-Id-003" secondAttribute="leading" constant="24" id="Cam-Id-017"/>
@@ -69,7 +68,7 @@
                             </constraints>
                         </view>
                     </subviews>
-                    <color key="backgroundColor" name="Ink"/>
+                    <color key="backgroundColor" name="Background"/>
                     <constraints>
                         <constraint firstItem="Cam-Id-002" firstAttribute="top" secondItem="Cam-Id-001" secondAttribute="top" id="Cam-Id-022"/>
                         <constraint firstItem="Cam-Id-002" firstAttribute="leading" secondItem="Cam-Id-001" secondAttribute="leading" id="Cam-Id-023"/>
@@ -97,7 +96,6 @@
                     <constraints>
                         <constraint firstAttribute="height" constant="46" id="Cam-Id-021"/>
                     </constraints>
-                    <state key="normal" title="Ga Đà Lạt"/>
                 </button>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Cam-Id-008">
                     <rect key="frame" x="321" y="82" width="46" height="46"/>
@@ -157,7 +155,7 @@
                 </label>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
-            <color key="backgroundColor" name="Ink"/>
+            <color key="backgroundColor" name="Background"/>
             <constraints>
                 <constraint firstItem="Cam-Id-001" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="9" id="Cam-Id-045"/>
                 <constraint firstItem="Cam-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="12" id="Cam-Id-046"/>
@@ -189,8 +187,8 @@
         </view>
     </objects>
     <resources>
-        <namedColor name="Ink">
-            <color red="0.07058823529411765" green="0.07058823529411765" blue="0.0784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        <namedColor name="Background">
+            <color red="0.043137254901960784" green="0.043137254901960784" blue="0.054901960784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="NightText">
             <color red="0.788235294117647" green="0.788235294117647" blue="0.807843137254902" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

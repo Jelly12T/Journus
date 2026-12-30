@@ -12,7 +12,7 @@ final class WidgetStepView: UIStackView {
         numberLabel.font = AppFont.mono(16)
         numberLabel.textColor = .ink
         numberLabel.textAlignment = .center
-        numberLabel.backgroundColor = .white
+        numberLabel.backgroundColor = .soft
         numberLabel.layer.cornerRadius = 16
         numberLabel.clipsToBounds = true
 

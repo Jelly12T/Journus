@@ -60,8 +60,14 @@ final class LoginViewController: UIViewController {
     // MARK: - Setup
 
     private func setUpTexts() {
-        gradientView.configure(from: .ink.withAlphaComponent(0), to: .ink.withAlphaComponent(0.78), end: 0.62)
+        gradientView.configure([
+            (.background.withAlphaComponent(0), 0),
+            (.background.withAlphaComponent(0.62), 0.38),
+            (.background.withAlphaComponent(0.92), 0.72)
+        ])
         logoImageView.layer.cornerRadius = 22
+        logoImageView.layer.borderWidth = 1
+        logoImageView.layer.borderColor = UIColor.glassFloatLine.cgColor
         titleLabel.setTitle("Journus", size: 60, tracking: -0.055)
         taglineLabel.font = AppFont.medium(20)
 
@@ -83,11 +89,9 @@ final class LoginViewController: UIViewController {
     }
 
     private func setUpButtons() {
-        appleButton.configuration = .capsule(title: "Tiếp tục với Apple", background: .white, foreground: .ink, symbol: "applelogo")
-        var google = UIButton.Configuration.capsule(
-            title: "Tiếp tục với Google",
-            background: .white.withAlphaComponent(0.2)
-        )
+        appleButton.configuration = .capsule(title: "Tiếp tục với Apple", background: .white, symbol: "applelogo")
+        var google = UIButton.Configuration.capsule(title: "Tiếp tục với Google", foreground: .white).onGlass(.light)
+        google.background.strokeWidth = 0
         google.image = .googleLogo
         googleButton.configuration = google
     }

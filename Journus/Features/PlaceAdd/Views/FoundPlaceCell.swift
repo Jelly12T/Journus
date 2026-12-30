@@ -57,8 +57,8 @@ final class FoundPlaceCell: UITableViewCell {
         detailLabel.text = item.detail
         detailLabel.isHidden = item.detail.isEmpty
         iconView.image = UIImage(systemName: item.isAdded ? "checkmark" : "plus")
-        iconView.backgroundColor = item.isAdded ? .ink : .white
-        iconView.tintColor = item.isAdded ? .white : .ink
+        iconView.backgroundColor = item.isAdded ? .ink : .soft
+        iconView.tintColor = item.isAdded ? .onInk : .ink
         accessibilityLabel = item.isLocked
             ? "\(item.name), đã có trong lịch trình"
             : "\(item.isAdded ? "Bỏ" : "Thêm") \(item.name)"

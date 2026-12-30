@@ -16,7 +16,7 @@ final class PhotoCommentsRouter: PhotoCommentsRouting {
         let viewController = PhotoCommentsViewController(viewModel: viewModel)
         router.viewController = viewController
         viewController.sheetPresentationController?.detents = [.medium(), .large()]
-        viewController.sheetPresentationController?.preferredCornerRadius = 32
+        viewController.applySheetStyle()
         return viewController
     }
 

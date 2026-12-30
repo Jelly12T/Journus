@@ -32,7 +32,7 @@ final class ImportGroupView: UIStackView {
         let checkView = UIImageView(image: group.isOn ? UIImage(systemName: "checkmark") : nil)
         checkView.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 14, weight: .bold)
         checkView.contentMode = .center
-        checkView.tintColor = .white
+        checkView.tintColor = .onInk
         checkView.backgroundColor = group.isOn ? .ink : .clear
         checkView.layer.cornerRadius = 16
         checkView.layer.borderWidth = 2
@@ -64,15 +64,18 @@ final class ImportGroupView: UIStackView {
 
     private func previews(of group: ImportPhotosViewModel.Group, loadImage: @escaping (String) async -> UIImage?) -> UIView {
         let row = UIStackView()
-        row.spacing = 3
+        row.spacing = 6
+        row.isLayoutMarginsRelativeArrangement = true
+        row.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12)
         row.distribution = .fillEqually
         row.alpha = group.isOn ? 1 : 0.35
-        row.heightAnchor.constraint(equalToConstant: 118).isActive = true
+        row.heightAnchor.constraint(equalToConstant: 116).isActive = true
         for id in group.previewIDs {
             let imageView = UIImageView()
             imageView.backgroundColor = .chip
             imageView.contentMode = .scaleAspectFill
             imageView.clipsToBounds = true
+            imageView.layer.cornerRadius = 22
             row.addArrangedSubview(imageView)
             Task { [weak imageView] in
                 let image = await loadImage(id)

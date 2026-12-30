@@ -3,6 +3,7 @@ import UIKit
 final class InviteFriendsViewController: UIViewController {
 
     @IBOutlet private weak var titleLabel: UILabel!
+    @IBOutlet private weak var codeBackgroundView: UIView!
     @IBOutlet private weak var codeImageView: UIImageView!
     @IBOutlet private weak var shareButton: UIButton!
     @IBOutlet private weak var closeButton: UIButton!
@@ -27,6 +28,7 @@ final class InviteFriendsViewController: UIViewController {
         shareButton.configuration = .capsule(title: "Gửi link mời", symbol: "link")
         closeButton.configuration = .text(viewModel.closeTitle)
         viewModel.renewInviteIfNeeded()
+        codeBackgroundView.layer.cornerRadius = 32
         codeImageView.layer.magnificationFilter = .nearest
         codeImageView.image = viewModel.inviteText.flatMap(QRCode.image)
         codeImageView.isAccessibilityElement = true

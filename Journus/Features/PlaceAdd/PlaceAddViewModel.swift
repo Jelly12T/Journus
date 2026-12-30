@@ -1,5 +1,5 @@
 import Combine
-import Foundation
+import UIKit
 
 final class PlaceAddViewModel {
 
@@ -15,6 +15,8 @@ final class PlaceAddViewModel {
     @Published private(set) var status = ""
     @Published private(set) var hasAdded = false
     @Published private(set) var day: CalendarDay?
+
+    var cover: UIImage? { services.cover(ofTrip: tripID) }
 
     let days: [CalendarDay]
 

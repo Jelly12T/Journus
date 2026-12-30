@@ -28,8 +28,7 @@ final class NextPlaceCell: UITableViewCell {
         backgroundColor = .clear
         selectionStyle = .none
         let card = UIView()
-        card.backgroundColor = .white
-        card.layer.cornerRadius = 28
+        card.applyCardStyle(cornerRadius: 34)
 
         let dot = UIView()
         dot.backgroundColor = .brand
@@ -65,7 +64,7 @@ final class NextPlaceCell: UITableViewCell {
             editControl.topAnchor.constraint(equalTo: card.topAnchor),
             editControl.leadingAnchor.constraint(equalTo: card.leadingAnchor),
             editControl.trailingAnchor.constraint(equalTo: card.trailingAnchor),
-            texts.topAnchor.constraint(equalTo: editControl.topAnchor, constant: 16),
+            texts.topAnchor.constraint(equalTo: editControl.topAnchor, constant: 18),
             texts.leadingAnchor.constraint(equalTo: editControl.leadingAnchor, constant: 18),
             texts.trailingAnchor.constraint(equalTo: editControl.trailingAnchor, constant: -18),
             texts.bottomAnchor.constraint(equalTo: editControl.bottomAnchor, constant: -12),

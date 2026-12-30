@@ -28,6 +28,7 @@ final class ImportPhotosViewModel {
     @Published private(set) var groups: [Group] = []
     @Published private(set) var missing: Missing?
     @Published private(set) var selectedCount = 0
+    @Published private(set) var ambientImage: UIImage?
 
     private let dependency: Dependency<ImportPhotosData>
     private let router: ImportPhotosRouting
@@ -82,6 +83,8 @@ final class ImportPhotosViewModel {
         title = isManual ? "\(items.count) ảnh bạn đã chọn" : "\(items.count) ảnh của chuyến này còn nằm trong máy"
         state = items.isEmpty ? .empty : .ready
         showGroups()
+        guard let firstID = groups.first?.previewIDs.first else { return }
+        Task { ambientImage = await thumbnail(of: firstID) }
     }
 
     private func isAdded(_ item: ImportItem) -> Bool {

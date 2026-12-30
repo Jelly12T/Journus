@@ -5,7 +5,7 @@ final class AvatarView: UILabel {
     func configure(initial: String, isHighlighted: Bool = false, borderColor: UIColor? = nil) {
         text = initial
         textAlignment = .center
-        textColor = isHighlighted ? .white : .ink
+        textColor = isHighlighted ? .onInk : .ink
         backgroundColor = isHighlighted ? .ink : .chip
         clipsToBounds = true
         layer.borderWidth = borderColor == nil ? 0 : 3

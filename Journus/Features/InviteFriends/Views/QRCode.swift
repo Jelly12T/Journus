@@ -9,7 +9,7 @@ enum QRCode {
 
         let tint = CIFilter.falseColor()
         tint.inputImage = generator.outputImage
-        tint.color0 = CIColor(color: .ink)
+        tint.color0 = CIColor(color: .onInk)
         tint.color1 = CIColor(color: .white)
 
         guard let output = tint.outputImage, let image = CIContext().createCGImage(output, from: output.extent) else { return nil }
