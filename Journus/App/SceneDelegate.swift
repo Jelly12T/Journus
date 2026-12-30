@@ -11,6 +11,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         places: services.places,
         photos: services.photos
     )
+    private lazy var uploader = MockPhotoUploader(photos: services.photos)
     private let navigationController = UINavigationController()
 
     func scene(
@@ -28,6 +29,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window.makeKeyAndVisible()
         self.window = window
         widget.start()
+        uploader.start()
         appLink(in: connectionOptions.urlContexts).map(open)
     }
 
