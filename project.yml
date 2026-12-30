@@ -49,6 +49,18 @@ targets:
           INFOPLIST_KEY_CFBundleDisplayName: Journus Dev
           CODE_SIGN_ENTITLEMENTS: ""
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG DEV
+  JournusTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: JournusTests
+        type: syncedFolder
+    dependencies:
+      - target: Journus
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.journus.app.tests
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   Journus Dev:
     build:
@@ -58,6 +70,8 @@ schemes:
       config: Dev
     test:
       config: Dev
+      targets:
+        - JournusTests
     profile:
       config: Dev
     analyze:

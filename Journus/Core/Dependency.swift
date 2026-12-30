@@ -18,6 +18,7 @@ struct AppServices {
     let places: PlaceStoring
     let photos: PhotoServicing
     let reactions: ReactionStoring
+    let expenses: ExpenseStoring
     let importer: PhotoImporting
     let placeSearch: PlaceSearching
     let location: LocationServicing
@@ -37,6 +38,7 @@ struct AppServices {
         case .delete:
             removePhotos { $0.tripID == trip.id }
             try? places.remove { $0.tripID == trip.id }
+            try? expenses.remove(ofTrip: trip.id)
         case .leave where removesMyPhotos:
             removePhotos { $0.tripID == trip.id && $0.authorID == userID }
         case .leave:

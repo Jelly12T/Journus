@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ExpenseEditViewController" customModule="Journus" customModuleProvider="target">
+            <connections>
+                <outlet property="closeButton" destination="Exp-Id-002" id="Exp-Id-071"/>
+                <outlet property="titleLabel" destination="Exp-Id-003" id="Exp-Id-072"/>
+                <outlet property="deleteButton" destination="Exp-Id-005" id="Exp-Id-073"/>
+                <outlet property="amountLabel" destination="Exp-Id-006" id="Exp-Id-074"/>
+                <outlet property="currencyLabel" destination="Exp-Id-007" id="Exp-Id-075"/>
+                <outlet property="titleField" destination="Exp-Id-010" id="Exp-Id-076"/>
+                <outlet property="summaryLabel" destination="Exp-Id-011" id="Exp-Id-077"/>
+                <outlet property="shareLabel" destination="Exp-Id-012" id="Exp-Id-078"/>
+                <outlet property="arrowView" destination="Exp-Id-014" id="Exp-Id-079"/>
+                <outlet property="splitControl" destination="Exp-Id-016" id="Exp-Id-080"/>
+                <outlet property="payerTitleLabel" destination="Exp-Id-017" id="Exp-Id-081"/>
+                <outlet property="payersView" destination="Exp-Id-018" id="Exp-Id-082"/>
+                <outlet property="sharerTitleLabel" destination="Exp-Id-019" id="Exp-Id-083"/>
+                <outlet property="sharersView" destination="Exp-Id-020" id="Exp-Id-084"/>
+                <outlet property="peopleStackView" destination="Exp-Id-021" id="Exp-Id-085"/>
+                <outlet property="scrollView" destination="Exp-Id-023" id="Exp-Id-086"/>
+                <outlet property="errorLabel" destination="Exp-Id-024" id="Exp-Id-087"/>
+                <outlet property="keypadView" destination="Exp-Id-025" id="Exp-Id-088"/>
+                <outlet property="saveButton" destination="Exp-Id-027" id="Exp-Id-089"/>
+                <outlet property="footerStackView" destination="Exp-Id-028" id="Exp-Id-090"/>
+                <outlet property="readOnlyLabel" destination="Exp-Id-029" id="Exp-Id-091"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="Exp-Id-092"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-002">
+                    <rect key="frame" x="14" y="66" width="44" height="44"/>
+                    <connections>
+                        <action selector="closeButtonTapped" destination="-1" eventType="touchUpInside" id="Exp-Id-001"/>
+                    </connections>
+                </button>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Thêm khoản chi" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-003">
+                    <rect key="frame" x="120" y="77" width="153" height="22"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <color key="textColor" name="Ink"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-005">
+                    <rect key="frame" x="335" y="66" width="44" height="44"/>
+                    <connections>
+                        <action selector="deleteButtonTapped" destination="-1" eventType="touchUpInside" id="Exp-Id-004"/>
+                    </connections>
+                </button>
+                <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-023">
+                    <rect key="frame" x="0" y="130" width="393" height="300"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-022">
+                            <rect key="frame" x="20" y="0" width="353" height="216"/>
+                            <subviews>
+                                <stackView opaque="NO" contentMode="scaleToFill" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-008">
+                                    <rect key="frame" x="0" y="0" width="353" height="84"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="0" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="YES" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-006">
+                                            <rect key="frame" x="0" y="0" width="320" height="84"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="58"/>
+                                            <color key="textColor" name="Ink"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" text="đ" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-007">
+                                            <rect key="frame" x="332" y="20" width="21" height="40"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="32"/>
+                                            <color key="textColor" name="TextSecondary"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                </stackView>
+                                <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" textAlignment="natural" minimumFontSize="17" placeholder="Tiền gì? Bỏ trống cũng được" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-010">
+                                    <rect key="frame" x="0" y="88" width="353" height="56"/>
+                                    <color key="textColor" name="Ink"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <textInputTraits key="textInputTraits" autocapitalizationType="sentences" returnKeyType="done"/>
+                                    <connections>
+                                        <action selector="titleChanged" destination="-1" eventType="editingChanged" id="Exp-Id-009"/>
+                                    </connections>
+                                </textField>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-016" customClass="UIControl">
+                                    <rect key="frame" x="0" y="152" width="353" height="64"/>
+                                    <subviews>
+                                        <stackView userInteractionEnabled="NO" opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-013">
+                                            <rect key="frame" x="20" y="10" width="290" height="44"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Bạn trả, chia đều cả nhóm" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-011">
+                                                    <rect key="frame" x="0" y="0" width="290" height="23"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <color key="textColor" name="Ink"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Mỗi người 0 đ" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-012">
+                                                    <rect key="frame" x="0" y="23" width="290" height="20"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                    <color key="textColor" name="TextSecondary"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                        </stackView>
+                                        <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="chevron.down" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-014">
+                                            <rect key="frame" x="319" y="24" width="18" height="16"/>
+                                            <color key="tintColor" name="Ink"/>
+                                        </imageView>
+                                    </subviews>
+                                    <connections>
+                                        <action selector="splitControlTapped" destination="-1" eventType="touchUpInside" id="Exp-Id-015"/>
+                                    </connections>
+                                </view>
+                                <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-021">
+                                    <rect key="frame" x="0" y="224" width="353" height="190"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Ai trả?" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-017">
+                                            <rect key="frame" x="0" y="0" width="353" height="20"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                            <color key="textColor" name="TextSecondary"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-018" customClass="PeopleView" customModule="Journus" customModuleProvider="target">
+                                            <rect key="frame" x="0" y="28" width="353" height="48"/>
+                                        </stackView>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Chia cho ai?" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-019">
+                                            <rect key="frame" x="0" y="94" width="353" height="20"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                            <color key="textColor" name="TextSecondary"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-020" customClass="PeopleView" customModule="Journus" customModuleProvider="target">
+                                            <rect key="frame" x="0" y="122" width="353" height="48"/>
+                                        </stackView>
+                                    </subviews>
+                                </stackView>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                </scrollView>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-028">
+                    <rect key="frame" x="14" y="450" width="365" height="358"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-024">
+                            <rect key="frame" x="0" y="0" width="365" height="26"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                            <color key="textColor" name="Danger"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-025" customClass="KeypadView" customModule="Journus" customModuleProvider="target">
+                            <rect key="frame" x="0" y="26" width="365" height="258"/>
+                        </stackView>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-027">
+                            <rect key="frame" x="0" y="298" width="365" height="60"/>
+                            <connections>
+                                <action selector="saveButtonTapped" destination="-1" eventType="touchUpInside" id="Exp-Id-026"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                </stackView>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-029">
+                    <rect key="frame" x="20" y="770" width="353" height="22"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                    <color key="textColor" name="TextSecondary"/>
+                    <nil key="highlightedColor"/>
+                </label>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" name="Background"/>
+            <constraints>
+                <constraint firstItem="Exp-Id-002" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="7" id="Exp-Id-030"/>
+                <constraint firstItem="Exp-Id-002" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="14" id="Exp-Id-031"/>
+                <constraint firstItem="Exp-Id-002" firstAttribute="width" constant="44" id="Exp-Id-032"/>
+                <constraint firstItem="Exp-Id-002" firstAttribute="height" constant="44" id="Exp-Id-033"/>
+                <constraint firstItem="Exp-Id-003" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="Exp-Id-034"/>
+                <constraint firstItem="Exp-Id-003" firstAttribute="centerY" secondItem="Exp-Id-002" secondAttribute="centerY" id="Exp-Id-035"/>
+                <constraint firstItem="Exp-Id-005" firstAttribute="centerY" secondItem="Exp-Id-002" secondAttribute="centerY" id="Exp-Id-036"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Exp-Id-005" secondAttribute="trailing" constant="14" id="Exp-Id-037"/>
+                <constraint firstItem="Exp-Id-005" firstAttribute="width" constant="44" id="Exp-Id-038"/>
+                <constraint firstItem="Exp-Id-005" firstAttribute="height" constant="44" id="Exp-Id-039"/>
+                <constraint firstItem="Exp-Id-023" firstAttribute="top" secondItem="Exp-Id-002" secondAttribute="bottom" constant="20" id="Exp-Id-040"/>
+                <constraint firstItem="Exp-Id-023" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="Exp-Id-041"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Exp-Id-023" secondAttribute="trailing" id="Exp-Id-042"/>
+                <constraint firstItem="Exp-Id-028" firstAttribute="top" secondItem="Exp-Id-023" secondAttribute="bottom" id="Exp-Id-043"/>
+                <constraint firstItem="Exp-Id-023" firstAttribute="height" relation="greaterThanOrEqual" secondItem="Exp-Id-022" secondAttribute="height" priority="740" id="Exp-Id-044"/>
+                <constraint firstItem="Exp-Id-022" firstAttribute="top" secondItem="Exp-Id-023" secondAttribute="top" id="Exp-Id-045"/>
+                <constraint firstItem="Exp-Id-022" firstAttribute="leading" secondItem="Exp-Id-023" secondAttribute="leading" constant="20" id="Exp-Id-046"/>
+                <constraint firstItem="Exp-Id-023" firstAttribute="trailing" secondItem="Exp-Id-022" secondAttribute="trailing" constant="20" id="Exp-Id-047"/>
+                <constraint firstItem="Exp-Id-023" firstAttribute="bottom" secondItem="Exp-Id-022" secondAttribute="bottom" id="Exp-Id-048"/>
+                <constraint firstItem="Exp-Id-022" firstAttribute="width" secondItem="Exp-Id-023" secondAttribute="width" constant="-40" id="Exp-Id-049"/>
+                <constraint firstItem="Exp-Id-008" firstAttribute="height" constant="84" id="Exp-Id-050"/>
+                <constraint firstItem="Exp-Id-010" firstAttribute="height" constant="56" id="Exp-Id-051"/>
+                <constraint firstItem="Exp-Id-016" firstAttribute="height" relation="greaterThanOrEqual" constant="72" id="Exp-Id-052"/>
+                <constraint firstItem="Exp-Id-016" firstAttribute="height" constant="72" priority="700" id="Exp-Id-053"/>
+                <constraint firstItem="Exp-Id-013" firstAttribute="leading" secondItem="Exp-Id-016" secondAttribute="leading" constant="20" id="Exp-Id-054"/>
+                <constraint firstItem="Exp-Id-013" firstAttribute="centerY" secondItem="Exp-Id-016" secondAttribute="centerY" id="Exp-Id-055"/>
+                <constraint firstItem="Exp-Id-013" firstAttribute="top" relation="greaterThanOrEqual" secondItem="Exp-Id-016" secondAttribute="top" constant="10" id="Exp-Id-056"/>
+                <constraint firstItem="Exp-Id-014" firstAttribute="leading" secondItem="Exp-Id-013" secondAttribute="trailing" constant="10" id="Exp-Id-057"/>
+                <constraint firstItem="Exp-Id-016" firstAttribute="trailing" secondItem="Exp-Id-014" secondAttribute="trailing" constant="18" id="Exp-Id-058"/>
+                <constraint firstItem="Exp-Id-014" firstAttribute="centerY" secondItem="Exp-Id-016" secondAttribute="centerY" id="Exp-Id-059"/>
+                <constraint firstItem="Exp-Id-014" firstAttribute="width" constant="18" id="Exp-Id-060"/>
+                <constraint firstItem="Exp-Id-014" firstAttribute="height" constant="16" id="Exp-Id-061"/>
+                <constraint firstItem="Exp-Id-028" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="14" id="Exp-Id-062"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Exp-Id-028" secondAttribute="trailing" constant="14" id="Exp-Id-063"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Exp-Id-028" secondAttribute="bottom" constant="10" id="Exp-Id-064"/>
+                <constraint firstItem="Exp-Id-024" firstAttribute="height" constant="36" id="Exp-Id-065"/>
+                <constraint firstItem="Exp-Id-025" firstAttribute="height" constant="264" priority="730" id="Exp-Id-066"/>
+                <constraint firstItem="Exp-Id-027" firstAttribute="height" constant="60" id="Exp-Id-067"/>
+                <constraint firstItem="Exp-Id-029" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Exp-Id-068"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Exp-Id-029" secondAttribute="trailing" constant="20" id="Exp-Id-069"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Exp-Id-029" secondAttribute="bottom" constant="26" id="Exp-Id-070"/>
+            </constraints>
+        </view>
+    </objects>
+    <resources>
+        <image name="chevron.down" catalog="system" width="128" height="72"/>
+        <namedColor name="Background">
+            <color red="0.043137254901960784" green="0.043137254901960784" blue="0.054901960784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Danger">
+            <color red="1.0" green="0.5019607843137255" blue="0.5764705882352941" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Ink">
+            <color red="0.9607843137254902" green="0.9607843137254902" blue="0.9686274509803922" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="TextSecondary">
+            <color red="0.6509803921568628" green="0.6509803921568628" blue="0.6862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>

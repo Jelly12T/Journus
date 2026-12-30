@@ -74,7 +74,7 @@ final class TripViewModel {
         switch tab {
         case .photos: importPhotos()
         case .plan: addPlace()
-        case .money: router.openMoneyAdd()
+        case .money: router.openExpenseAdd(with: dependency.with(ExpenseEditData(tripID: tripID)))
         }
     }
 

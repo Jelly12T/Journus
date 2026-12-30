@@ -9,6 +9,19 @@ extension UIView {
         layer.borderColor = UIColor.cardLine.cgColor
     }
 
+    func addTopLine() {
+        let line = UIView()
+        line.backgroundColor = .line
+        line.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(line)
+        NSLayoutConstraint.activate([
+            line.topAnchor.constraint(equalTo: topAnchor),
+            line.leadingAnchor.constraint(equalTo: leadingAnchor),
+            line.trailingAnchor.constraint(equalTo: trailingAnchor),
+            line.heightAnchor.constraint(equalToConstant: 1)
+        ])
+    }
+
     func applyFloatingGlass(cornerRadius: CGFloat) {
         backgroundColor = .clear
         let backdrop = UIVisualEffectView(effect: UIBlurEffect(style: .systemUltraThinMaterialDark))

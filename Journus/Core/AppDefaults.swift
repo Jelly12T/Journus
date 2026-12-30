@@ -5,6 +5,9 @@ enum AppDefaults {
     static let captionMaxLength = 200
     static let tipMaxLength = 200
     static let commentMaxLength = 500
+    static let expenseTitleMaxLength = 60
+    // Số tiền tối đa 9 chữ số
+    static let amountMaxDigits = 9
     // 15 phút mỗi lần bấm
     static let minuteStep = 15
     // 5 giây
@@ -17,6 +20,8 @@ enum AppDefaults {
     static let recentPlaceWindow: TimeInterval = 30 * 60
     // 60 giây
     nonisolated static let maxVideoDuration: TimeInterval = 60
+    // 10 phút
+    static let duplicateExpenseWindow: TimeInterval = 10 * 60
     // Đơn vị mét
     static let placeRadius: Double = 200
     static let nearbyPlaceDistance: Double = 50

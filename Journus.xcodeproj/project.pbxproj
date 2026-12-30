@@ -6,7 +6,18 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		96F1F09D0A260254A601349E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 73DE97638BE6D9203F9ABB1D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 20FB8E0377D1536BC98D2D65;
+			remoteInfo = Journus;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		1337BE835675F15C1F4123D7 /* JournusTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = JournusTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A522792288DEE3C12F98FAFC /* Journus.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Journus.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -20,6 +31,15 @@
 			path = Journus;
 			sourceTree = "<group>";
 		};
+		C53E5B9F40302B26F6103BF5 /* JournusTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = JournusTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXGroup section */
@@ -27,6 +47,7 @@
 			isa = PBXGroup;
 			children = (
 				A522792288DEE3C12F98FAFC /* Journus.app */,
+				1337BE835675F15C1F4123D7 /* JournusTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -35,6 +56,7 @@
 			isa = PBXGroup;
 			children = (
 				03EF79E6F1D9C0808CF799E5 /* Journus */,
+				C53E5B9F40302B26F6103BF5 /* JournusTests */,
 				45F6C1270100DB1267A9F482 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -62,6 +84,28 @@
 			productName = Journus;
 			productReference = A522792288DEE3C12F98FAFC /* Journus.app */;
 			productType = "com.apple.product-type.application";
+		};
+		8BFADA098A38BBC7A09858AE /* JournusTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 88BED20248CDD5E7267A8CC8 /* Build configuration list for PBXNativeTarget "JournusTests" */;
+			buildPhases = (
+				6AF3B28A9C19A3EB478464DF /* Sources */,
+				2F5DBB19CDCB957A50F99C9B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				696F3E74AB10710F5006386F /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C53E5B9F40302B26F6103BF5 /* JournusTests */,
+			);
+			name = JournusTests;
+			packageProductDependencies = (
+			);
+			productName = JournusTests;
+			productReference = 1337BE835675F15C1F4123D7 /* JournusTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -93,6 +137,7 @@
 			projectRoot = "";
 			targets = (
 				20FB8E0377D1536BC98D2D65 /* Journus */,
+				8BFADA098A38BBC7A09858AE /* JournusTests */,
 			);
 		};
 /* End PBXProject section */
@@ -105,9 +150,23 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		2F5DBB19CDCB957A50F99C9B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		6AF3B28A9C19A3EB478464DF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7E72D383530A198EB9656238 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -117,7 +176,49 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		696F3E74AB10710F5006386F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 20FB8E0377D1536BC98D2D65 /* Journus */;
+			targetProxy = 96F1F09D0A260254A601349E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		18ED8C02D13879313B67AEC4 /* Dev */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.journus.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Journus.app/Journus";
+			};
+			name = Dev;
+		};
+		3CFE5C825BACF801C62F9EBF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.journus.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Journus.app/Journus";
+			};
+			name = Debug;
+		};
 		60022526938B6246B5C859A4 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -308,6 +409,23 @@
 			};
 			name = Release;
 		};
+		F1F6C0E9678AFD022D3891D1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.journus.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Journus.app/Journus";
+			};
+			name = Release;
+		};
 		F68F150522B17F73A858F216 /* Dev */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -425,6 +543,16 @@
 				9B749CD80DC0EA7D49119826 /* Debug */,
 				F68F150522B17F73A858F216 /* Dev */,
 				60022526938B6246B5C859A4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		88BED20248CDD5E7267A8CC8 /* Build configuration list for PBXNativeTarget "JournusTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3CFE5C825BACF801C62F9EBF /* Debug */,
+				18ED8C02D13879313B67AEC4 /* Dev */,
+				F1F6C0E9678AFD022D3891D1 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

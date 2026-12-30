@@ -39,6 +39,11 @@ struct Trip: Codable, Identifiable {
         return members.first { $0.userID == authorID }?.displayName ?? "Ai đó"
     }
 
+    func name(ofMember memberID: UUID, for userID: String?) -> String {
+        guard let member = members.first(where: { $0.id == memberID }) else { return "Ai đó" }
+        return member.userID != nil && member.userID == userID ? "Bạn" : member.displayName
+    }
+
     var isViewLinkOn: Bool { viewLinkToken != nil }
 
     func phase(now: Date = Date()) -> TripPhase {

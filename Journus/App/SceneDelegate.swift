@@ -43,6 +43,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             places: places,
             photos: photos,
             reactions: ReactionStore(),
+            expenses: ExpenseStore(),
             importer: PhotoImporter(),
             placeSearch: ApplePlaceSearch(),
             location: LocationService(),

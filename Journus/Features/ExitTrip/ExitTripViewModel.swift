@@ -28,7 +28,20 @@ final class ExitTripViewModel {
     var message: String {
         exit == .delete
             ? "Lịch trình, ảnh và chi tiêu mất với cả nhóm, không lấy lại được. Ảnh gốc trong máy mỗi người vẫn còn."
-            : "Bạn sẽ không còn thấy ảnh, lịch trình và chi tiêu của chuyến này."
+            : ["Bạn sẽ không còn thấy ảnh, lịch trình và chi tiêu của chuyến này.", debtNote].compactMap { $0 }.joined(separator: " ")
+    }
+
+    private var debtNote: String? {
+        let userID = dependency.services.session.user?.id
+        guard let me = trip.member(of: userID)?.id else { return nil }
+        let debts = dependency.services.expenses.ledger(of: trip).debts.filter { $0.from == me || $0.to == me }
+        guard let first = debts.first else { return nil }
+        let isPayer = first.from == me
+        let amount = "\(MoneyText.text(cents: debts.map(\.cents).reduce(0, +))) đ"
+        let people = debts.count == 1
+            ? trip.name(ofMember: isPayer ? first.to : first.from, for: userID)
+            : "\(debts.count) người"
+        return isPayer ? "Bạn còn cần trả \(people) \(amount)." : "Bạn còn được nhận \(amount) từ \(people)."
     }
 
     var actions: [Action] {

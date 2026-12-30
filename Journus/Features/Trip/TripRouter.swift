@@ -7,7 +7,7 @@ protocol TripRouting: AnyObject {
     func openCamera(with dependency: Dependency<CameraData>)
     func openImport(with dependency: Dependency<ImportPhotosData>)
     func openPlaceAdd(with dependency: Dependency<PlaceAddData>)
-    func openMoneyAdd()
+    func openExpenseAdd(with dependency: Dependency<ExpenseEditData>)
 }
 
 final class TripRouter: TripRouting {
@@ -32,7 +32,7 @@ final class TripRouter: TripRouting {
                 onInvite: { [weak viewModel] in viewModel?.inviteFriends() },
                 onOpenPhoto: { [weak viewModel] in viewModel?.showPhoto($0) }
             ))),
-            .money: TripMoneyRouter.build(with: dependency.with(TripMoneyData()))
+            .money: TripMoneyRouter.build(with: dependency.with(TripMoneyData(tripID: dependency.data.tripID)))
         ])
         router.viewController = viewController
         return viewController
@@ -71,7 +71,7 @@ final class TripRouter: TripRouting {
         viewController?.navigationController?.pushViewController(PlaceAddRouter.build(with: dependency), animated: true)
     }
 
-    func openMoneyAdd() {
-        viewController?.showMessage("Màn Thêm khoản chi chưa làm.")
+    func openExpenseAdd(with dependency: Dependency<ExpenseEditData>) {
+        viewController?.navigationController?.pushViewController(ExpenseEditRouter.build(with: dependency), animated: true)
     }
 }

@@ -104,7 +104,7 @@
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="Tri-Id-006" secondAttribute="bottom" constant="34" id="Tri-Id-035"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Tri-Id-007" secondAttribute="trailing" constant="16" id="Tri-Id-036"/>
                 <constraint firstItem="Tri-Id-007" firstAttribute="centerY" secondItem="Tri-Id-006" secondAttribute="centerY" id="Tri-Id-037"/>
-                <constraint firstItem="Tri-Id-007" firstAttribute="leading" secondItem="Tri-Id-006" secondAttribute="trailing" relation="greaterThanOrEqual" constant="10" id="Tri-Id-038"/>
+                <constraint firstItem="Tri-Id-007" firstAttribute="leading" secondItem="Tri-Id-006" secondAttribute="trailing" relation="greaterThanOrEqual" constant="6" id="Tri-Id-038"/>
             </constraints>
         </view>
     </objects>
