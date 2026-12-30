@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="RecapVideoViewController" customModule="Journus" customModuleProvider="target">
+            <connections>
+                <outlet property="titleLabel" destination="Rvi-Id-001" id="Rvi-Id-011"/>
+                <outlet property="subtitleLabel" destination="Rvi-Id-002" id="Rvi-Id-012"/>
+                <outlet property="closeButton" destination="Rvi-Id-003" id="Rvi-Id-013"/>
+                <outlet property="progressView" destination="Rvi-Id-004" id="Rvi-Id-014"/>
+                <outlet property="progressLabel" destination="Rvi-Id-005" id="Rvi-Id-015"/>
+                <outlet property="noteLabel" destination="Rvi-Id-006" id="Rvi-Id-016"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="Rvi-Id-017"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Hồi ức Đà Lạt cuối năm" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Rvi-Id-001">
+                    <rect key="frame" x="20" y="26" width="293" height="22"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="18"/>
+                    <color key="textColor" name="Ink"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Video 35 giây" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Rvi-Id-002">
+                    <rect key="frame" x="20" y="53" width="293" height="18"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                    <color key="textColor" name="TextSecondary"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Rvi-Id-003">
+                    <rect key="frame" x="329" y="26" width="44" height="44"/>
+                    <connections>
+                        <action selector="closeButtonTapped" destination="-1" eventType="touchUpInside" id="Rvi-Id-018"/>
+                    </connections>
+                </button>
+                <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Rvi-Id-004">
+                    <rect key="frame" x="20" y="99" width="353" height="6"/>
+                </progressView>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Đang làm video, 0%" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Rvi-Id-005">
+                    <rect key="frame" x="20" y="121" width="353" height="21"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <color key="textColor" name="Ink"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Giữ app mở tới khi xong nhé." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Rvi-Id-006">
+                    <rect key="frame" x="20" y="148" width="353" height="18"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                    <color key="textColor" name="TextSecondary"/>
+                    <nil key="highlightedColor"/>
+                </label>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" name="Background"/>
+            <constraints>
+                <constraint firstItem="Rvi-Id-001" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="26" id="Rvi-Id-020"/>
+                <constraint firstItem="Rvi-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Rvi-Id-021"/>
+                <constraint firstItem="Rvi-Id-003" firstAttribute="leading" secondItem="Rvi-Id-001" secondAttribute="trailing" constant="16" id="Rvi-Id-022"/>
+                <constraint firstItem="Rvi-Id-002" firstAttribute="top" secondItem="Rvi-Id-001" secondAttribute="bottom" constant="5" id="Rvi-Id-023"/>
+                <constraint firstItem="Rvi-Id-002" firstAttribute="leading" secondItem="Rvi-Id-001" secondAttribute="leading" id="Rvi-Id-024"/>
+                <constraint firstItem="Rvi-Id-002" firstAttribute="trailing" secondItem="Rvi-Id-001" secondAttribute="trailing" id="Rvi-Id-025"/>
+                <constraint firstItem="Rvi-Id-003" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="26" id="Rvi-Id-026"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Rvi-Id-003" secondAttribute="trailing" constant="20" id="Rvi-Id-027"/>
+                <constraint firstItem="Rvi-Id-003" firstAttribute="width" constant="44" id="Rvi-Id-028"/>
+                <constraint firstItem="Rvi-Id-003" firstAttribute="height" constant="44" id="Rvi-Id-029"/>
+                <constraint firstItem="Rvi-Id-004" firstAttribute="top" secondItem="Rvi-Id-002" secondAttribute="bottom" constant="28" id="Rvi-Id-030"/>
+                <constraint firstItem="Rvi-Id-004" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Rvi-Id-031"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Rvi-Id-004" secondAttribute="trailing" constant="20" id="Rvi-Id-032"/>
+                <constraint firstItem="Rvi-Id-004" firstAttribute="height" constant="6" id="Rvi-Id-033"/>
+                <constraint firstItem="Rvi-Id-005" firstAttribute="top" secondItem="Rvi-Id-004" secondAttribute="bottom" constant="16" id="Rvi-Id-034"/>
+                <constraint firstItem="Rvi-Id-005" firstAttribute="leading" secondItem="Rvi-Id-004" secondAttribute="leading" id="Rvi-Id-035"/>
+                <constraint firstItem="Rvi-Id-005" firstAttribute="trailing" secondItem="Rvi-Id-004" secondAttribute="trailing" id="Rvi-Id-036"/>
+                <constraint firstItem="Rvi-Id-006" firstAttribute="top" secondItem="Rvi-Id-005" secondAttribute="bottom" constant="6" id="Rvi-Id-037"/>
+                <constraint firstItem="Rvi-Id-006" firstAttribute="leading" secondItem="Rvi-Id-004" secondAttribute="leading" id="Rvi-Id-038"/>
+                <constraint firstItem="Rvi-Id-006" firstAttribute="trailing" secondItem="Rvi-Id-004" secondAttribute="trailing" id="Rvi-Id-039"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Rvi-Id-006" secondAttribute="bottom" priority="750" id="Rvi-Id-040"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="Rvi-Id-006" secondAttribute="bottom" relation="greaterThanOrEqual" constant="26" id="Rvi-Id-041"/>
+            </constraints>
+        </view>
+    </objects>
+    <resources>
+        <namedColor name="Background">
+            <color red="0.043137254901960784" green="0.043137254901960784" blue="0.054901960784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Ink">
+            <color red="0.9607843137254902" green="0.9607843137254902" blue="0.9686274509803922" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="TextSecondary">
+            <color red="0.6509803921568628" green="0.6509803921568628" blue="0.6862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>

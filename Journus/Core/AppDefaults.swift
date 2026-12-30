@@ -31,6 +31,8 @@ enum AppDefaults {
     static let farLegDistance: Double = 100_000
     // Hồi ức dài 35 giây
     static let recapDuration: TimeInterval = 35
+    // Video trong hồi ức chỉ lấy 3 giây đầu
+    nonisolated static let recapClipDuration: TimeInterval = 3
     static let recapMaxStops = 7
     static let recapMaxShotsPerStop = 3
     // Ít hơn 3 nơi thì chiếu lần lượt từng ảnh

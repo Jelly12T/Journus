@@ -12,6 +12,7 @@ final class RecapCardView: UIView {
 
     private let content: Content
     private let clipView = UIView()
+    private let imageView = UIImageView()
     private var playerView: LoopingPlayerView?
     private var isPlaying = false
 
@@ -42,7 +43,7 @@ final class RecapCardView: UIView {
     // MARK: - Setup
 
     private func addImage() {
-        let imageView = UIImageView(image: content.image)
+        imageView.image = content.image
         imageView.contentMode = .scaleAspectFill
         imageView.clipsToBounds = true
         imageView.frame = bounds
@@ -103,8 +104,13 @@ final class RecapCardView: UIView {
         }
         let playerView = LoopingPlayerView(frame: bounds)
         clipView.insertSubview(playerView, at: 1)
-        playerView.play(videoURL, seconds: 3, isMuted: true)
+        playerView.play(videoURL, seconds: AppDefaults.recapClipDuration, isMuted: true)
         self.playerView = playerView
+    }
+
+    // Dùng khi xuất video, thay cho bộ phát
+    func showVideoFrame(_ image: CGImage) {
+        imageView.image = UIImage(cgImage: image)
     }
 
     // Trả bộ phát lại cho máy khi đã qua nơi này

@@ -1,3 +1,5 @@
+import AVFoundation
+import CoreImage
 import Foundation
 import Testing
 @testable import Journus
@@ -113,13 +115,15 @@ struct RecapTests {
         #expect(!hidden.isEmpty)
     }
 
-    @Test func routeFitsInsideMap() {
+    @Test func routeFitsInsideMap() throws {
         let points = [GeoPoint(latitude: 10.77, longitude: 106.70), GeoPoint(latitude: 11.94, longitude: 108.45), GeoPoint(latitude: 12.24, longitude: 109.19)]
         let path = RecapPath(legs: makeLegs(points), stays: [], map: RecapMap(points: points))
         let xs = path.nodes.map(\.position.x), ys = path.nodes.map(\.position.y)
-        #expect((xs.max() ?? 0) - (xs.min() ?? 0) <= 701)
-        #expect(abs(((xs.max() ?? 0) + (xs.min() ?? 0)) / 2 - RecapMap.size.width / 2) < 1)
-        #expect(abs(((ys.max() ?? 0) + (ys.min() ?? 0)) / 2 - RecapMap.size.height / 2) < 1)
+        let left = try #require(xs.min()), right = try #require(xs.max())
+        let top = try #require(ys.min()), bottom = try #require(ys.max())
+        #expect(right - left <= 701)
+        #expect(abs((left + right) / 2 - RecapMap.size.width / 2) < 1)
+        #expect(abs((top + bottom) / 2 - RecapMap.size.height / 2) < 1)
     }
 
     // MARK: - Timing
@@ -145,5 +149,98 @@ struct RecapTests {
             #expect(to.photoCount >= from.photoCount)
         }
         #expect(frames.last?.distance == path?.length ?? 0)
+    }
+
+    // MARK: - Video
+
+    private func makeScene(count: Int) throws -> RecapScene {
+        let places = (0..<count).map { place("\($0)", at: 11.9 + Double($0) * 0.02) }
+        let recap = try #require(makeRecap(places, places.enumerated().map { photo(at: $1, minute: Double($0) * 60) }))
+        let legs = recap.hasRoute ? makeLegs(places.map(\.point)) : []
+        let path = recap.hasRoute ? RecapPath(legs: legs, stays: [], map: RecapMap(points: places.map(\.point))) : nil
+        return RecapScene(recap: recap, path: path, map: nil, images: [:], videos: [:], director: RecapDirector(recap: recap, path: path, legs: legs))
+    }
+
+    @Test(arguments: [2, 3])
+    func exportsVerticalVideoWithoutMetadata(count: Int) async throws {
+        let url = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).mp4")
+        defer { try? FileManager.default.removeItem(at: url) }
+        var progress: [Double] = []
+        try await RecapVideoExporter(frameRate: 2).export(makeScene(count: count), cover: nil, to: url) { progress.append($0) }
+        let asset = AVURLAsset(url: url)
+        let track = try #require(try await asset.loadTracks(withMediaType: .video).first)
+        #expect(try await track.load(.naturalSize) == CGSize(width: 1080, height: 1920))
+        #expect(abs(try await asset.load(.duration).seconds - 35) < 0.01)
+        #expect(try await asset.load(.metadata).isEmpty)
+        #expect(progress.last == 1)
+        #expect(progress == progress.sorted())
+    }
+
+    @Test func cancelStopsExport() async throws {
+        let url = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).mp4")
+        let scene = try makeScene(count: 3)
+        let task = Task { try await RecapVideoExporter().export(scene, cover: nil, to: url) { _ in } }
+        try await Task.sleep(for: .milliseconds(300))
+        task.cancel()
+        await #expect(throws: CancellationError.self) { try await task.value }
+        #expect(!FileManager.default.fileExists(atPath: url.path))
+    }
+
+    @Test func videoFileNameIsSafe() throws {
+        let url = try RecapVideoFile.make(named: "Hồi ức Huế 1/2: Tết")
+        #expect(url.lastPathComponent == "Hồi ức Huế 1-2- Tết.mp4")
+    }
+
+    // iPhone quay dọc vẫn ghi hình nằm ngang kèm lệnh xoay, nửa trái của hình phải lên trên
+    @Test func clipKeepsPhoneRotation() async throws {
+        let url = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).mov")
+        defer { try? FileManager.default.removeItem(at: url) }
+        try await writeRotatedClip(to: url)
+        let reader = RecapClipReader(url: url)
+        let image = try #require(await reader.image(at: 0.2))
+        #expect(image.width == 320 && image.height == 640)
+        #expect(isRed(image, atY: 100))
+        #expect(!isRed(image, atY: 540))
+        // Quá 3 giây thì quay lại từ đầu chứ không hết hình
+        #expect(await reader.image(at: 3.4) != nil)
+    }
+
+    private func writeRotatedClip(to url: URL) async throws {
+        let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
+        let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
+            AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: 640, AVVideoHeightKey: 320
+        ])
+        input.transform = CGAffineTransform(a: 0, b: 1, c: -1, d: 0, tx: 320, ty: 0)
+        let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: nil)
+        writer.add(input)
+        try #require(writer.startWriting())
+        writer.startSession(atSourceTime: .zero)
+        for index in 0..<8 {
+            while !input.isReadyForMoreMediaData { try await Task.sleep(for: .milliseconds(2)) }
+            var buffer: CVPixelBuffer?
+            CVPixelBufferCreate(nil, 640, 320, kCVPixelFormatType_32BGRA, [kCVPixelBufferIOSurfacePropertiesKey: [:]] as CFDictionary, &buffer)
+            let picture = try #require(buffer)
+            CIContext().render(
+                CIImage(color: .red).cropped(to: CGRect(x: 0, y: 0, width: 320, height: 320))
+                    .composited(over: CIImage(color: .blue).cropped(to: CGRect(x: 0, y: 0, width: 640, height: 320))),
+                to: picture
+            )
+            #expect(adaptor.append(picture, withPresentationTime: CMTime(value: Int64(index), timescale: 2)))
+        }
+        input.markAsFinished()
+        await withCheckedContinuation { continuation in
+            writer.finishWriting { @Sendable in continuation.resume() }
+        }
+    }
+
+    private func isRed(_ image: CGImage, atY y: Int) -> Bool {
+        guard let strip = image.cropping(to: CGRect(x: 100, y: y, width: 1, height: 1)) else { return false }
+        var pixel = [UInt8](repeating: 0, count: 4)
+        let context = CGContext(
+            data: &pixel, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+            space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
+        )
+        context?.draw(strip, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        return pixel[0] > 180 && pixel[2] < 80
     }
 }

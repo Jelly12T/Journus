@@ -14,8 +14,19 @@ final class RecapTrackView: UIControl {
     private let markSize: CGFloat = 11
     private let knobSize: CGFloat = 21
 
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        setUp()
+    }
+
     required init?(coder: NSCoder) {
         super.init(coder: coder)
+        setUp()
+    }
+
+    // MARK: - Setup
+
+    private func setUp() {
         baseLayer.backgroundColor = UIColor.white.withAlphaComponent(0.28).cgColor
         baseLayer.cornerRadius = 1.5
         doneLayer.backgroundColor = UIColor.brand.cgColor

@@ -5,26 +5,22 @@ final class RecapViewController: UIViewController {
 
     @IBOutlet private weak var stageView: RecapStageView!
     @IBOutlet private weak var closeButton: UIButton!
-    @IBOutlet private weak var clockView: UIView!
-    @IBOutlet private weak var clockLabel: UILabel!
-    @IBOutlet private weak var titleLabel: UILabel!
+    @IBOutlet private weak var clockView: RecapClockView!
+    @IBOutlet private weak var titleLabel: RecapTitleLabel!
     @IBOutlet private weak var barView: UIView!
-    @IBOutlet private weak var distanceStackView: UIStackView!
-    @IBOutlet private weak var aboutLabel: UILabel!
-    @IBOutlet private weak var distanceLabel: UILabel!
-    @IBOutlet private weak var kilometerLabel: UILabel!
-    @IBOutlet private weak var countLabel: UILabel!
-    @IBOutlet private weak var photoLabel: UILabel!
+    @IBOutlet private weak var numbersView: RecapNumbersView!
     @IBOutlet private weak var trackView: RecapTrackView!
     @IBOutlet private weak var playButton: UIButton!
+    @IBOutlet private weak var shareIconButton: UIButton!
     @IBOutlet private weak var finishView: UIView!
-    @IBOutlet private weak var statStackView: UIStackView!
+    @IBOutlet private weak var statsView: RecapStatsView!
+    @IBOutlet private weak var shareButton: UIButton!
     @IBOutlet private weak var replayButton: UIButton!
+    @IBOutlet private weak var saveButton: UIButton!
     @IBOutlet private weak var loadingView: UIActivityIndicatorView!
     @IBOutlet private weak var failedLabel: UILabel!
 
     private let viewModel: RecapViewModel
-    private let titleMask = CALayer()
     private var scene: RecapScene?
     private var displayLink: CADisplayLink?
     private var cancellables = Set<AnyCancellable>()
@@ -74,6 +70,14 @@ final class RecapViewController: UIViewController {
         viewModel.replay()
     }
 
+    @IBAction private func shareButtonTapped() {
+        viewModel.share()
+    }
+
+    @IBAction private func saveButtonTapped() {
+        viewModel.saveVideo()
+    }
+
     @objc private func stageTapped() {
         viewModel.togglePlay()
     }
@@ -83,18 +87,15 @@ final class RecapViewController: UIViewController {
     private func setUpViews() {
         closeButton.configuration = .circle(symbol: "xmark", background: .soft)
         closeButton.accessibilityLabel = "Đóng hồi ức"
-        clockView.layer.cornerRadius = 19
-        clockLabel.font = AppFont.mono(18)
         titleLabel.setTitle(viewModel.tripName, size: 44, tracking: -0.045)
-        titleMask.backgroundColor = UIColor.black.cgColor
-        titleLabel.layer.mask = titleMask
-        aboutLabel.font = AppFont.medium(16)
-        distanceLabel.font = .monospacedDigitSystemFont(ofSize: 38, weight: .bold)
-        kilometerLabel.font = AppFont.medium(16)
-        countLabel.font = .monospacedDigitSystemFont(ofSize: 24, weight: .bold)
-        photoLabel.font = AppFont.medium(16)
         failedLabel.font = AppFont.regular(17)
-        replayButton.configuration = .capsule(title: "Xem lại", symbol: "arrow.counterclockwise")
+        shareIconButton.configuration = .circle(symbol: "square.and.arrow.up", pointSize: 20)
+        shareIconButton.accessibilityLabel = "Chia sẻ"
+        shareButton.configuration = .capsule(title: "Chia sẻ")
+        replayButton.configuration = .circle(symbol: "arrow.counterclockwise", pointSize: 20, background: .soft)
+        replayButton.accessibilityLabel = "Xem lại từ đầu"
+        saveButton.configuration = .circle(symbol: "arrow.down.to.line", pointSize: 20, background: .soft)
+        saveButton.accessibilityLabel = "Lưu video về máy"
         [clockView, titleLabel, barView, finishView].forEach { $0?.alpha = 0 }
         stageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(stageTapped)))
         trackView.addAction(UIAction { [weak self] _ in self?.viewModel.beginSeek() }, for: .editingDidBegin)
@@ -119,29 +120,10 @@ final class RecapViewController: UIViewController {
             self.scene = scene
             stageView.configure(with: scene)
             trackView.configure(marks: scene.director.stopMarks)
-            distanceStackView.isHidden = scene.path == nil
-            showStats(viewModel.stats(of: scene))
+            statsView.configure(with: scene.stats)
             clockView.alpha = 1
         }
         isLoading ? loadingView.startAnimating() : loadingView.stopAnimating()
-    }
-
-    private func showStats(_ stats: [RecapViewModel.Stat]) {
-        statStackView.arrangedSubviews.forEach { $0.removeFromSuperview() }
-        for stat in stats {
-            let valueLabel = UILabel()
-            valueLabel.setTitle(stat.value, size: 26, tracking: -0.03)
-            let nameLabel = UILabel()
-            nameLabel.text = stat.title
-            nameLabel.font = AppFont.regular(14)
-            nameLabel.textColor = .textSecondary
-            let column = UIStackView(arrangedSubviews: [valueLabel, nameLabel])
-            column.axis = .vertical
-            column.spacing = 2
-            column.isAccessibilityElement = true
-            column.accessibilityLabel = "\(stat.value.replacingOccurrences(of: "~", with: "khoảng ")) \(stat.title)"
-            statStackView.addArrangedSubview(column)
-        }
     }
 
     private func showFrame() {
@@ -149,38 +131,15 @@ final class RecapViewController: UIViewController {
         let frame = scene.director.frame(at: viewModel.time)
         stageView.show(frame, isPlaying: viewModel.isPlaying)
         trackView.progress = viewModel.progress
-        clockLabel.text = viewModel.clockText(of: frame.date)
-        countLabel.text = "\(frame.photoCount)"
-        if let path = scene.path { distanceLabel.text = viewModel.kilometersText(at: frame.distance, of: path) }
-        showOverlays(frame)
-    }
-
-    // Đầu và cuối hiện tên chuyến, ở giữa hiện thanh thời gian
-    private func showOverlays(_ frame: RecapFrame) {
-        var title: CGFloat = 0
-        var written: CGFloat = 1
-        var bar: CGFloat = 1
-        var finish: CGFloat = 0
-        if frame.step == .intro {
-            title = 1 - ((frame.elapsed - 1.35) / 0.6).eased
-            written = frame.elapsed.clamped
-            bar = ((frame.elapsed - 1.3) / 0.7).eased
-        } else if frame.step == .end {
-            title = ((frame.progress - 0.45) / 0.4).eased
-            written = ((frame.progress - 0.45) / 0.5).clamped
-            bar = 1 - (frame.progress / 0.35).eased
-            finish = ((frame.progress - 0.5) / 0.4).eased
-        }
-        titleLabel.alpha = title
-        barView.alpha = bar
-        barView.isUserInteractionEnabled = bar > 0.5
-        finishView.alpha = finish
-        finishView.isUserInteractionEnabled = finish > 0.5
-        CATransaction.begin()
-        CATransaction.setDisableActions(true)
-        titleMask.frame = titleLabel.bounds.insetBy(dx: 0, dy: -10)
-        titleMask.frame.size.width *= written
-        CATransaction.commit()
+        clockView.text = scene.clockText(of: frame)
+        numbersView.show(kilometers: scene.kilometersText(of: frame), photoCount: frame.photoCount)
+        let overlay = frame.overlay
+        titleLabel.alpha = overlay.title
+        titleLabel.written = overlay.written
+        barView.alpha = overlay.bar
+        barView.isUserInteractionEnabled = overlay.bar > 0.5
+        finishView.alpha = overlay.finish
+        finishView.isUserInteractionEnabled = overlay.finish > 0.5
     }
 
     // MARK: - Playback

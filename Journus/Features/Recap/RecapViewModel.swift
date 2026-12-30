@@ -9,11 +9,6 @@ final class RecapViewModel {
         case failed
     }
 
-    struct Stat {
-        let value: String
-        let title: String
-    }
-
     @Published private(set) var state = State.loading
     @Published private(set) var isPlaying = false
     @Published private(set) var time: TimeInterval = 0
@@ -22,6 +17,7 @@ final class RecapViewModel {
     private let router: RecapRouting
     private var loadTask: Task<Void, Never>?
     private var resumesAfterSeek = false
+    private var videoURL: URL?
 
     private var services: AppServices { dependency.services }
     private var trip: Trip? { services.trips.trips.first { $0.id == dependency.data.tripID } }
@@ -54,27 +50,6 @@ final class RecapViewModel {
 
     private var duration: TimeInterval { AppDefaults.recapDuration }
     var progress: CGFloat { CGFloat(time / duration) }
-
-    func clockText(of date: Date) -> String {
-        let parts = Calendar.gregorian(in: trip?.timeZone ?? .current).dateComponents([.day, .month, .year, .hour, .minute], from: date)
-        return String(
-            format: "%02d %02d '%02d  %02d:%02d",
-            parts.day ?? 0, parts.month ?? 0, (parts.year ?? 0) % 100, parts.hour ?? 0, parts.minute ?? 0
-        )
-    }
-
-    func kilometersText(at distance: CGFloat, of path: RecapPath) -> String {
-        let done = path.length > 0 ? Double(distance / path.length) : 0
-        return String(format: "%.1f", path.kilometers * done).replacingOccurrences(of: ".", with: ",")
-    }
-
-    func stats(of scene: RecapScene) -> [Stat] {
-        let recap = scene.recap
-        var stats = [Stat(value: "\(recap.dayCount)", title: "ngày")]
-        if recap.placeCount > 0 { stats.append(Stat(value: "\(recap.placeCount)", title: "nơi")) }
-        if let path = scene.path { stats.append(Stat(value: "~\(Int(path.kilometers.rounded()))", title: "km")) }
-        return stats + [Stat(value: "\(recap.photoCount)", title: "ảnh")]
-    }
 
     // MARK: - Playback
 
@@ -112,6 +87,36 @@ final class RecapViewModel {
     func endSeek() {
         if resumesAfterSeek, time < duration { isPlaying = true }
         resumesAfterSeek = false
+    }
+
+    // MARK: - Video
+
+    func share() {
+        withVideo { [weak self] in self?.router.share($0) }
+    }
+
+    func saveVideo() {
+        withVideo { [weak self] url in
+            Task {
+                let assetID = await PhotoLibrary.save(url, isVideo: true, takenAt: Date(), point: nil)
+                self?.router.showMessage(
+                    assetID == nil
+                        ? "Chưa lưu được. Bạn kiểm tra máy còn chỗ và Journus được thêm ảnh trong Cài đặt nhé."
+                        : "Đã lưu video vào Thư viện ảnh."
+                )
+            }
+        }
+    }
+
+    // Làm một lần rồi giữ lại cho lần bấm sau
+    private func withVideo(_ action: @escaping (URL) -> Void) {
+        guard case .ready(let scene) = state else { return }
+        pause()
+        if let videoURL, FileManager.default.fileExists(atPath: videoURL.path) { return action(videoURL) }
+        router.openVideo(with: dependency.with(RecapVideoData(scene: scene, cover: cover) { [weak self] url in
+            self?.videoURL = url
+            action(url)
+        }))
     }
 
     // MARK: - Actions

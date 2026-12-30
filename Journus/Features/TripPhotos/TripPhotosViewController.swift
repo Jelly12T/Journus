@@ -81,19 +81,21 @@ final class TripPhotosViewController: UIViewController {
         setUpHeader()
     }
 
-    // Đầu trang nằm trong lưới ảnh để cuộn theo ảnh
+    // Đầu trang nằm trong lưới ảnh để cuộn theo ảnh. Đặt bằng frame vì ràng buộc vào lưới thì nó đứng yên khi cuộn
     private func setUpHeader() {
+        headerStackView.translatesAutoresizingMaskIntoConstraints = true
         collectionView.addSubview(headerStackView)
-        NSLayoutConstraint.activate([
-            headerStackView.bottomAnchor.constraint(equalTo: collectionView.contentLayoutGuide.topAnchor),
-            headerStackView.leadingAnchor.constraint(equalTo: collectionView.frameLayoutGuide.leadingAnchor),
-            headerStackView.trailingAnchor.constraint(equalTo: collectionView.frameLayoutGuide.trailingAnchor),
-            noneLabel.topAnchor.constraint(equalTo: headerStackView.bottomAnchor, constant: 60)
-        ])
+        noneLabel.topAnchor.constraint(equalTo: headerStackView.bottomAnchor, constant: 60).isActive = true
     }
 
     private func fitHeader() {
-        let height = headerStackView.systemLayoutSizeFitting(UIView.layoutFittingCompressedSize).height
+        let width = collectionView.bounds.width
+        let height = headerStackView.systemLayoutSizeFitting(
+            CGSize(width: width, height: UIView.layoutFittingCompressedSize.height),
+            withHorizontalFittingPriority: .required,
+            verticalFittingPriority: .fittingSizeLevel
+        ).height
+        headerStackView.frame = CGRect(x: 0, y: -height, width: width, height: height)
         guard collectionView.contentInset.top != height else { return }
         let isAtTop = collectionView.contentOffset.y <= -collectionView.contentInset.top
         collectionView.contentInset.top = height

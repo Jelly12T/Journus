@@ -48,6 +48,10 @@ final class AmbientView: UIView {
         }
     }
 
+    func waitForTint() async {
+        await tintTask?.value
+    }
+
     private func show(_ tint: AmbientTint) {
         apply([
             Glow(color: tint.left.withAlphaComponent(0.62), center: CGPoint(x: 0.08, y: 0), radius: CGSize(width: 0.95, height: 0.78)),

@@ -10,6 +10,38 @@ struct RecapScene {
     let director: RecapDirector
 }
 
+// MARK: - Texts
+
+extension RecapScene {
+
+    struct Stat {
+        let value: String
+        let title: String
+    }
+
+    var stats: [Stat] {
+        var stats = [Stat(value: "\(recap.dayCount)", title: "ngày")]
+        if recap.placeCount > 0 { stats.append(Stat(value: "\(recap.placeCount)", title: "nơi")) }
+        if let path { stats.append(Stat(value: "~\(Int(path.kilometers.rounded()))", title: "km")) }
+        return stats + [Stat(value: "\(recap.photoCount)", title: "ảnh")]
+    }
+
+    func clockText(of frame: RecapFrame) -> String {
+        let parts = Calendar.gregorian(in: recap.trip.timeZone).dateComponents([.day, .month, .year, .hour, .minute], from: frame.date)
+        return String(
+            format: "%02d %02d '%02d  %02d:%02d",
+            parts.day ?? 0, parts.month ?? 0, (parts.year ?? 0) % 100, parts.hour ?? 0, parts.minute ?? 0
+        )
+    }
+
+    // Trống khi không có đường đi
+    func kilometersText(of frame: RecapFrame) -> String? {
+        guard let path else { return nil }
+        let done = path.length > 0 ? Double(frame.distance / path.length) : 0
+        return String(format: "%.1f", path.kilometers * done).replacingOccurrences(of: ".", with: ",")
+    }
+}
+
 // MARK: - RecapSceneLoader
 
 struct RecapSceneLoader {

@@ -58,6 +58,36 @@ struct RecapFrame {
     let photoCount: Int
 }
 
+// MARK: - RecapOverlay
+
+// Độ rõ của phần chữ nằm trên phim
+struct RecapOverlay {
+    var title: CGFloat = 0
+    // Tên chuyến đã viết ra được bao nhiêu
+    var written: CGFloat = 1
+    var bar: CGFloat = 1
+    var finish: CGFloat = 0
+}
+
+extension RecapFrame {
+    // Đầu và cuối hiện tên chuyến, ở giữa hiện thanh thời gian
+    var overlay: RecapOverlay {
+        switch step {
+        case .intro:
+            RecapOverlay(title: 1 - ((elapsed - 1.35) / 0.6).eased, written: elapsed.clamped, bar: ((elapsed - 1.3) / 0.7).eased)
+        case .end:
+            RecapOverlay(
+                title: ((progress - 0.45) / 0.4).eased,
+                written: ((progress - 0.45) / 0.5).clamped,
+                bar: 1 - (progress / 0.35).eased,
+                finish: ((progress - 0.5) / 0.4).eased
+            )
+        case .hold, .leg:
+            RecapOverlay()
+        }
+    }
+}
+
 // MARK: - RecapDirector
 
 // Cho biết ở giây thứ mấy thì màn hình trông ra sao

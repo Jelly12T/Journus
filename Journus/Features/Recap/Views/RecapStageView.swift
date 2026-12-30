@@ -4,6 +4,7 @@ import UIKit
 final class RecapStageView: UIView {
 
     private struct Card {
+        let photoID: UUID
         let view: RecapCardView
         let center: CGPoint
         let stop: Int
@@ -12,7 +13,9 @@ final class RecapStageView: UIView {
 
     private let designWidth: CGFloat = 390
     // Chỗ dành cho phần số liệu và nút chạy ở dưới
-    private let barHeight: CGFloat = 256
+    var barHeight: CGFloat = 256
+    // Mép dưới của tên chuyến, không đặt thì tính theo vùng an toàn
+    var titleBottom: CGFloat?
     private let anchorY: CGFloat = 588
     private let pinSize = CGSize(width: 58, height: 70)
     private let pinLift: CGFloat = 62
@@ -143,7 +146,7 @@ final class RecapStageView: UIView {
                     time: order == 0 ? Place.timeText(photo.takenAt.minuteOfDay(in: scene.recap.trip.timeZone)) : nil
                 ))
                 view.isHidden = true
-                return Card(view: view, center: CGPoint(x: frame.midX, y: frame.midY), stop: index, order: order)
+                return Card(photoID: photo.id, view: view, center: CGPoint(x: frame.midX, y: frame.midY), stop: index, order: order)
             }
     }
 
@@ -173,7 +176,7 @@ final class RecapStageView: UIView {
         [mapBox, pinsView, cardsView].forEach { $0.frame = canvas.bounds }
         topShade.frame = CGRect(x: 0, y: 0, width: size.width, height: 250)
         skyShade.frame = CGRect(x: 0, y: 0, width: size.width, height: 340)
-        let shadeHeight = 262 / scale
+        let shadeHeight = (barHeight + 6) / scale
         bottomShade.frame = CGRect(x: 0, y: size.height - shadeHeight, width: size.width, height: shadeHeight)
         pinOffsets = []
         if let shown { show(shown.frame, isPlaying: shown.isPlaying) }
@@ -261,7 +264,7 @@ final class RecapStageView: UIView {
             let offset = ending > 0 ? endOffset(ofPin: index, path: path) : .zero
             let center = CGPoint(x: spot.point.x + offset.x * ending, y: spot.point.y - pinLift * size + offset.y * ending)
             var alpha: CGFloat = isPinned(index, in: frame) ? 1 : 0
-            alpha *= ((center.y - 120) / 60).clamped * ((canvas.bounds.height - 184 - spot.point.y) / 60).clamped
+            alpha *= ((center.y - 120) / 60).clamped * ((canvas.bounds.height - (barHeight - 72) - spot.point.y) / 60).clamped
             pin.alpha = alpha
             pin.center = center
             pin.layer.zPosition = spot.point.y / 1_000
@@ -290,7 +293,7 @@ final class RecapStageView: UIView {
                 RecapDirector.overview.project(path.position(at: distance).point, centerX: canvas.bounds.midX).point
             }
             // Chừa chỗ cho tên chuyến ở trên
-            let titleBottom = (safeAreaInsets.top + 125) / canvas.transform.a
+            let titleBottom = (titleBottom ?? safeAreaInsets.top + 125) / canvas.transform.a
             let highest = titleBottom + pinSize.height / 2 + pinLift
             pinOffsets = Self.spread(spots, size: pinSize, width: canvas.bounds.width, highest: highest)
         }
@@ -370,6 +373,10 @@ final class RecapStageView: UIView {
         card.view.alpha = opening * (1 - closing)
         card.view.center = CGPoint(x: center.x, y: center.y + 24 * (1 - opening))
         card.view.transform = CGAffineTransform(scaleX: size, y: size)
+    }
+
+    func showVideoFrame(_ image: CGImage, of photoID: UUID) {
+        cards.first { $0.photoID == photoID }?.view.showVideoFrame(image)
     }
 
     func stopVideos() {

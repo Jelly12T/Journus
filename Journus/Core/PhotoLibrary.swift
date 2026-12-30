@@ -15,8 +15,9 @@ nonisolated enum PhotoLibrary {
         let status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
         guard status == .authorized || status == .limited else { return nil }
         let options = PHAssetResourceCreationOptions()
-        options.uniformTypeIdentifier = isVideo ? UTType.quickTimeMovie.identifier : CGImageSourceCreateWithURL(fileURL as CFURL, nil)
-            .flatMap(CGImageSourceGetType) as String?
+        options.uniformTypeIdentifier = isVideo
+            ? UTType(filenameExtension: fileURL.pathExtension)?.identifier
+            : CGImageSourceCreateWithURL(fileURL as CFURL, nil).flatMap(CGImageSourceGetType) as String?
         let identifier = Identifier()
         do {
             try await PHPhotoLibrary.shared().performChanges {
