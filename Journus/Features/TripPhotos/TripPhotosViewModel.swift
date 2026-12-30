@@ -94,7 +94,8 @@ final class TripPhotosViewModel {
         refresh()
     }
 
-    func takeFocusPath() -> IndexPath? {
+    // Tìm trong phần lưới đang hiện vì lưới nhận dữ liệu trễ một nhịp. Chưa có thì giữ lại cho lần sau
+    func takeFocusPath(in sections: [PhotoSection]) -> IndexPath? {
         guard let id = focusPhotoID else { return nil }
         for (section, item) in sections.enumerated() {
             if let index = item.photos.firstIndex(where: { $0.id == id }) {

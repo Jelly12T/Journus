@@ -170,7 +170,7 @@ final class TripPhotosViewController: UIViewController {
 
     private func scrollToFocus() {
         guard collectionView.bounds.height > 0, collectionView.numberOfSections == sections.count,
-              let path = viewModel.takeFocusPath() else { return }
+              let path = viewModel.takeFocusPath(in: sections) else { return }
         collectionView.layoutIfNeeded()
         collectionView.scrollToItem(at: path, at: .centeredVertically, animated: false)
     }
