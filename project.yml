@@ -15,6 +15,11 @@ settings:
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
     ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+    # Vùng chung để app đưa ảnh sang widget
+    APP_GROUP_ID: group.com.journus.app
+  configs:
+    Dev:
+      APP_GROUP_ID: group.com.journus.app.dev
 targets:
   Journus:
     type: application
@@ -22,6 +27,10 @@ targets:
     sources:
       - path: Journus
         type: syncedFolder
+      - path: Shared
+        type: syncedFolder
+    dependencies:
+      - target: JournusWidget
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.journus.app
@@ -47,7 +56,31 @@ targets:
         Dev:
           PRODUCT_BUNDLE_IDENTIFIER: com.journus.app.dev
           INFOPLIST_KEY_CFBundleDisplayName: Journus Dev
-          CODE_SIGN_ENTITLEMENTS: ""
+          CODE_SIGN_ENTITLEMENTS: Config/JournusDev.entitlements
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG DEV
+  JournusWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: JournusWidget
+        type: syncedFolder
+      - path: Shared
+        type: syncedFolder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.journus.app.widget
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: DLXR7ZA23L
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Config/WidgetInfo.plist
+        CODE_SIGN_ENTITLEMENTS: Config/JournusWidget.entitlements
+        INFOPLIST_KEY_CFBundleDisplayName: Journus
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+      configs:
+        Dev:
+          PRODUCT_BUNDLE_IDENTIFIER: com.journus.app.dev.widget
+          INFOPLIST_KEY_CFBundleDisplayName: Journus Dev
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG DEV
   JournusTests:
     type: bundle.unit-test

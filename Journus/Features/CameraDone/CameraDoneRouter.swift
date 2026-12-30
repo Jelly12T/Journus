@@ -55,6 +55,9 @@ final class CameraDoneRouter: CameraDoneRouting {
             Task {
                 await dependency.services.photos.exportOriginals()
                 guard host.presentedViewController == nil else { return }
+                guard dependency.services.session.user != nil else {
+                    return host.showMessage("Đã lưu ảnh. Đăng nhập để tạo chuyến và gửi ảnh cho cả nhóm nhé.")
+                }
                 host.confirm(
                     title: "Đã lưu vào Ảnh lẻ",
                     message: "Có chuyến đang đi thì ảnh tự vào chuyến và gửi được cho cả nhóm.",

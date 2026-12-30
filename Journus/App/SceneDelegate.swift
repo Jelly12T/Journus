@@ -5,6 +5,12 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
 
     private let services = SceneDelegate.makeServices()
+    private lazy var widget = WidgetUpdater(
+        session: services.session,
+        trips: services.trips,
+        places: services.places,
+        photos: services.photos
+    )
     private let navigationController = UINavigationController()
 
     func scene(
@@ -21,12 +27,20 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window.rootViewController = navigationController
         window.makeKeyAndVisible()
         self.window = window
+        widget.start()
+        appLink(in: connectionOptions.urlContexts).map(open)
     }
 
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        if let link = appLink(in: URLContexts) { return open(link) }
         guard let invite = inviteLink(in: URLContexts) else { return }
         navigationController.dismiss(animated: false)
         showRoot(invite: invite)
+    }
+
+    // Người dùng vừa đăng nhập hoặc đã sang ngày mới thì widget cũng phải đổi
+    func sceneDidEnterBackground(_ scene: UIScene) {
+        widget.update()
     }
 
     // MARK: - Services
@@ -79,6 +93,38 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             screens = [LoginRouter.build(with: Dependency(services: services, data: LoginData(pendingInvite: invite)))]
         }
         navigationController.setViewControllers(screens, animated: false)
+    }
+
+    // MARK: - Links
+
+    private func open(_ link: AppLink) {
+        switch link {
+        case .camera:
+            openCamera()
+        case .trip(let tripID, let photoID):
+            guard services.session.user != nil, services.trips.trips.contains(where: { $0.id == tripID }) else { return }
+            closeSheets()
+            let data = TripData(tripID: tripID, focusPhotoID: photoID)
+            TripRouter.show(with: Dependency(services: services, data: data), in: navigationController, animated: false)
+        }
+    }
+
+    // Chưa đăng nhập vẫn chụp được
+    private func openCamera() {
+        guard !CameraRouter.isWaitingToCapture(in: navigationController) else { return }
+        closeSheets()
+        let camera = CameraRouter.build(with: Dependency(services: services, data: CameraData(tripID: nil)))
+        navigationController.present(camera, animated: false)
+    }
+
+    // Ảnh vừa chụp mà chưa bấm Gửi thì gửi luôn, như lúc rời app
+    private func closeSheets() {
+        services.capture.sendDrafts()
+        navigationController.dismiss(animated: false)
+    }
+
+    private func appLink(in contexts: Set<UIOpenURLContext>) -> AppLink? {
+        contexts.lazy.compactMap { AppLink(url: $0.url) }.first
     }
 
     private func inviteLink(in contexts: Set<UIOpenURLContext>) -> InviteLink? {

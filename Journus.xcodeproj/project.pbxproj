@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		92695C0DB88903BD14E4B3D5 /* JournusWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 49DD834B57F101D1A8DDEFCA /* JournusWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		96F1F09D0A260254A601349E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -14,10 +18,32 @@
 			remoteGlobalIDString = 20FB8E0377D1536BC98D2D65;
 			remoteInfo = Journus;
 		};
+		F05C498892A54C78459FB7A1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 73DE97638BE6D9203F9ABB1D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 01E59B1E7230905335DDF0AD;
+			remoteInfo = JournusWidget;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D284F48750CE80ADBAA80A75 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				92695C0DB88903BD14E4B3D5 /* JournusWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		1337BE835675F15C1F4123D7 /* JournusTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = JournusTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		49DD834B57F101D1A8DDEFCA /* JournusWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = JournusWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		A522792288DEE3C12F98FAFC /* Journus.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Journus.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -29,6 +55,24 @@
 			explicitFolders = (
 			);
 			path = Journus;
+			sourceTree = "<group>";
+		};
+		3BE075719C2482A0DB6717FE /* JournusWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = JournusWidget;
+			sourceTree = "<group>";
+		};
+		925C1B74BD05E056ABCAC3A4 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = Shared;
 			sourceTree = "<group>";
 		};
 		C53E5B9F40302B26F6103BF5 /* JournusTests */ = {
@@ -48,6 +92,7 @@
 			children = (
 				A522792288DEE3C12F98FAFC /* Journus.app */,
 				1337BE835675F15C1F4123D7 /* JournusTests.xctest */,
+				49DD834B57F101D1A8DDEFCA /* JournusWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -57,6 +102,8 @@
 			children = (
 				03EF79E6F1D9C0808CF799E5 /* Journus */,
 				C53E5B9F40302B26F6103BF5 /* JournusTests */,
+				3BE075719C2482A0DB6717FE /* JournusWidget */,
+				925C1B74BD05E056ABCAC3A4 /* Shared */,
 				45F6C1270100DB1267A9F482 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -64,19 +111,44 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		20FB8E0377D1536BC98D2D65 /* Journus */ = {
+		01E59B1E7230905335DDF0AD /* JournusWidget */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 154152F762BA86CD53224554 /* Build configuration list for PBXNativeTarget "Journus" */;
+			buildConfigurationList = F545264C6F562D57431499CD /* Build configuration list for PBXNativeTarget "JournusWidget" */;
 			buildPhases = (
-				7E72D383530A198EB9656238 /* Sources */,
-				128C1CB584FF7AE804FE4239 /* Resources */,
+				BFBA2D8200E7CEE9BE0D62C5 /* Sources */,
+				6F0E2B5222FDD9D23D6F35CA /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
+				3BE075719C2482A0DB6717FE /* JournusWidget */,
+				925C1B74BD05E056ABCAC3A4 /* Shared */,
+			);
+			name = JournusWidget;
+			packageProductDependencies = (
+			);
+			productName = JournusWidget;
+			productReference = 49DD834B57F101D1A8DDEFCA /* JournusWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		20FB8E0377D1536BC98D2D65 /* Journus */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 154152F762BA86CD53224554 /* Build configuration list for PBXNativeTarget "Journus" */;
+			buildPhases = (
+				7E72D383530A198EB9656238 /* Sources */,
+				128C1CB584FF7AE804FE4239 /* Resources */,
+				D284F48750CE80ADBAA80A75 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D0A9F988A17C4E3E2560D5D7 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
 				03EF79E6F1D9C0808CF799E5 /* Journus */,
+				925C1B74BD05E056ABCAC3A4 /* Shared */,
 			);
 			name = Journus;
 			packageProductDependencies = (
@@ -114,8 +186,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					01E59B1E7230905335DDF0AD = {
+						DevelopmentTeam = DLXR7ZA23L;
+						ProvisioningStyle = Automatic;
+					};
 					20FB8E0377D1536BC98D2D65 = {
 						DevelopmentTeam = DLXR7ZA23L;
 						ProvisioningStyle = Automatic;
@@ -137,6 +213,7 @@
 			projectRoot = "";
 			targets = (
 				20FB8E0377D1536BC98D2D65 /* Journus */,
+				01E59B1E7230905335DDF0AD /* JournusWidget */,
 				8BFADA098A38BBC7A09858AE /* JournusTests */,
 			);
 		};
@@ -151,6 +228,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		2F5DBB19CDCB957A50F99C9B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6F0E2B5222FDD9D23D6F35CA /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -174,6 +258,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BFBA2D8200E7CEE9BE0D62C5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -181,6 +272,11 @@
 			isa = PBXTargetDependency;
 			target = 20FB8E0377D1536BC98D2D65 /* Journus */;
 			targetProxy = 96F1F09D0A260254A601349E /* PBXContainerItemProxy */;
+		};
+		D0A9F988A17C4E3E2560D5D7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 01E59B1E7230905335DDF0AD /* JournusWidget */;
+			targetProxy = F05C498892A54C78459FB7A1 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -223,6 +319,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_GROUP_ID = group.com.journus.app;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -284,7 +381,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = "";
+				CODE_SIGN_ENTITLEMENTS = Config/JournusDev.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = DLXR7ZA23L;
@@ -311,10 +408,32 @@
 			};
 			name = Dev;
 		};
+		89919844D355EDC78BE7BCA9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/JournusWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = DLXR7ZA23L;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/WidgetInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Journus;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.journus.app.widget;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
 		9B749CD80DC0EA7D49119826 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_GROUP_ID = group.com.journus.app;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -409,6 +528,28 @@
 			};
 			name = Release;
 		};
+		CBDE1129011DEAF9D2E51376 /* Dev */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/JournusWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = DLXR7ZA23L;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/WidgetInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Journus Dev";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.journus.app.dev.widget;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG DEV";
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Dev;
+		};
 		F1F6C0E9678AFD022D3891D1 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -430,6 +571,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_GROUP_ID = group.com.journus.app.dev;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -493,6 +635,27 @@
 			};
 			name = Dev;
 		};
+		F8301E12D873FB81F3B03200 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/JournusWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = DLXR7ZA23L;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/WidgetInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Journus;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.journus.app.widget;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 		F8A898A1D1BE32D4CB24D107 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -553,6 +716,16 @@
 				3CFE5C825BACF801C62F9EBF /* Debug */,
 				18ED8C02D13879313B67AEC4 /* Dev */,
 				F1F6C0E9678AFD022D3891D1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F545264C6F562D57431499CD /* Build configuration list for PBXNativeTarget "JournusWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				89919844D355EDC78BE7BCA9 /* Debug */,
+				CBDE1129011DEAF9D2E51376 /* Dev */,
+				F8301E12D873FB81F3B03200 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

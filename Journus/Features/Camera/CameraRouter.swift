@@ -26,6 +26,11 @@ final class CameraRouter: CameraRouting {
         return navigationController
     }
 
+    static func isWaitingToCapture(in host: UINavigationController) -> Bool {
+        guard let camera = host.presentedViewController as? CameraNavigationController else { return false }
+        return camera.viewControllers.count == 1 && camera.presentedViewController == nil
+    }
+
     // MARK: - Navigation
 
     func close() {
