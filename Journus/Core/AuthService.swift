@@ -1,9 +1,16 @@
 import AuthenticationServices
 import UIKit
 
-enum AuthProvider {
+enum AuthProvider: String, Codable {
     case apple
     case google
+
+    var title: String {
+        switch self {
+        case .apple: "Apple"
+        case .google: "Google"
+        }
+    }
 }
 
 enum AuthError: Error {
@@ -71,7 +78,7 @@ extension AppleSignIn: ASAuthorizationControllerDelegate {
         let name = credential.fullName.map {
             PersonNameComponentsFormatter.localizedString(from: $0, style: .default)
         }
-        finish(.success(User(id: credential.user, displayName: name?.isEmpty == false ? name : nil)))
+        finish(.success(User(id: credential.user, displayName: name?.isEmpty == false ? name : nil, provider: .apple)))
     }
 
     func authorizationController(

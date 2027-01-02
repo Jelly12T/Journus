@@ -120,8 +120,8 @@ final class ExpenseEditViewController: UIViewController {
         saveButton.configuration = .capsule(title: "Lưu")
         readOnlyLabel.font = AppFont.regular(16)
         scrollView.keyboardDismissMode = .onDrag
-        footerStackView.setCustomSpacing(16, after: keypadView)
-        peopleStackView.setCustomSpacing(24, after: payersView)
+        footerStackView.setCustomSpacing(14, after: keypadView)
+        peopleStackView.setCustomSpacing(18, after: payersView)
         peopleStackView.isLayoutMarginsRelativeArrangement = true
         peopleStackView.directionalLayoutMargins.top = 14
     }

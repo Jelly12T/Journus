@@ -8,6 +8,7 @@ final class TripPhotosViewController: UIViewController {
     @IBOutlet private weak var listView: UIView!
     @IBOutlet private weak var headerStackView: UIStackView!
     @IBOutlet private weak var recapBoxView: UIView!
+    @IBOutlet private weak var recapBannerView: RecapBannerView!
     @IBOutlet private weak var countLabel: UILabel!
     @IBOutlet private weak var authorStackView: UIStackView!
     @IBOutlet private weak var collectionView: UICollectionView!
@@ -185,9 +186,10 @@ final class TripPhotosViewController: UIViewController {
             }
             .store(in: &cancellables)
 
-        viewModel.$hasRecap
-            .sink { [weak self] hasRecap in
-                self?.recapBoxView.isHidden = !hasRecap
+        viewModel.$recapPhotos
+            .sink { [weak self] photos in
+                self?.recapBoxView.isHidden = photos.isEmpty
+                self?.recapBannerView.configure(with: photos) { [weak self] in await self?.viewModel.image(for: $0) }
                 self?.view.setNeedsLayout()
             }
             .store(in: &cancellables)

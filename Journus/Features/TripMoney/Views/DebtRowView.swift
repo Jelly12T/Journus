@@ -9,31 +9,38 @@ final class DebtRowView: UIStackView {
 
         let titleLabel = UILabel()
         titleLabel.text = line.title
-        titleLabel.font = AppFont.semibold(16)
+        titleLabel.font = line.action == nil ? AppFont.regular(16) : AppFont.semibold(16)
         titleLabel.textColor = .ink
         titleLabel.numberOfLines = 0
         if line.isDone { titleLabel.strikeThrough() }
         let amountLabel = UILabel()
         amountLabel.text = line.amount
         amountLabel.font = AppFont.mono(15)
-        amountLabel.textColor = .textSecondary
+        amountLabel.textColor = line.action == nil ? .ink : .textSecondary
+        guard let action = line.action else {
+            amountLabel.setContentHuggingPriority(.required, for: .horizontal)
+            amountLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
+            addArrangedSubview(titleLabel)
+            addArrangedSubview(amountLabel)
+            isLayoutMarginsRelativeArrangement = true
+            directionalLayoutMargins = NSDirectionalEdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0)
+            return
+        }
         let texts = UIStackView(arrangedSubviews: [titleLabel, amountLabel])
         texts.axis = .vertical
         texts.spacing = 4
         addArrangedSubview(texts)
 
-        if let action = line.action {
-            var configuration = UIButton.Configuration.debtAction(line, font: AppFont.semibold(15))
-            configuration.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16)
-            let button = UIButton(configuration: configuration)
-            button.accessibilityLabel = "\(action): \(line.title)"
-            button.addAction(UIAction { _ in onMark() }, for: .touchUpInside)
-            button.setContentHuggingPriority(.required, for: .horizontal)
-            button.setContentCompressionResistancePriority(.required, for: .horizontal)
-            button.heightAnchor.constraint(equalToConstant: 44).isActive = true
-            addArrangedSubview(button)
-        }
-        heightAnchor.constraint(greaterThanOrEqualToConstant: 72).isActive = true
+        var configuration = UIButton.Configuration.debtAction(line, font: AppFont.semibold(15))
+        configuration.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16)
+        let button = UIButton(configuration: configuration)
+        button.accessibilityLabel = "\(action): \(line.title)"
+        button.addAction(UIAction { _ in onMark() }, for: .touchUpInside)
+        button.setContentHuggingPriority(.required, for: .horizontal)
+        button.setContentCompressionResistancePriority(.required, for: .horizontal)
+        button.heightAnchor.constraint(equalToConstant: 44).isActive = true
+        addArrangedSubview(button)
+        heightAnchor.constraint(greaterThanOrEqualToConstant: 64).isActive = true
         addTopLine()
     }
 

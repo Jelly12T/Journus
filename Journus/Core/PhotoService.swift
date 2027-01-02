@@ -27,6 +27,12 @@ protocol PhotoServicing: AnyObject {
     func shareURL(of photo: Photo) async -> URL?
 }
 
+extension PhotoServicing {
+    func loosePhotos(of userID: String?) -> [Photo] {
+        all.filter { $0.tripID == nil && !$0.isDraft && ($0.authorID == nil || $0.authorID == userID) }
+    }
+}
+
 // MARK: - PhotoService
 
 final class PhotoService: PhotoServicing {

@@ -100,8 +100,8 @@ final class InviteViewModel {
         if picked == nil {
             picked = await router.askDisplayName()
         }
-        if saved == nil, let picked, let user = session.user {
-            session.user = User(id: user.id, displayName: picked)
+        if saved == nil, let picked {
+            session.user?.displayName = picked
         }
         return picked
     }

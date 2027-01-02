@@ -128,14 +128,14 @@
                 <constraint firstItem="Pho-Id-004" firstAttribute="top" secondItem="Pho-Id-001" secondAttribute="bottom" constant="10" id="Pho-Id-031"/>
                 <constraint firstItem="Pho-Id-004" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="Pho-Id-032"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Pho-Id-004" secondAttribute="trailing" id="Pho-Id-033"/>
-                <constraint firstItem="Pho-Id-004" firstAttribute="height" constant="500" priority="740" id="Pho-Id-034"/>
+                <constraint firstItem="Pho-Id-004" firstAttribute="height" secondItem="Pho-Id-004" secondAttribute="width" multiplier="500:390" priority="740" id="Pho-Id-034"/>
                 <constraint firstItem="Pho-Id-010" firstAttribute="top" secondItem="Pho-Id-004" secondAttribute="bottom" constant="16" id="Pho-Id-035"/>
                 <constraint firstItem="Pho-Id-010" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Pho-Id-036"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Pho-Id-010" secondAttribute="trailing" constant="20" id="Pho-Id-037"/>
                 <constraint firstItem="Pho-Id-011" firstAttribute="top" secondItem="Pho-Id-010" secondAttribute="bottom" relation="greaterThanOrEqual" constant="14" id="Pho-Id-038"/>
                 <constraint firstItem="Pho-Id-011" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="12" id="Pho-Id-039"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Pho-Id-011" secondAttribute="trailing" constant="12" id="Pho-Id-040"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Pho-Id-011" secondAttribute="bottom" constant="10" id="Pho-Id-041"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Pho-Id-011" secondAttribute="bottom" constant="6" id="Pho-Id-041"/>
             </constraints>
         </view>
     </objects>

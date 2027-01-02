@@ -46,8 +46,8 @@ final class DebtCardView: UIView {
         button.addAction(UIAction { [weak self] _ in self?.onMark?(line) }, for: .touchUpInside)
         button.heightAnchor.constraint(equalToConstant: 56).isActive = true
         [titleLabel, amountLabel, button].forEach(stackView.addArrangedSubview)
-        stackView.setCustomSpacing(6, after: titleLabel)
-        stackView.setCustomSpacing(20, after: amountLabel)
+        stackView.setCustomSpacing(2, after: titleLabel)
+        stackView.setCustomSpacing(14, after: amountLabel)
     }
 
     private func showSummary(_ summary: MoneyContent.Summary, lines: [MoneyContent.DebtLine]) {
@@ -60,7 +60,7 @@ final class DebtCardView: UIView {
         topRow.alignment = .center
         let texts = UIStackView(arrangedSubviews: [topRow, makeAmountLabel(summary.amount)])
         texts.axis = .vertical
-        texts.spacing = 6
+        texts.spacing = 2
 
         let control = TapView(content: texts)
         control.accessibilityLabel = "\(summary.title), \(summary.amount)"
@@ -68,7 +68,7 @@ final class DebtCardView: UIView {
         control.addAction(UIAction { [weak self] _ in self?.onToggle?() }, for: .touchUpInside)
         stackView.addArrangedSubview(control)
         guard summary.isOpen else { return }
-        stackView.setCustomSpacing(16, after: control)
+        stackView.setCustomSpacing(8, after: control)
         for line in lines {
             stackView.addArrangedSubview(DebtRowView(line: line) { [weak self] in self?.onMark?(line) })
         }

@@ -18,6 +18,7 @@
                 <outlet property="authorStackView" destination="Tri-Id-005" id="Tri-Id-050"/>
                 <outlet property="collectionView" destination="Tri-Id-006" id="Tri-Id-051"/>
                 <outlet property="headerStackView" destination="Tri-Id-060" id="Tri-Id-074"/>
+                <outlet property="recapBannerView" destination="Tri-Id-062" id="Tri-Id-162"/>
                 <outlet property="recapBoxView" destination="Tri-Id-061" id="Tri-Id-075"/>
                 <outlet property="noneLabel" destination="Tri-Id-007" id="Tri-Id-052"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="Tri-Id-053"/>
@@ -52,7 +53,7 @@
                         <constraint firstItem="Tri-Id-008" firstAttribute="centerY" secondItem="Tri-Id-001" secondAttribute="centerY" constant="-19" id="Tri-Id-012"/>
                         <constraint firstItem="Tri-Id-002" firstAttribute="top" secondItem="Tri-Id-008" secondAttribute="bottom" constant="14" id="Tri-Id-013"/>
                         <constraint firstItem="Tri-Id-002" firstAttribute="centerX" secondItem="Tri-Id-001" secondAttribute="centerX" id="Tri-Id-014"/>
-                        <constraint firstItem="Tri-Id-001" firstAttribute="height" constant="520" priority="740" id="Tri-Id-015"/>
+                        <constraint firstItem="Tri-Id-001" firstAttribute="height" secondItem="Tri-Id-001" secondAttribute="width" multiplier="520:366" priority="740" id="Tri-Id-015"/>
                     </constraints>
                     <connections>
                         <action selector="emptyControlTapped" destination="-1" eventType="touchUpInside" id="Tri-Id-016"/>
@@ -70,7 +71,7 @@
                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-062" customClass="RecapBannerView" customModule="Journus" customModuleProvider="target">
                                             <rect key="frame" x="12" y="16" width="369" height="116"/>
                                             <constraints>
-                                                <constraint firstItem="Tri-Id-062" firstAttribute="height" constant="116" id="Tri-Id-064"/>
+                                                <constraint firstItem="Tri-Id-062" firstAttribute="height" constant="176" id="Tri-Id-064"/>
                                             </constraints>
                                             <connections>
                                                 <action selector="recapBannerTapped" destination="-1" eventType="touchUpInside" id="Tri-Id-065"/>
@@ -79,10 +80,10 @@
                                     </subviews>
                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     <constraints>
-                                        <constraint firstItem="Tri-Id-062" firstAttribute="top" secondItem="Tri-Id-061" secondAttribute="top" constant="16" id="Tri-Id-066"/>
+                                        <constraint firstItem="Tri-Id-062" firstAttribute="top" secondItem="Tri-Id-061" secondAttribute="top" constant="10" id="Tri-Id-066"/>
                                         <constraint firstItem="Tri-Id-062" firstAttribute="leading" secondItem="Tri-Id-061" secondAttribute="leading" constant="12" id="Tri-Id-067"/>
                                         <constraint firstItem="Tri-Id-061" firstAttribute="trailing" secondItem="Tri-Id-062" secondAttribute="trailing" constant="12" id="Tri-Id-068"/>
-                                        <constraint firstItem="Tri-Id-061" firstAttribute="bottom" secondItem="Tri-Id-062" secondAttribute="bottom" id="Tri-Id-069"/>
+                                        <constraint firstItem="Tri-Id-061" firstAttribute="bottom" secondItem="Tri-Id-062" secondAttribute="bottom" constant="6" id="Tri-Id-069"/>
                                     </constraints>
                                 </view>
                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tri-Id-063">

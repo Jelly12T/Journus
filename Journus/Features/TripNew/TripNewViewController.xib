@@ -117,7 +117,9 @@
             <constraints>
                 <constraint firstItem="Tri-Id-001" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="7" id="Tri-Id-029"/>
                 <constraint firstItem="Tri-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="14" id="Tri-Id-030"/>
-                <constraint firstItem="Tri-Id-002" firstAttribute="top" secondItem="Tri-Id-001" secondAttribute="bottom" constant="30" id="Tri-Id-031"/>
+                <constraint firstItem="Tri-Id-002" firstAttribute="top" secondItem="Tri-Id-001" secondAttribute="bottom" constant="30" priority="740" id="Tri-Id-031"/>
+                <constraint firstItem="Tri-Id-002" firstAttribute="top" secondItem="Tri-Id-001" secondAttribute="bottom" relation="greaterThanOrEqual" constant="4" id="Tri-Id-055"/>
+                <constraint firstItem="Tri-Id-008" firstAttribute="top" secondItem="Tri-Id-007" secondAttribute="bottom" relation="greaterThanOrEqual" constant="8" id="Tri-Id-056"/>
                 <constraint firstItem="Tri-Id-002" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Tri-Id-032"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Tri-Id-002" secondAttribute="trailing" constant="20" id="Tri-Id-033"/>
                 <constraint firstItem="Tri-Id-003" firstAttribute="top" secondItem="Tri-Id-002" secondAttribute="bottom" constant="22" id="Tri-Id-034"/>

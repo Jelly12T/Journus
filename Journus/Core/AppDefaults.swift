@@ -1,7 +1,10 @@
 import Foundation
 
 enum AppDefaults {
+    // Chưa có, điền vào đây khi chốt
+    static let contactEmail: String? = nil
     static let tripNameMaxLength = 60
+    static let displayNameMaxLength = 40
     static let captionMaxLength = 200
     static let tipMaxLength = 200
     static let commentMaxLength = 500

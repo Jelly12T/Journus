@@ -29,8 +29,11 @@ final class LoginViewModel {
         Task {
             defer { loadingProvider = nil }
             do {
-                let user = try await dependency.services.auth.signIn(with: provider)
-                dependency.services.session.user = user
+                let services = dependency.services
+                var user = try await services.auth.signIn(with: provider)
+                let knownName = services.trips.trips.lazy.compactMap { $0.member(of: user.id)?.displayName }.first
+                user.displayName = knownName ?? user.displayName
+                services.session.user = user
                 router.openHome(with: dependency.with(HomeData(user: user)), invite: dependency.data.pendingInvite)
             } catch AuthError.cancelled {
             } catch AuthError.notConfigured {

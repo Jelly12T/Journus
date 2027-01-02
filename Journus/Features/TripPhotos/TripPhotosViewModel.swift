@@ -13,7 +13,7 @@ final class TripPhotosViewModel {
     @Published private(set) var sections: [PhotoSection] = []
     @Published private(set) var authors: [Author] = []
     @Published private(set) var isEmpty = true
-    @Published private(set) var hasRecap = false
+    @Published private(set) var recapPhotos: [Photo] = []
 
     private let dependency: Dependency<TripPhotosData>
     private let router: TripPhotosRouting
@@ -67,13 +67,17 @@ final class TripPhotosViewModel {
             trip: trip,
             likes: services.reactions.likeCounts
         )
-        hasRecap = trip.phase() == .finished && photos.contains { $0.visibility == .group }
+        recapPhotos = trip.phase() == .finished ? Self.recapPhotos(in: photos) : []
         prepareRecap()
+    }
+
+    private static func recapPhotos(in photos: [Photo]) -> [Photo] {
+        Array(photos.filter { $0.visibility == .group }.sorted { $0.takenAt < $1.takenAt }.prefix(4))
     }
 
     // Tìm đường sẵn để bấm vào là xem được ngay
     private func prepareRecap() {
-        guard hasRecap, routeTask == nil else { return }
+        guard !recapPhotos.isEmpty, routeTask == nil else { return }
         guard let recap = RecapSceneLoader(services: services).recap(ofTrip: dependency.data.tripID), recap.hasRoute else { return }
         routeTask = Task { [routes = services.routes] in _ = await routes.legs(of: recap) }
     }

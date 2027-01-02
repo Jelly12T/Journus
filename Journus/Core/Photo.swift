@@ -29,7 +29,7 @@ struct Photo: Codable, Identifiable {
     var tripID: UUID?
     var placeID: UUID?
     var isPlaceChosenByUser = false
-    let authorID: String?
+    var authorID: String?
     let takenAt: Date
     let timeZoneID: String
     let point: GeoPoint?

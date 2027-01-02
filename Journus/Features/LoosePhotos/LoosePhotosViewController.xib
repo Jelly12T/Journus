@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="LoosePhotosViewController" customModule="Journus" customModuleProvider="target">
+            <connections>
+                <outlet property="backButton" destination="Loo-Id-001" id="Loo-Id-050"/>
+                <outlet property="titleLabel" destination="Loo-Id-002" id="Loo-Id-051"/>
+                <outlet property="collectionView" destination="Loo-Id-010" id="Loo-Id-052"/>
+                <outlet property="emptyLabel" destination="Loo-Id-011" id="Loo-Id-053"/>
+                <outlet property="fadeView" destination="Loo-Id-012" id="Loo-Id-054"/>
+                <outlet property="barStackView" destination="Loo-Id-013" id="Loo-Id-055"/>
+                <outlet property="removeButton" destination="Loo-Id-014" id="Loo-Id-056"/>
+                <outlet property="moveButton" destination="Loo-Id-015" id="Loo-Id-057"/>
+                <outlet property="undoView" destination="Loo-Id-016" id="Loo-Id-058"/>
+                <outlet property="undoLabel" destination="Loo-Id-017" id="Loo-Id-059"/>
+                <outlet property="undoButton" destination="Loo-Id-018" id="Loo-Id-060"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="Loo-Id-061"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsVerticalScrollIndicator="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="Loo-Id-010">
+                    <rect key="frame" x="0" y="120" width="393" height="732"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <collectionViewFlowLayout key="collectionViewLayout" id="Loo-Id-019">
+                        <size key="itemSize" width="118" height="118"/>
+                    </collectionViewFlowLayout>
+                </collectionView>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Không còn ảnh lẻ nào" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Loo-Id-011">
+                    <rect key="frame" x="20" y="320" width="353" height="22"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <color key="textColor" name="TextSecondary"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Loo-Id-012" customClass="GradientView" customModule="Journus" customModuleProvider="target">
+                    <rect key="frame" x="0" y="702" width="393" height="150"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+                <stackView opaque="NO" contentMode="scaleToFill" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Loo-Id-013">
+                    <rect key="frame" x="20" y="752" width="353" height="60"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Loo-Id-014">
+                            <rect key="frame" x="0" y="0" width="60" height="60"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="60" id="Loo-Id-021"/>
+                                <constraint firstAttribute="height" constant="60" id="Loo-Id-022"/>
+                            </constraints>
+                            <state key="normal" title=""/>
+                            <connections>
+                                <action selector="removeButtonTapped" destination="-1" eventType="touchUpInside" id="Loo-Id-020"/>
+                            </connections>
+                        </button>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Loo-Id-015">
+                            <rect key="frame" x="70" y="0" width="283" height="60"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="60" id="Loo-Id-024"/>
+                            </constraints>
+                            <state key="normal" title=""/>
+                            <connections>
+                                <action selector="moveButtonTapped" destination="-1" eventType="touchUpInside" id="Loo-Id-023"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                </stackView>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Loo-Id-016">
+                    <rect key="frame" x="12" y="680" width="369" height="56"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Đã xoá 3 ảnh" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Loo-Id-017">
+                            <rect key="frame" x="20" y="18" width="240" height="20"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                            <color key="textColor" name="Ink"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Loo-Id-018">
+                            <rect key="frame" x="260" y="6" width="101" height="44"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="44" id="Loo-Id-026"/>
+                            </constraints>
+                            <state key="normal" title=""/>
+                            <connections>
+                                <action selector="undoButtonTapped" destination="-1" eventType="touchUpInside" id="Loo-Id-025"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstItem="Loo-Id-016" firstAttribute="height" constant="56" id="Loo-Id-027"/>
+                        <constraint firstItem="Loo-Id-017" firstAttribute="leading" secondItem="Loo-Id-016" secondAttribute="leading" constant="20" id="Loo-Id-028"/>
+                        <constraint firstItem="Loo-Id-017" firstAttribute="centerY" secondItem="Loo-Id-016" secondAttribute="centerY" id="Loo-Id-029"/>
+                        <constraint firstItem="Loo-Id-018" firstAttribute="leading" secondItem="Loo-Id-017" secondAttribute="trailing" relation="greaterThanOrEqual" constant="10" id="Loo-Id-030"/>
+                        <constraint firstItem="Loo-Id-018" firstAttribute="centerY" secondItem="Loo-Id-016" secondAttribute="centerY" id="Loo-Id-031"/>
+                        <constraint firstItem="Loo-Id-016" firstAttribute="trailing" secondItem="Loo-Id-018" secondAttribute="trailing" constant="8" id="Loo-Id-032"/>
+                    </constraints>
+                </view>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Loo-Id-001">
+                    <rect key="frame" x="14" y="66" width="44" height="44"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="44" id="Loo-Id-004"/>
+                        <constraint firstAttribute="height" constant="44" id="Loo-Id-005"/>
+                    </constraints>
+                    <state key="normal" title=""/>
+                    <connections>
+                        <action selector="backButtonTapped" destination="-1" eventType="touchUpInside" id="Loo-Id-003"/>
+                    </connections>
+                </button>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Ảnh lẻ" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Loo-Id-002">
+                    <rect key="frame" x="68" y="78" width="257" height="20"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <color key="textColor" name="Ink"/>
+                    <nil key="highlightedColor"/>
+                </label>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" name="Background"/>
+            <constraints>
+                <constraint firstItem="Loo-Id-001" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="7" id="Loo-Id-006"/>
+                <constraint firstItem="Loo-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="14" id="Loo-Id-007"/>
+                <constraint firstItem="Loo-Id-002" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="Loo-Id-008"/>
+                <constraint firstItem="Loo-Id-002" firstAttribute="centerY" secondItem="Loo-Id-001" secondAttribute="centerY" id="Loo-Id-009"/>
+                <constraint firstItem="Loo-Id-010" firstAttribute="top" secondItem="Loo-Id-001" secondAttribute="bottom" constant="10" id="Loo-Id-033"/>
+                <constraint firstItem="Loo-Id-010" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="Loo-Id-034"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Loo-Id-010" secondAttribute="trailing" id="Loo-Id-035"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="Loo-Id-010" secondAttribute="bottom" id="Loo-Id-036"/>
+                <constraint firstItem="Loo-Id-011" firstAttribute="top" secondItem="Loo-Id-001" secondAttribute="bottom" constant="210" id="Loo-Id-037"/>
+                <constraint firstItem="Loo-Id-011" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Loo-Id-038"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Loo-Id-011" secondAttribute="trailing" constant="20" id="Loo-Id-039"/>
+                <constraint firstItem="Loo-Id-012" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="Loo-Id-040"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Loo-Id-012" secondAttribute="trailing" id="Loo-Id-041"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="Loo-Id-012" secondAttribute="bottom" id="Loo-Id-042"/>
+                <constraint firstItem="Loo-Id-012" firstAttribute="height" constant="150" id="Loo-Id-043"/>
+                <constraint firstItem="Loo-Id-013" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Loo-Id-044"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Loo-Id-013" secondAttribute="trailing" constant="20" id="Loo-Id-045"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Loo-Id-013" secondAttribute="bottom" constant="6" id="Loo-Id-046"/>
+                <constraint firstItem="Loo-Id-016" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="12" id="Loo-Id-047"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Loo-Id-016" secondAttribute="trailing" constant="12" id="Loo-Id-048"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Loo-Id-016" secondAttribute="bottom" constant="82" id="Loo-Id-049"/>
+            </constraints>
+        </view>
+    </objects>
+    <resources>
+        <namedColor name="Background">
+            <color red="0.043137254901960784" green="0.043137254901960784" blue="0.054901960784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Ink">
+            <color red="0.9607843137254902" green="0.9607843137254902" blue="0.9686274509803922" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="TextSecondary">
+            <color red="0.6509803921568628" green="0.6509803921568628" blue="0.6862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>

@@ -111,7 +111,7 @@
                         <constraint firstItem="Inv-Id-003" firstAttribute="top" secondItem="Inv-Id-002" secondAttribute="top" constant="9" id="Inv-Id-032"/>
                         <constraint firstItem="Inv-Id-003" firstAttribute="leading" secondItem="Inv-Id-002" secondAttribute="leading" constant="12" id="Inv-Id-033"/>
                         <constraint firstItem="Inv-Id-002" firstAttribute="trailing" secondItem="Inv-Id-003" secondAttribute="trailing" constant="12" id="Inv-Id-034"/>
-                        <constraint firstItem="Inv-Id-003" firstAttribute="height" constant="540" priority="740" id="Inv-Id-035"/>
+                        <constraint firstItem="Inv-Id-003" firstAttribute="height" secondItem="Inv-Id-003" secondAttribute="width" multiplier="540:366" priority="740" id="Inv-Id-035"/>
                         <constraint firstItem="Inv-Id-010" firstAttribute="top" secondItem="Inv-Id-003" secondAttribute="bottom" constant="17" id="Inv-Id-036"/>
                         <constraint firstItem="Inv-Id-010" firstAttribute="leading" secondItem="Inv-Id-002" secondAttribute="leading" constant="21" id="Inv-Id-037"/>
                         <constraint firstItem="Inv-Id-010" firstAttribute="height" constant="44" id="Inv-Id-038"/>

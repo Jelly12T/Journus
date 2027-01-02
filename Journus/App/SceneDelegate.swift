@@ -72,7 +72,8 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 namer: PlaceNamer()
             ),
             invite: MockInviteService(session: session, trips: trips),
-            onboarding: OnboardingService()
+            onboarding: OnboardingService(),
+            notifications: NotificationSettingsStore()
         )
     }
 
@@ -104,7 +105,8 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         case .camera:
             openCamera()
         case .trip(let tripID, let photoID):
-            guard services.session.user != nil, services.trips.trips.contains(where: { $0.id == tripID }) else { return }
+            guard let user = services.session.user,
+                  services.trips.trips.contains(where: { $0.id == tripID && $0.isVisible(to: user.id) }) else { return }
             closeSheets()
             let data = TripData(tripID: tripID, focusPhotoID: photoID)
             TripRouter.show(with: Dependency(services: services, data: data), in: navigationController, animated: false)

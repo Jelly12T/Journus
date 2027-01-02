@@ -7,6 +7,8 @@ final class CameraViewController: UIViewController {
     @IBOutlet private weak var frameView: UIView!
     @IBOutlet private weak var previewView: CameraPreviewView!
     @IBOutlet private weak var accessView: UIView!
+    @IBOutlet private weak var accessIconView: UIImageView!
+    @IBOutlet private weak var accessTitleLabel: UILabel!
     @IBOutlet private weak var accessLabel: UILabel!
     @IBOutlet private weak var settingsButton: UIButton!
     @IBOutlet private weak var closeButton: UIButton!
@@ -14,6 +16,7 @@ final class CameraViewController: UIViewController {
     @IBOutlet private weak var flashButton: UIButton!
     @IBOutlet private weak var noticeLabel: UILabel!
     @IBOutlet private weak var libraryButton: UIButton!
+    @IBOutlet private weak var importButton: UIButton!
     @IBOutlet private weak var shutterButton: ShutterButton!
     @IBOutlet private weak var flipButton: UIButton!
     @IBOutlet private weak var hintLabel: UILabel!
@@ -92,7 +95,11 @@ final class CameraViewController: UIViewController {
         frameView.layer.cornerRadius = 44
         frameView.clipsToBounds = true
         previewView.attach(viewModel.camera.session)
-        accessLabel.font = AppFont.regular(16)
+        accessView.applyCardStyle(cornerRadius: 44)
+        accessIconView.backgroundColor = .soft
+        accessIconView.layer.cornerRadius = 42
+        accessIconView.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 30, weight: .medium)
+        accessLabel.font = AppFont.regular(17)
         noticeLabel.font = AppFont.semibold(15)
         hintLabel.font = AppFont.regular(15)
 
@@ -105,7 +112,9 @@ final class CameraViewController: UIViewController {
         libraryButton.configuration?.cornerStyle = .fixed
         libraryButton.configuration?.background.cornerRadius = 18
         libraryButton.accessibilityLabel = "Lấy ảnh có sẵn trong máy"
-        settingsButton.configuration = .capsule(title: "Mở Cài đặt", background: .white)
+        settingsButton.configuration = .capsule(title: "Mở Cài đặt")
+        settingsButton.configuration?.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 30, bottom: 0, trailing: 30)
+        importButton.configuration = .softCapsule(title: "Lấy ảnh từ máy", symbol: "photo")
 
         shutterButton.accessibilityLabel = "Chụp, giữ để quay video"
         let hold = UILongPressGestureRecognizer(target: self, action: #selector(shutterHeld))
@@ -118,13 +127,21 @@ final class CameraViewController: UIViewController {
     // MARK: - Content
 
     private func show(_ access: CameraViewModel.Access) {
-        accessView.isHidden = access == .ready || access == .waiting
+        let isOff = access == .denied || access == .unavailable
+        accessView.isHidden = !isOff
+        previewView.isHidden = isOff
+        frameView.backgroundColor = isOff ? .clear : .background
+        importButton.isHidden = !isOff
+        for control in [placeButton, flashButton, libraryButton, shutterButton, flipButton] as [UIView] {
+            control.isHidden = isOff
+        }
         settingsButton.isHidden = access != .denied
         shutterButton.isEnabled = access == .ready
         shutterButton.alpha = access == .ready ? 1 : 0.4
+        accessTitleLabel.setTitle(access == .denied ? "Máy ảnh đang tắt" : "Không mở được máy ảnh", size: 27, tracking: -0.03)
         accessLabel.text = access == .denied
-            ? "Journus chưa được dùng máy ảnh.\nBạn bật lại trong Cài đặt nhé."
-            : "Không mở được máy ảnh trên máy này."
+            ? "Bật Máy ảnh cho Journus trong Cài đặt."
+            : "Bạn vẫn lấy được ảnh có sẵn trong máy."
     }
 
     private func show(_ flashMode: AVCaptureDevice.FlashMode) {
@@ -140,8 +157,9 @@ final class CameraViewController: UIViewController {
     private func show(placeTitle: String, recordingStart: Date?) {
         let isRecording = recordingStart != nil
         shutterButton.setRecording(isRecording)
-        for button in [closeButton, flashButton, flipButton, libraryButton] {
-            button?.isHidden = isRecording
+        closeButton.isHidden = isRecording
+        for button in [flashButton, flipButton, libraryButton] {
+            button?.isHidden = isRecording || !accessView.isHidden
         }
         if let recordingStart {
             let seconds = max(0, Int(Date().timeIntervalSince(recordingStart)))

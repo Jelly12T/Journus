@@ -161,7 +161,7 @@
                 <constraint firstItem="Cam-Id-005" firstAttribute="top" secondItem="Cam-Id-003" secondAttribute="bottom" constant="20" id="Cam-Id-058"/>
                 <constraint firstItem="Cam-Id-005" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Cam-Id-059"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Cam-Id-005" secondAttribute="trailing" constant="20" id="Cam-Id-060"/>
-                <constraint firstItem="Cam-Id-005" firstAttribute="height" constant="466" priority="740" id="Cam-Id-061"/>
+                <constraint firstItem="Cam-Id-005" firstAttribute="height" secondItem="Cam-Id-005" secondAttribute="width" multiplier="466:350" priority="740" id="Cam-Id-061"/>
                 <constraint firstItem="Cam-Id-011" firstAttribute="top" secondItem="Cam-Id-005" secondAttribute="bottom" constant="16" id="Cam-Id-062"/>
                 <constraint firstItem="Cam-Id-011" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="Cam-Id-063"/>
                 <constraint firstItem="Cam-Id-012" firstAttribute="top" secondItem="Cam-Id-011" secondAttribute="bottom" constant="26" id="Cam-Id-064"/>

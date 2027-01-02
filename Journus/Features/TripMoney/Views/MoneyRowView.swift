@@ -14,7 +14,7 @@ final class MoneyRowView: UIStackView {
             let line = UIStackView(arrangedSubviews: [texts, makeUndoButton(onUndo)])
             line.spacing = 12
             line.alignment = .center
-            line.heightAnchor.constraint(greaterThanOrEqualToConstant: 72).isActive = true
+            line.heightAnchor.constraint(greaterThanOrEqualToConstant: 66).isActive = true
             addArrangedSubview(line)
         case .settlement(let isOpen, let canUndo):
             let control = makeControl(texts, row: row, hint: canUndo ? "Chạm để hiện nút Hoàn tác" : nil, onTap: onTap)
@@ -23,7 +23,7 @@ final class MoneyRowView: UIStackView {
             guard isOpen, canUndo else { break }
             let line = UIStackView(arrangedSubviews: [makeUndoButton(onUndo), UIView()])
             line.isLayoutMarginsRelativeArrangement = true
-            line.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 0, leading: 0, bottom: 16, trailing: 0)
+            line.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 0, leading: 0, bottom: 12, trailing: 0)
             addArrangedSubview(line)
         }
         addTopLine()
@@ -68,7 +68,7 @@ final class MoneyRowView: UIStackView {
         control.addAction(UIAction { _ in onTap() }, for: .touchUpInside)
         control.accessibilityLabel = "\(row.title), \(row.amount) đồng, \(row.detail)"
         control.accessibilityHint = hint
-        control.heightAnchor.constraint(greaterThanOrEqualToConstant: 72).isActive = true
+        control.heightAnchor.constraint(greaterThanOrEqualToConstant: 66).isActive = true
         return control
     }
 

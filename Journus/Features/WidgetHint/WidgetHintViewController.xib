@@ -51,7 +51,7 @@
                 <constraint firstItem="Wid-Id-001" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="17" id="Wid-Id-007"/>
                 <constraint firstItem="Wid-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="Wid-Id-008"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Wid-Id-001" secondAttribute="trailing" id="Wid-Id-009"/>
-                <constraint firstItem="Wid-Id-001" firstAttribute="height" constant="350" priority="740" id="Wid-Id-010"/>
+                <constraint firstItem="Wid-Id-001" firstAttribute="height" secondItem="Wid-Id-001" secondAttribute="width" multiplier="350:390" priority="740" id="Wid-Id-010"/>
                 <constraint firstItem="Wid-Id-002" firstAttribute="top" secondItem="Wid-Id-001" secondAttribute="bottom" constant="30" id="Wid-Id-011"/>
                 <constraint firstItem="Wid-Id-002" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="24" id="Wid-Id-012"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Wid-Id-002" secondAttribute="trailing" constant="24" id="Wid-Id-013"/>

@@ -2,13 +2,16 @@ import UIKit
 
 extension UIViewController {
 
-    func fitSheetToContent(width: CGFloat) {
+    func fitSheetToContent(width: CGFloat, bottomSpacing: CGFloat = 16) {
         let height = view.systemLayoutSizeFitting(
             CGSize(width: width, height: UIView.layoutFittingCompressedSize.height),
             withHorizontalFittingPriority: .required,
             verticalFittingPriority: .fittingSizeLevel
         ).height
-        sheetPresentationController?.detents = [.custom { _ in height }]
+        sheetPresentationController?.detents = [.custom { [weak self] _ in
+            let safeBottom = self?.presentingViewController?.view.safeAreaInsets.bottom ?? 0
+            return height - min(safeBottom, bottomSpacing)
+        }]
         applySheetStyle()
     }
 

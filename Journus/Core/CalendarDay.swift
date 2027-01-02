@@ -34,6 +34,12 @@ struct CalendarDay: Codable, Hashable, Comparable {
         return weekday == 1 ? "CN" : "T\(weekday)"
     }
 
+    var longText: String {
+        let names = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"]
+        let weekday = Calendar.gregorian(in: .gmt).component(.weekday, from: date(in: .gmt))
+        return "\(names[weekday - 1]) \(shortText)"
+    }
+
     func adding(days: Int) -> CalendarDay {
         let date = Calendar.gregorian(in: .gmt).date(byAdding: .day, value: days, to: date(in: .gmt))
         return date.map { CalendarDay(date: $0, timeZone: .gmt) } ?? self

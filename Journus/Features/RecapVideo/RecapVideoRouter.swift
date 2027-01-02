@@ -16,7 +16,7 @@ final class RecapVideoRouter: RecapVideoRouting {
         let viewModel = RecapVideoViewModel(dependency: dependency, router: router)
         let viewController = RecapVideoViewController(viewModel: viewModel)
         router.viewController = viewController
-        viewController.fitSheetToContent(width: width)
+        viewController.fitSheetToContent(width: width, bottomSpacing: 26)
         return viewController
     }
 

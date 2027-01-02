@@ -9,7 +9,7 @@ struct TripPhotosTests {
     @Test func opensAtChosenPhoto() async throws {
         let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: folder) }
-        let services = try makeServices(in: folder)
+        let services = try AppServices.testing(in: folder)
         let zone = TimeZone(identifier: "Asia/Ho_Chi_Minh") ?? .gmt
         let today = CalendarDay(date: Date(), timeZone: zone)
         let trip = Trip(
@@ -53,30 +53,5 @@ struct TripPhotosTests {
     private static func firstView<View: UIView>(_ type: View.Type, in root: UIView, where matches: (View) -> Bool) -> View? {
         if let view = root as? View, matches(view) { return view }
         return root.subviews.compactMap { firstView(type, in: $0, where: matches) }.first
-    }
-
-    private func makeServices(in folder: URL) throws -> AppServices {
-        let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
-        let session = SessionStore(defaults: defaults)
-        session.user = User(id: "me", displayName: "Lan")
-        let trips = TripStore(fileURL: folder.appending(path: "trips.json"))
-        let places = PlaceStore(fileURL: folder.appending(path: "places.json"))
-        let photos = PhotoService(session: session, folder: folder.appending(path: "photos"))
-        return AppServices(
-            auth: DevAuthService(),
-            session: session,
-            trips: trips,
-            places: places,
-            photos: photos,
-            reactions: ReactionStore(folder: folder),
-            expenses: ExpenseStore(folder: folder),
-            importer: PhotoImporter(),
-            placeSearch: ApplePlaceSearch(),
-            routes: AppleRouteFinder(fileURL: folder.appending(path: "routes.json")),
-            location: LocationService(),
-            capture: CaptureService(session: session, trips: trips, places: places, photos: photos, namer: PlaceNamer()),
-            invite: MockInviteService(session: session, trips: trips),
-            onboarding: OnboardingService(defaults: defaults)
-        )
     }
 }

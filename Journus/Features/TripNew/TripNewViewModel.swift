@@ -46,11 +46,19 @@ final class TripNewViewModel {
             let trip = Trip(name: tripName, dates: dates, members: [owner])
             do {
                 try dependency.services.trips.save(trip)
+                moveLoosePhotos(to: trip)
                 router.openTrip(with: dependency.with(TripData(tripID: trip.id, opensInvite: true)))
             } catch {
                 errorMessage = "Chưa lưu được chuyến. Bạn thử lại nhé."
             }
         }
+    }
+
+    private func moveLoosePhotos(to trip: Trip) {
+        let capture = dependency.services.capture
+        guard !dependency.data.loosePhotoIDs.isEmpty,
+              (try? capture.move(dependency.data.loosePhotoIDs, toTrip: trip.id)) != nil else { return }
+        Task { await capture.fillMissingNames() }
     }
 
     // MARK: - Owner
@@ -62,7 +70,7 @@ final class TripNewViewModel {
             return Member(userID: user.id, displayName: name, role: .owner)
         }
         guard let name = await router.askDisplayName() else { return nil }
-        session.user = User(id: user.id, displayName: name)
+        session.user?.displayName = name
         return Member(userID: user.id, displayName: name, role: .owner)
     }
 }

@@ -7,6 +7,7 @@ final class FeaturedTripView: UIControl {
 
     private let imageView = UIImageView()
     private let gradientView = GradientView()
+    private var gradientTopConstraint: NSLayoutConstraint?
     private let badgeButton = UIButton()
     private let nameLabel = UILabel()
     private let subtitleLabel = UILabel()
@@ -28,7 +29,6 @@ final class FeaturedTripView: UIControl {
         clipsToBounds = true
         imageView.contentMode = .scaleAspectFill
         imageView.clipsToBounds = true
-        gradientView.configure(from: .black.withAlphaComponent(0), to: .black.withAlphaComponent(0.6))
         badgeButton.isUserInteractionEnabled = false
         nameLabel.numberOfLines = 2
         subtitleLabel.font = AppFont.regular(16)
@@ -41,12 +41,13 @@ final class FeaturedTripView: UIControl {
             view.translatesAutoresizingMaskIntoConstraints = false
             addSubview(view)
         }
+        gradientTopConstraint = gradientView.topAnchor.constraint(equalTo: texts.topAnchor, constant: -90)
+        gradientTopConstraint?.isActive = true
         NSLayoutConstraint.activate([
             imageView.topAnchor.constraint(equalTo: topAnchor),
             imageView.bottomAnchor.constraint(equalTo: bottomAnchor),
             imageView.leadingAnchor.constraint(equalTo: leadingAnchor),
             imageView.trailingAnchor.constraint(equalTo: trailingAnchor),
-            gradientView.topAnchor.constraint(equalTo: texts.topAnchor, constant: -90),
             gradientView.bottomAnchor.constraint(equalTo: bottomAnchor),
             gradientView.leadingAnchor.constraint(equalTo: leadingAnchor),
             gradientView.trailingAnchor.constraint(equalTo: trailingAnchor),
@@ -70,6 +71,13 @@ final class FeaturedTripView: UIControl {
         let hasCover = item.cover != nil
         imageView.image = item.cover
         gradientView.isHidden = !hasCover
+        let isOngoing = item.phase.isOngoing
+        gradientTopConstraint?.constant = isOngoing ? -90 : -110
+        gradientView.configure(
+            from: .black.withAlphaComponent(0),
+            to: .black.withAlphaComponent(isOngoing ? 0.6 : 0.72),
+            end: isOngoing ? 1 : 0.7
+        )
         layer.borderWidth = hasCover ? 0 : 1
         nameLabel.textColor = hasCover ? .white : .ink
         subtitleLabel.textColor = hasCover ? .white : .textSecondary

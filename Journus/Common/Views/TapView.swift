@@ -12,7 +12,10 @@ final class TapView: UIControl {
         content.isUserInteractionEnabled = false
         content.translatesAutoresizingMaskIntoConstraints = false
         addSubview(content)
+        let topConstraint = content.topAnchor.constraint(equalTo: topAnchor)
+        topConstraint.priority = .defaultLow
         NSLayoutConstraint.activate([
+            topConstraint,
             content.centerYAnchor.constraint(equalTo: centerYAnchor),
             content.topAnchor.constraint(greaterThanOrEqualTo: topAnchor),
             content.leadingAnchor.constraint(equalTo: leadingAnchor),

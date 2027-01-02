@@ -8,6 +8,7 @@ final class PlaceEditViewModel {
 
     var name: String
     var tip: String
+    var isStay: Bool
     let days: [CalendarDay]
 
     private let dependency: Dependency<PlaceEditData>
@@ -23,6 +24,7 @@ final class PlaceEditViewModel {
         let place = dependency.data.place
         name = place.name
         tip = place.tip ?? ""
+        isStay = place.isStay
         day = place.day
         minute = place.minuteOfDay
         days = dependency.data.days
@@ -59,6 +61,7 @@ final class PlaceEditViewModel {
         }
         place.minuteOfDay = minute
         place.tip = tip.isEmpty ? nil : tip
+        place.isStay = isStay
         do {
             try places.save(place)
             router.close {}

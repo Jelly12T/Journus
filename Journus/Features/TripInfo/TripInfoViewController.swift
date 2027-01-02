@@ -56,7 +56,7 @@ final class TripInfoViewController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         // iOS 26 bỏ qua màu núm đặt trước khi màn hiện
-        [shareSwitch, viewLinkSwitch].forEach(updateThumb)
+        [shareSwitch, viewLinkSwitch].forEach { $0?.updateThumb() }
     }
 
     // MARK: - Actions
@@ -77,12 +77,12 @@ final class TripInfoViewController: UIViewController {
     }
 
     @IBAction private func shareSwitchChanged() {
-        updateThumb(of: shareSwitch)
+        shareSwitch.updateThumb()
         viewModel.setSharesPhotos(shareSwitch.isOn)
     }
 
     @IBAction private func viewLinkSwitchChanged() {
-        updateThumb(of: viewLinkSwitch)
+        viewLinkSwitch.updateThumb()
         viewModel.setViewLink(viewLinkSwitch.isOn)
     }
 
@@ -120,17 +120,12 @@ final class TripInfoViewController: UIViewController {
             card?.applyCardStyle(cornerRadius: 34)
             card?.clipsToBounds = true
         }
-        shareSwitch.onTintColor = .ink
+        shareSwitch.applyInkStyle()
         shareSwitch.accessibilityLabel = shareTitleLabel.text
-        viewLinkSwitch.onTintColor = .ink
+        viewLinkSwitch.applyInkStyle()
         viewLinkSwitch.accessibilityLabel = viewLinkTitleLabel.text
         dateControl.isAccessibilityElement = true
         scrollView.keyboardDismissMode = .onDrag
-    }
-
-    // Công tắc bật có nền sáng nên núm phải tối
-    private func updateThumb(of control: UISwitch) {
-        control.thumbTintColor = control.isOn ? .onInk : .ink
     }
 
     // MARK: - Content
@@ -157,7 +152,7 @@ final class TripInfoViewController: UIViewController {
         viewLinkView.isHidden = !isOwner
         viewLinkSwitch.setOn(trip.isViewLinkOn, animated: false)
         viewLinkButtonView.isHidden = !isOwner || !trip.isViewLinkOn
-        [shareSwitch, viewLinkSwitch].forEach(updateThumb)
+        [shareSwitch, viewLinkSwitch].forEach { $0?.updateThumb() }
         exitButton.configuration = .text(viewModel.exitTitle(for: trip), foreground: .danger)
     }
 }

@@ -8,7 +8,7 @@ final class DevAuthService: AuthServicing {
         case .apple:
             try await realService.signIn(with: .apple)
         case .google:
-            User(id: "dev-google", displayName: "Dev")
+            User(id: "dev-google", displayName: "Dev", provider: .google)
         }
     }
 }

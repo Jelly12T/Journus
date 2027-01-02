@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="AccountViewController" customModule="Journus" customModuleProvider="target">
+            <connections>
+                <outlet property="backButton" destination="Acc-Id-001" id="Acc-Id-077"/>
+                <outlet property="titleLabel" destination="Acc-Id-002" id="Acc-Id-078"/>
+                <outlet property="scrollView" destination="Acc-Id-010" id="Acc-Id-079"/>
+                <outlet property="profileCardView" destination="Acc-Id-012" id="Acc-Id-080"/>
+                <outlet property="avatarView" destination="Acc-Id-013" id="Acc-Id-081"/>
+                <outlet property="nameField" destination="Acc-Id-014" id="Acc-Id-082"/>
+                <outlet property="providerLabel" destination="Acc-Id-015" id="Acc-Id-083"/>
+                <outlet property="notificationTitleLabel" destination="Acc-Id-017" id="Acc-Id-084"/>
+                <outlet property="switchesCardView" destination="Acc-Id-018" id="Acc-Id-085"/>
+                <outlet property="switchStackView" destination="Acc-Id-019" id="Acc-Id-086"/>
+                <outlet property="linksCardView" destination="Acc-Id-020" id="Acc-Id-087"/>
+                <outlet property="linkStackView" destination="Acc-Id-021" id="Acc-Id-088"/>
+                <outlet property="signOutButton" destination="Acc-Id-023" id="Acc-Id-089"/>
+                <outlet property="deleteButton" destination="Acc-Id-024" id="Acc-Id-090"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="Acc-Id-091"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Acc-Id-010">
+                    <rect key="frame" x="0" y="120" width="393" height="732"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Acc-Id-012">
+                            <rect key="frame" x="12" y="0" width="369" height="84"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="L" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Acc-Id-013" customClass="AvatarView" customModule="Journus" customModuleProvider="target">
+                                    <rect key="frame" x="14" y="12" width="60" height="60"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="60" id="Acc-Id-029"/>
+                                        <constraint firstAttribute="height" constant="60" id="Acc-Id-030"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                                    <color key="textColor" name="Ink"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" textAlignment="natural" minimumFontSize="17" placeholder="Tên của bạn" translatesAutoresizingMaskIntoConstraints="NO" id="Acc-Id-014">
+                                    <rect key="frame" x="88" y="12" width="233" height="44"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="44" id="Acc-Id-026"/>
+                                    </constraints>
+                                    <color key="textColor" name="Ink"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                                    <textInputTraits key="textInputTraits" autocapitalizationType="words" returnKeyType="done" textContentType="name"/>
+                                </textField>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Đăng nhập bằng Apple" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Acc-Id-015">
+                                    <rect key="frame" x="88" y="52" width="233" height="20"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <color key="textColor" name="TextSecondary"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="pencil" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Acc-Id-016">
+                                    <rect key="frame" x="331" y="32" width="20" height="20"/>
+                                    <color key="tintColor" name="TextSecondary"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="20" id="Acc-Id-027"/>
+                                        <constraint firstAttribute="height" constant="20" id="Acc-Id-028"/>
+                                    </constraints>
+                                </imageView>
+                            </subviews>
+                            <color key="backgroundColor" name="Card"/>
+                            <constraints>
+                                <constraint firstItem="Acc-Id-013" firstAttribute="leading" secondItem="Acc-Id-012" secondAttribute="leading" constant="14" id="Acc-Id-031"/>
+                                <constraint firstItem="Acc-Id-013" firstAttribute="centerY" secondItem="Acc-Id-012" secondAttribute="centerY" id="Acc-Id-032"/>
+                                <constraint firstItem="Acc-Id-014" firstAttribute="top" secondItem="Acc-Id-012" secondAttribute="top" constant="12" id="Acc-Id-033"/>
+                                <constraint firstItem="Acc-Id-014" firstAttribute="leading" secondItem="Acc-Id-013" secondAttribute="trailing" constant="14" id="Acc-Id-034"/>
+                                <constraint firstItem="Acc-Id-015" firstAttribute="top" secondItem="Acc-Id-014" secondAttribute="bottom" constant="-4" id="Acc-Id-035"/>
+                                <constraint firstItem="Acc-Id-015" firstAttribute="leading" secondItem="Acc-Id-014" secondAttribute="leading" id="Acc-Id-036"/>
+                                <constraint firstItem="Acc-Id-015" firstAttribute="trailing" secondItem="Acc-Id-014" secondAttribute="trailing" id="Acc-Id-037"/>
+                                <constraint firstItem="Acc-Id-015" firstAttribute="height" constant="20" id="Acc-Id-038"/>
+                                <constraint firstItem="Acc-Id-012" firstAttribute="bottom" secondItem="Acc-Id-015" secondAttribute="bottom" constant="12" id="Acc-Id-039"/>
+                                <constraint firstItem="Acc-Id-016" firstAttribute="leading" secondItem="Acc-Id-014" secondAttribute="trailing" constant="14" id="Acc-Id-040"/>
+                                <constraint firstItem="Acc-Id-016" firstAttribute="centerY" secondItem="Acc-Id-012" secondAttribute="centerY" id="Acc-Id-041"/>
+                                <constraint firstItem="Acc-Id-012" firstAttribute="trailing" secondItem="Acc-Id-016" secondAttribute="trailing" constant="18" id="Acc-Id-042"/>
+                            </constraints>
+                        </view>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Thông báo" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Acc-Id-017">
+                            <rect key="frame" x="28" y="100" width="337" height="20"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                            <color key="textColor" name="TextSecondary"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Acc-Id-018">
+                            <rect key="frame" x="12" y="127" width="369" height="220"/>
+                            <subviews>
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="0" translatesAutoresizingMaskIntoConstraints="NO" id="Acc-Id-019">
+                                    <rect key="frame" x="16" y="2" width="337" height="216"/>
+                                </stackView>
+                            </subviews>
+                            <color key="backgroundColor" name="Card"/>
+                            <constraints>
+                                <constraint firstItem="Acc-Id-019" firstAttribute="top" secondItem="Acc-Id-018" secondAttribute="top" constant="2" id="Acc-Id-047"/>
+                                <constraint firstItem="Acc-Id-019" firstAttribute="leading" secondItem="Acc-Id-018" secondAttribute="leading" constant="16" id="Acc-Id-048"/>
+                                <constraint firstItem="Acc-Id-018" firstAttribute="trailing" secondItem="Acc-Id-019" secondAttribute="trailing" constant="16" id="Acc-Id-049"/>
+                                <constraint firstItem="Acc-Id-018" firstAttribute="bottom" secondItem="Acc-Id-019" secondAttribute="bottom" constant="2" id="Acc-Id-050"/>
+                            </constraints>
+                        </view>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Acc-Id-020">
+                            <rect key="frame" x="12" y="359" width="369" height="178"/>
+                            <subviews>
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="0" translatesAutoresizingMaskIntoConstraints="NO" id="Acc-Id-021">
+                                    <rect key="frame" x="16" y="2" width="337" height="174"/>
+                                </stackView>
+                            </subviews>
+                            <color key="backgroundColor" name="Card"/>
+                            <constraints>
+                                <constraint firstItem="Acc-Id-021" firstAttribute="top" secondItem="Acc-Id-020" secondAttribute="top" constant="2" id="Acc-Id-051"/>
+                                <constraint firstItem="Acc-Id-021" firstAttribute="leading" secondItem="Acc-Id-020" secondAttribute="leading" constant="16" id="Acc-Id-052"/>
+                                <constraint firstItem="Acc-Id-020" firstAttribute="trailing" secondItem="Acc-Id-021" secondAttribute="trailing" constant="16" id="Acc-Id-053"/>
+                                <constraint firstItem="Acc-Id-020" firstAttribute="bottom" secondItem="Acc-Id-021" secondAttribute="bottom" constant="2" id="Acc-Id-054"/>
+                            </constraints>
+                        </view>
+                        <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Acc-Id-022">
+                            <rect key="frame" x="12" y="560" width="369" height="54"/>
+                            <subviews>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Acc-Id-023">
+                                    <rect key="frame" x="0" y="0" width="180" height="54"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="54" id="Acc-Id-044"/>
+                                    </constraints>
+                                    <state key="normal" title=""/>
+                                    <connections>
+                                        <action selector="signOutButtonTapped" destination="-1" eventType="touchUpInside" id="Acc-Id-043"/>
+                                    </connections>
+                                </button>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Acc-Id-024">
+                                    <rect key="frame" x="188" y="0" width="181" height="54"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="54" id="Acc-Id-046"/>
+                                    </constraints>
+                                    <state key="normal" title=""/>
+                                    <connections>
+                                        <action selector="deleteButtonTapped" destination="-1" eventType="touchUpInside" id="Acc-Id-045"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="Acc-Id-012" firstAttribute="top" secondItem="Acc-Id-010" secondAttribute="top" id="Acc-Id-055"/>
+                        <constraint firstItem="Acc-Id-012" firstAttribute="leading" secondItem="Acc-Id-010" secondAttribute="leading" constant="12" id="Acc-Id-056"/>
+                        <constraint firstItem="Acc-Id-010" firstAttribute="trailing" secondItem="Acc-Id-012" secondAttribute="trailing" constant="12" id="Acc-Id-057"/>
+                        <constraint firstItem="Acc-Id-012" firstAttribute="width" secondItem="Acc-Id-010" secondAttribute="width" constant="-24" id="Acc-Id-058"/>
+                        <constraint firstItem="Acc-Id-017" firstAttribute="top" secondItem="Acc-Id-012" secondAttribute="bottom" constant="16" id="Acc-Id-059"/>
+                        <constraint firstItem="Acc-Id-017" firstAttribute="leading" secondItem="Acc-Id-010" secondAttribute="leading" constant="28" id="Acc-Id-060"/>
+                        <constraint firstItem="Acc-Id-017" firstAttribute="trailing" secondItem="Acc-Id-012" secondAttribute="trailing" id="Acc-Id-061"/>
+                        <constraint firstItem="Acc-Id-017" firstAttribute="height" constant="20" id="Acc-Id-062"/>
+                        <constraint firstItem="Acc-Id-018" firstAttribute="top" secondItem="Acc-Id-017" secondAttribute="bottom" constant="7" id="Acc-Id-063"/>
+                        <constraint firstItem="Acc-Id-018" firstAttribute="leading" secondItem="Acc-Id-012" secondAttribute="leading" id="Acc-Id-064"/>
+                        <constraint firstItem="Acc-Id-018" firstAttribute="trailing" secondItem="Acc-Id-012" secondAttribute="trailing" id="Acc-Id-065"/>
+                        <constraint firstItem="Acc-Id-020" firstAttribute="leading" secondItem="Acc-Id-012" secondAttribute="leading" id="Acc-Id-066"/>
+                        <constraint firstItem="Acc-Id-020" firstAttribute="trailing" secondItem="Acc-Id-012" secondAttribute="trailing" id="Acc-Id-067"/>
+                        <constraint firstItem="Acc-Id-022" firstAttribute="leading" secondItem="Acc-Id-012" secondAttribute="leading" id="Acc-Id-068"/>
+                        <constraint firstItem="Acc-Id-022" firstAttribute="trailing" secondItem="Acc-Id-012" secondAttribute="trailing" id="Acc-Id-069"/>
+                        <constraint firstItem="Acc-Id-020" firstAttribute="top" secondItem="Acc-Id-018" secondAttribute="bottom" constant="12" id="Acc-Id-070"/>
+                        <constraint firstItem="Acc-Id-022" firstAttribute="top" secondItem="Acc-Id-020" secondAttribute="bottom" constant="12" id="Acc-Id-071"/>
+                        <constraint firstItem="Acc-Id-010" firstAttribute="bottom" secondItem="Acc-Id-022" secondAttribute="bottom" constant="40" id="Acc-Id-072"/>
+                    </constraints>
+                </scrollView>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Acc-Id-001">
+                    <rect key="frame" x="14" y="66" width="44" height="44"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="44" id="Acc-Id-004"/>
+                        <constraint firstAttribute="height" constant="44" id="Acc-Id-005"/>
+                    </constraints>
+                    <state key="normal" title=""/>
+                    <connections>
+                        <action selector="backButtonTapped" destination="-1" eventType="touchUpInside" id="Acc-Id-003"/>
+                    </connections>
+                </button>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Tài khoản" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Acc-Id-002">
+                    <rect key="frame" x="68" y="78" width="257" height="20"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <color key="textColor" name="Ink"/>
+                    <nil key="highlightedColor"/>
+                </label>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" name="Background"/>
+            <constraints>
+                <constraint firstItem="Acc-Id-001" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="7" id="Acc-Id-006"/>
+                <constraint firstItem="Acc-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="14" id="Acc-Id-007"/>
+                <constraint firstItem="Acc-Id-002" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="Acc-Id-008"/>
+                <constraint firstItem="Acc-Id-002" firstAttribute="centerY" secondItem="Acc-Id-001" secondAttribute="centerY" id="Acc-Id-009"/>
+                <constraint firstItem="Acc-Id-010" firstAttribute="top" secondItem="Acc-Id-001" secondAttribute="bottom" constant="10" id="Acc-Id-073"/>
+                <constraint firstItem="Acc-Id-010" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="Acc-Id-074"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Acc-Id-010" secondAttribute="trailing" id="Acc-Id-075"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="bottom" secondItem="Acc-Id-010" secondAttribute="bottom" id="Acc-Id-076"/>
+            </constraints>
+        </view>
+    </objects>
+    <resources>
+        <namedColor name="Background">
+            <color red="0.043137254901960784" green="0.043137254901960784" blue="0.054901960784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Card">
+            <color red="1.0" green="1.0" blue="1.0" alpha="0.09" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Ink">
+            <color red="0.9607843137254902" green="0.9607843137254902" blue="0.9686274509803922" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="TextSecondary">
+            <color red="0.6509803921568628" green="0.6509803921568628" blue="0.6862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>

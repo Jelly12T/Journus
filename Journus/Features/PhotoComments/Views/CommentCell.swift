@@ -25,6 +25,7 @@ final class CommentCell: UITableViewCell {
         selectionStyle = .none
         nameLabel.font = AppFont.medium(14)
         nameLabel.textColor = .textSecondary
+        nameLabel.setContentHuggingPriority(.required, for: .vertical)
         commentLabel.font = AppFont.regular(17)
         commentLabel.textColor = .ink
         commentLabel.numberOfLines = 0

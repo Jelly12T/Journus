@@ -6,6 +6,8 @@ protocol HomeRouting: AnyObject {
     func openTrip(with dependency: Dependency<TripData>)
     func openExitTrip(with dependency: Dependency<ExitTripData>)
     func openCamera(with dependency: Dependency<CameraData>)
+    func openLoosePhotos(with dependency: Dependency<LoosePhotosData>)
+    func openAccount(with dependency: Dependency<AccountData>)
 }
 
 final class HomeRouter: HomeRouting {
@@ -53,6 +55,14 @@ final class HomeRouter: HomeRouting {
 
     func openCamera(with dependency: Dependency<CameraData>) {
         viewController?.present(CameraRouter.build(with: dependency), animated: true)
+    }
+
+    func openLoosePhotos(with dependency: Dependency<LoosePhotosData>) {
+        push(LoosePhotosRouter.build(with: dependency))
+    }
+
+    func openAccount(with dependency: Dependency<AccountData>) {
+        push(AccountRouter.build(with: dependency))
     }
 
     private func push(_ screen: UIViewController) {

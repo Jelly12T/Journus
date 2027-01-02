@@ -84,6 +84,7 @@ final class LoginViewController: UIViewController {
             .underlineStyle: NSUnderlineStyle.single.rawValue
         ]))
         configuration.baseForegroundColor = .white
+        configuration.titleLineBreakMode = .byTruncatingTail
         configuration.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4)
         return configuration
     }

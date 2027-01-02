@@ -89,7 +89,7 @@
                                                 <constraint firstItem="Imp-Id-016" firstAttribute="centerY" secondItem="Imp-Id-008" secondAttribute="centerY" id="Imp-Id-022"/>
                                                 <constraint firstItem="Imp-Id-011" firstAttribute="leading" secondItem="Imp-Id-016" secondAttribute="trailing" constant="10" id="Imp-Id-023"/>
                                                 <constraint firstItem="Imp-Id-011" firstAttribute="centerY" secondItem="Imp-Id-008" secondAttribute="centerY" id="Imp-Id-024"/>
-                                                <constraint firstItem="Imp-Id-008" firstAttribute="trailing" secondItem="Imp-Id-011" secondAttribute="trailing" constant="16" id="Imp-Id-025"/>
+                                                <constraint firstItem="Imp-Id-008" firstAttribute="trailing" secondItem="Imp-Id-011" secondAttribute="trailing" constant="10" id="Imp-Id-025"/>
                                             </constraints>
                                         </view>
                                     </subviews>
@@ -105,7 +105,7 @@
                         </stackView>
                     </subviews>
                     <constraints>
-                        <constraint firstItem="Imp-Id-005" firstAttribute="top" secondItem="Imp-Id-004" secondAttribute="top" constant="14" id="Imp-Id-030"/>
+                        <constraint firstItem="Imp-Id-005" firstAttribute="top" secondItem="Imp-Id-004" secondAttribute="top" constant="12" id="Imp-Id-030"/>
                         <constraint firstItem="Imp-Id-005" firstAttribute="leading" secondItem="Imp-Id-004" secondAttribute="leading" constant="20" id="Imp-Id-031"/>
                         <constraint firstItem="Imp-Id-004" firstAttribute="trailing" secondItem="Imp-Id-005" secondAttribute="trailing" constant="20" id="Imp-Id-032"/>
                         <constraint firstItem="Imp-Id-005" firstAttribute="width" secondItem="Imp-Id-004" secondAttribute="width" constant="-40" id="Imp-Id-033"/>

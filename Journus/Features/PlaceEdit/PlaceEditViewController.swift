@@ -3,6 +3,7 @@ import UIKit
 
 final class PlaceEditViewController: UIViewController {
 
+    @IBOutlet private weak var fieldStackView: UIStackView!
     @IBOutlet private weak var nameField: UITextField!
     @IBOutlet private weak var dayStripView: DayStripView!
     @IBOutlet private weak var timeView: UIView!
@@ -11,6 +12,7 @@ final class PlaceEditViewController: UIViewController {
     @IBOutlet private weak var timeLabel: UILabel!
     @IBOutlet private weak var laterButton: UIButton!
     @IBOutlet private weak var tipField: UITextField!
+    @IBOutlet private weak var stayView: SwitchRowView!
     @IBOutlet private weak var removeButton: UIButton!
     @IBOutlet private weak var doneButton: UIButton!
 
@@ -34,6 +36,11 @@ final class PlaceEditViewController: UIViewController {
         setUpFields()
         setUpButtons()
         bindViewModel()
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        stayView.updateThumb()
     }
 
     // MARK: - Actions
@@ -81,6 +88,12 @@ final class PlaceEditViewController: UIViewController {
         timeView.layer.cornerRadius = 24
         timeTitleLabel.font = AppFont.regular(17)
         timeLabel.font = AppFont.mono(19)
+        fieldStackView.setCustomSpacing(12, after: nameField)
+        fieldStackView.setCustomSpacing(10, after: dayStripView)
+        stayView.configure(title: "Đây là chỗ ở", hint: "Ẩn khỏi hồi ức và link xem", isOn: viewModel.isStay) { [weak self] in
+            self?.view.endEditing(true)
+            self?.viewModel.isStay = $0
+        }
     }
 
     private func setUpButtons() {

@@ -61,7 +61,7 @@
                 <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-023">
                     <rect key="frame" x="0" y="130" width="393" height="300"/>
                     <subviews>
-                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-022">
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-022">
                             <rect key="frame" x="20" y="0" width="353" height="216"/>
                             <subviews>
                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="firstBaseline" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-008">
@@ -119,7 +119,7 @@
                                         <action selector="splitControlTapped" destination="-1" eventType="touchUpInside" id="Exp-Id-015"/>
                                     </connections>
                                 </view>
-                                <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-021">
+                                <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-021">
                                     <rect key="frame" x="0" y="224" width="353" height="190"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Ai trả?" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Exp-Id-017">
@@ -196,23 +196,23 @@
                 <constraint firstItem="Exp-Id-023" firstAttribute="trailing" secondItem="Exp-Id-022" secondAttribute="trailing" constant="20" id="Exp-Id-047"/>
                 <constraint firstItem="Exp-Id-023" firstAttribute="bottom" secondItem="Exp-Id-022" secondAttribute="bottom" id="Exp-Id-048"/>
                 <constraint firstItem="Exp-Id-022" firstAttribute="width" secondItem="Exp-Id-023" secondAttribute="width" constant="-40" id="Exp-Id-049"/>
-                <constraint firstItem="Exp-Id-008" firstAttribute="height" constant="84" id="Exp-Id-050"/>
+                <constraint firstItem="Exp-Id-008" firstAttribute="height" constant="80" id="Exp-Id-050"/>
                 <constraint firstItem="Exp-Id-010" firstAttribute="height" constant="56" id="Exp-Id-051"/>
-                <constraint firstItem="Exp-Id-016" firstAttribute="height" relation="greaterThanOrEqual" constant="72" id="Exp-Id-052"/>
-                <constraint firstItem="Exp-Id-016" firstAttribute="height" constant="72" priority="700" id="Exp-Id-053"/>
+                <constraint firstItem="Exp-Id-016" firstAttribute="height" relation="greaterThanOrEqual" constant="64" id="Exp-Id-052"/>
+                <constraint firstItem="Exp-Id-016" firstAttribute="height" constant="64" priority="700" id="Exp-Id-053"/>
                 <constraint firstItem="Exp-Id-013" firstAttribute="leading" secondItem="Exp-Id-016" secondAttribute="leading" constant="20" id="Exp-Id-054"/>
                 <constraint firstItem="Exp-Id-013" firstAttribute="centerY" secondItem="Exp-Id-016" secondAttribute="centerY" id="Exp-Id-055"/>
                 <constraint firstItem="Exp-Id-013" firstAttribute="top" relation="greaterThanOrEqual" secondItem="Exp-Id-016" secondAttribute="top" constant="10" id="Exp-Id-056"/>
                 <constraint firstItem="Exp-Id-014" firstAttribute="leading" secondItem="Exp-Id-013" secondAttribute="trailing" constant="10" id="Exp-Id-057"/>
-                <constraint firstItem="Exp-Id-016" firstAttribute="trailing" secondItem="Exp-Id-014" secondAttribute="trailing" constant="18" id="Exp-Id-058"/>
+                <constraint firstItem="Exp-Id-016" firstAttribute="trailing" secondItem="Exp-Id-014" secondAttribute="trailing" constant="16" id="Exp-Id-058"/>
                 <constraint firstItem="Exp-Id-014" firstAttribute="centerY" secondItem="Exp-Id-016" secondAttribute="centerY" id="Exp-Id-059"/>
                 <constraint firstItem="Exp-Id-014" firstAttribute="width" constant="18" id="Exp-Id-060"/>
                 <constraint firstItem="Exp-Id-014" firstAttribute="height" constant="16" id="Exp-Id-061"/>
                 <constraint firstItem="Exp-Id-028" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="14" id="Exp-Id-062"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Exp-Id-028" secondAttribute="trailing" constant="14" id="Exp-Id-063"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Exp-Id-028" secondAttribute="bottom" constant="10" id="Exp-Id-064"/>
-                <constraint firstItem="Exp-Id-024" firstAttribute="height" constant="36" id="Exp-Id-065"/>
-                <constraint firstItem="Exp-Id-025" firstAttribute="height" constant="264" priority="730" id="Exp-Id-066"/>
+                <constraint firstItem="Exp-Id-024" firstAttribute="height" constant="26" id="Exp-Id-065"/>
+                <constraint firstItem="Exp-Id-025" firstAttribute="height" constant="258" priority="730" id="Exp-Id-066"/>
                 <constraint firstItem="Exp-Id-027" firstAttribute="height" constant="60" id="Exp-Id-067"/>
                 <constraint firstItem="Exp-Id-029" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Exp-Id-068"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Exp-Id-029" secondAttribute="trailing" constant="20" id="Exp-Id-069"/>

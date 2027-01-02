@@ -19,7 +19,7 @@ extension Trip {
     var activeMembers: [Member] { members.filter { $0.leftAt == nil } }
 
     func isVisible(to userID: String?) -> Bool {
-        guard let member = member(of: userID) else { return true }
+        guard let member = member(of: userID) else { return false }
         return member.leftAt == nil
     }
 

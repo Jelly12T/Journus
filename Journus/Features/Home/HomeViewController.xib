@@ -13,6 +13,8 @@
             <connections>
                 <outlet property="titleLabel" destination="Hom-Id-001" id="Hom-Id-084"/>
                 <outlet property="addButton" destination="Hom-Id-002" id="Hom-Id-085"/>
+                <outlet property="accountButton" destination="Hom-Id-101" id="Hom-Id-110"/>
+                <outlet property="looseButton" destination="Hom-Id-105" id="Hom-Id-111"/>
                 <outlet property="emptyView" destination="Hom-Id-003" id="Hom-Id-086"/>
                 <outlet property="emptyCardView" destination="Hom-Id-004" id="Hom-Id-087"/>
                 <outlet property="emptyGradientView" destination="Hom-Id-005" id="Hom-Id-088"/>
@@ -108,13 +110,23 @@
                             <color key="textColor" name="TextSecondary"/>
                             <nil key="highlightedColor"/>
                         </label>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Hom-Id-105">
+                    <rect key="frame" x="120" y="646" width="153" height="40"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="40" id="Hom-Id-106"/>
+                    </constraints>
+                    <state key="normal" title=""/>
+                    <connections>
+                        <action selector="looseButtonTapped" destination="-1" eventType="touchUpInside" id="Hom-Id-107"/>
+                    </connections>
+                </button>
                     </subviews>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
                         <constraint firstItem="Hom-Id-004" firstAttribute="top" secondItem="Hom-Id-003" secondAttribute="top" id="Hom-Id-035"/>
                         <constraint firstItem="Hom-Id-004" firstAttribute="leading" secondItem="Hom-Id-003" secondAttribute="leading" constant="12" id="Hom-Id-036"/>
                         <constraint firstItem="Hom-Id-003" firstAttribute="trailing" secondItem="Hom-Id-004" secondAttribute="trailing" constant="12" id="Hom-Id-037"/>
-                        <constraint firstItem="Hom-Id-004" firstAttribute="height" constant="494" priority="740" id="Hom-Id-038"/>
+                        <constraint firstItem="Hom-Id-004" firstAttribute="height" secondItem="Hom-Id-004" secondAttribute="width" multiplier="494:366" priority="740" id="Hom-Id-038"/>
                         <constraint firstItem="Hom-Id-008" firstAttribute="top" secondItem="Hom-Id-004" secondAttribute="bottom" constant="28" id="Hom-Id-039"/>
                         <constraint firstItem="Hom-Id-008" firstAttribute="leading" secondItem="Hom-Id-003" secondAttribute="leading" constant="20" id="Hom-Id-040"/>
                         <constraint firstItem="Hom-Id-003" firstAttribute="trailing" secondItem="Hom-Id-008" secondAttribute="trailing" constant="20" id="Hom-Id-041"/>
@@ -125,7 +137,10 @@
                         <constraint firstItem="Hom-Id-010" firstAttribute="leading" secondItem="Hom-Id-003" secondAttribute="leading" constant="20" id="Hom-Id-046"/>
                         <constraint firstItem="Hom-Id-003" firstAttribute="trailing" secondItem="Hom-Id-010" secondAttribute="trailing" constant="20" id="Hom-Id-047"/>
                         <constraint firstItem="Hom-Id-010" firstAttribute="height" constant="20" id="Hom-Id-048"/>
+                        <constraint firstItem="Hom-Id-105" firstAttribute="centerX" secondItem="Hom-Id-003" secondAttribute="centerX" id="Hom-Id-112"/>
+                        <constraint firstItem="Hom-Id-105" firstAttribute="centerY" secondItem="Hom-Id-010" secondAttribute="centerY" constant="2" id="Hom-Id-113"/>
                         <constraint firstItem="Hom-Id-003" firstAttribute="bottom" secondItem="Hom-Id-010" secondAttribute="bottom" relation="greaterThanOrEqual" constant="4" id="Hom-Id-049"/>
+                        <constraint firstItem="Hom-Id-003" firstAttribute="bottom" secondItem="Hom-Id-105" secondAttribute="bottom" relation="greaterThanOrEqual" constant="4" id="Hom-Id-130"/>
                     </constraints>
                 </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Hom-Id-011">
@@ -167,7 +182,7 @@
                         <constraint firstItem="Hom-Id-012" firstAttribute="top" secondItem="Hom-Id-011" secondAttribute="top" id="Hom-Id-058"/>
                         <constraint firstItem="Hom-Id-012" firstAttribute="leading" secondItem="Hom-Id-011" secondAttribute="leading" constant="12" id="Hom-Id-059"/>
                         <constraint firstItem="Hom-Id-011" firstAttribute="trailing" secondItem="Hom-Id-012" secondAttribute="trailing" constant="12" id="Hom-Id-060"/>
-                        <constraint firstItem="Hom-Id-012" firstAttribute="height" constant="404" priority="740" id="Hom-Id-061"/>
+                        <constraint firstItem="Hom-Id-012" firstAttribute="height" secondItem="Hom-Id-012" secondAttribute="width" multiplier="404:366" priority="740" id="Hom-Id-061"/>
                         <constraint firstItem="Hom-Id-016" firstAttribute="top" secondItem="Hom-Id-012" secondAttribute="bottom" constant="16" id="Hom-Id-062"/>
                         <constraint firstItem="Hom-Id-016" firstAttribute="leading" secondItem="Hom-Id-011" secondAttribute="leading" id="Hom-Id-063"/>
                         <constraint firstItem="Hom-Id-011" firstAttribute="trailing" secondItem="Hom-Id-016" secondAttribute="trailing" id="Hom-Id-064"/>
@@ -178,7 +193,7 @@
                     </constraints>
                 </view>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Hom-Id-002">
-                    <rect key="frame" x="337" y="68" width="44" height="44"/>
+                    <rect key="frame" x="293" y="68" width="44" height="44"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="44" id="Hom-Id-070"/>
                         <constraint firstAttribute="height" constant="44" id="Hom-Id-071"/>
@@ -188,6 +203,17 @@
                         <action selector="createButtonTapped" destination="-1" eventType="touchUpInside" id="Hom-Id-069"/>
                     </connections>
                 </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Hom-Id-101">
+                    <rect key="frame" x="337" y="68" width="44" height="44"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="44" id="Hom-Id-102"/>
+                        <constraint firstAttribute="height" constant="44" id="Hom-Id-103"/>
+                    </constraints>
+                    <state key="normal" title=""/>
+                    <connections>
+                        <action selector="accountButtonTapped" destination="-1" eventType="touchUpInside" id="Hom-Id-104"/>
+                    </connections>
+                </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" name="Background"/>
@@ -195,7 +221,9 @@
                 <constraint firstItem="Hom-Id-001" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="Hom-Id-072"/>
                 <constraint firstItem="Hom-Id-001" firstAttribute="centerY" secondItem="Hom-Id-002" secondAttribute="centerY" id="Hom-Id-073"/>
                 <constraint firstItem="Hom-Id-002" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="9" id="Hom-Id-074"/>
-                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Hom-Id-002" secondAttribute="trailing" constant="12" id="Hom-Id-075"/>
+                <constraint firstItem="Hom-Id-101" firstAttribute="leading" secondItem="Hom-Id-002" secondAttribute="trailing" id="Hom-Id-075"/>
+                <constraint firstItem="Hom-Id-101" firstAttribute="centerY" secondItem="Hom-Id-002" secondAttribute="centerY" id="Hom-Id-108"/>
+                <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Hom-Id-101" secondAttribute="trailing" constant="12" id="Hom-Id-109"/>
                 <constraint firstItem="Hom-Id-003" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="65" id="Hom-Id-076"/>
                 <constraint firstItem="Hom-Id-003" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="Hom-Id-077"/>
                 <constraint firstItem="i5M-Pr-FkT" firstAttribute="trailing" secondItem="Hom-Id-003" secondAttribute="trailing" id="Hom-Id-078"/>

@@ -26,6 +26,7 @@ struct AppServices {
     let capture: CaptureService
     let invite: InviteServicing
     let onboarding: OnboardingServicing
+    let notifications: NotificationSettingsStoring
 
     func cover(ofTrip tripID: UUID) -> UIImage? {
         trips.trips.first { $0.id == tripID }.flatMap(photos.cover)
@@ -47,7 +48,7 @@ struct AppServices {
         }
     }
 
-    private func removePhotos(where shouldRemove: (Photo) -> Bool) {
+    func removePhotos(where shouldRemove: (Photo) -> Bool) {
         reactions.remove(ofPhotos: Set(photos.all.filter(shouldRemove).map(\.id)))
         photos.remove(where: shouldRemove)
     }

@@ -50,8 +50,10 @@ final class MockInviteService: InviteServicing {
     func join(_ link: InviteLink, claiming nameID: String?, displayName: String) async throws -> UUID {
         try await wait()
         if var trip = joinedTrip(for: link) {
-            for index in trip.members.indices where trip.members[index].userID == session.user?.id {
+            if let index = trip.members.firstIndex(where: { $0.userID == session.user?.id }) {
                 trip.members[index].leftAt = nil
+            } else {
+                trip.members.append(Member(userID: session.user?.id, displayName: displayName))
             }
             try trips.save(trip)
             return trip.id

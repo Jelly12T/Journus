@@ -34,6 +34,7 @@ protocol ReactionStoring: AnyObject {
     func comments(of photoID: UUID) -> [Comment]
     func add(_ comment: Comment) throws
     func remove(ofPhotos photoIDs: Set<UUID>)
+    func remove(by userID: String)
 }
 
 // MARK: - ReactionStore
@@ -84,5 +85,10 @@ final class ReactionStore: ReactionStoring {
     func remove(ofPhotos photoIDs: Set<UUID>) {
         try? likes.remove { photoIDs.contains($0.photoID) }
         try? commentStore.remove { photoIDs.contains($0.photoID) }
+    }
+
+    func remove(by userID: String) {
+        try? likes.remove { $0.authorID == userID }
+        try? commentStore.remove { $0.authorID == userID }
     }
 }

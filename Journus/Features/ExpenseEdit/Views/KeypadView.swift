@@ -8,11 +8,11 @@ final class KeypadView: UIStackView {
     required init(coder: NSCoder) {
         super.init(coder: coder)
         axis = .vertical
-        spacing = 8
+        spacing = 6
         distribution = .fillEqually
         for keys in [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], ["000", "0", nil]] {
             let row = UIStackView(arrangedSubviews: keys.map(makeKey))
-            row.spacing = 8
+            row.spacing = 6
             row.distribution = .fillEqually
             addArrangedSubview(row)
         }

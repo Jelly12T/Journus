@@ -174,6 +174,44 @@ final class CaptureService {
         return place.id
     }
 
+    // MARK: - Loose photos
+
+    func move(_ photoIDs: Set<UUID>, toTrip tripID: UUID) throws {
+        let moving = photos.all.filter { photoIDs.contains($0.id) && $0.tripID == nil }
+        guard !moving.isEmpty, let trip = trips.trips.first(where: { $0.id == tripID }) else { return }
+        let userID = session.user?.id
+        let sharesPhotos = trip.member(of: userID)?.sharesPhotos ?? true
+        let items = moving.map { ImportItem(id: $0.id.uuidString, takenAt: $0.takenAt, point: $0.point, kind: $0.kind) }
+        let plan = ImportPlanner(trip: trip, places: places.places(in: tripID)).plan(items)
+        var placeIDs: [String: UUID] = [:]
+        for group in plan.groups {
+            guard let place = group.place else { continue }
+            if group.isNewPlace { try places.save(place) }
+            group.items.forEach { placeIDs[$0.id] = place.id }
+        }
+        for var photo in moving {
+            photo.tripID = tripID
+            photo.placeID = placeIDs[photo.id.uuidString]
+            photo.authorID = photo.authorID ?? userID
+            photo.visibility = sharesPhotos ? .group : .onlyMe
+            photo.releaseAt = sharesPhotos ? Date() : nil
+            try photos.save(photo)
+        }
+    }
+
+    func moveOut(_ photoIDs: Set<UUID>) throws {
+        for var photo in photos.all where photoIDs.contains(photo.id) {
+            let placeID = photo.placeID
+            photo.tripID = nil
+            photo.placeID = nil
+            photo.visibility = .onlyMe
+            photo.releaseAt = nil
+            photo.upload = .queued
+            try photos.save(photo)
+            placeID.map(removeEmptyWalkIn)
+        }
+    }
+
     // MARK: - Edit
 
     func photo(_ id: UUID) -> Photo? {

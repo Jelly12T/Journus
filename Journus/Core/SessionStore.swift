@@ -2,7 +2,8 @@ import Foundation
 
 struct User: Codable {
     let id: String
-    let displayName: String?
+    var displayName: String?
+    var provider: AuthProvider?
 }
 
 // MARK: - SessionStoring
